@@ -1,7 +1,7 @@
 {
   "name": "Hotties Calculator",
   "short_name": "Hotties Calc",
-  "description": "Upgrade calculators for base, robots, hero gear, trove, tomes, reformation, promotion and Hyperalloy.",
+  "description": "Upgrade calculators and an SvS planner for Lands of Jail: base, Power Armor, hero gear, trove, tomes, reformation, promotion, Hyperalloy, satellites and more.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
