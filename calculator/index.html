@@ -1,47 +1,35 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hotties Calculator</title>
-<meta name="description" content="Upgrade calculators for base, robots, hero gear, trove, tomes, reformation, promotion and Hyperalloy.">
-<meta name="theme-color" content="#030915">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Hotties Calc">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Upgrade calculators and an SvS planner for Lands of Jail: base, Power Armor, hero gear, trove, tomes, reformation, promotion, Hyperalloy, satellites and more."><meta name="theme-color" content="#030915"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hotties Calc"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>html{padding:0 max(16px,env(safe-area-inset-left,0px))}body{margin:0;font-size:14px}</style></head><body><title>Hotties Calculator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
+/* Layout: sticky tab strip on top, one calculator panel at a time; a totals band leads each panel, input tables follow. */
 :root{
-  --bg:#030915; --surface:#0b172b; --fg:#f2f7ff; --muted:#9fb4cf; --line:#1f4470;
-  --accent:#4ba3ff; --accent-fg:#03101f; --accent-soft:#10305a; --field:#071226; --warn:#ffcf7a; --warn-soft:#2a210c;
+  --bg:#f2f5f6; --surface:#ffffff; --fg:#13212b; --muted:#566673; --line:#d8e0e5;
+  --accent:#0e7466; --accent-fg:#ffffff; --accent-soft:#d9efeb; --field:#f7fafb; --warn:#9a5b00; --warn-soft:#fbefd9;
   --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --font-head:'Space Grotesk','Inter',system-ui,sans-serif;
-  color-scheme:dark;
 }
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e161c; --surface:#16212a; --fg:#e5edf1; --muted:#92a3af; --line:#2a3a45;
+  --accent:#4fd1bd; --accent-fg:#06211d; --accent-soft:#12312f; --field:#101a21; --warn:#f0b35a; --warn-soft:#33270f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e161c; --surface:#16212a; --fg:#e5edf1; --muted:#92a3af; --line:#2a3a45;
+  --accent:#4fd1bd; --accent-fg:#06211d; --accent-soft:#12312f; --field:#101a21; --warn:#f0b35a; --warn-soft:#33270f; color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:radial-gradient(ellipse at 60% -20%,#173a73 0%,transparent 55%) fixed,var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
 .wrap{max-width:1040px;margin:0 auto}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:20px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding-top:20px}
 h1{font:700 26px/1.1 var(--font-head);margin:0;letter-spacing:-.01em}
-.credit{color:var(--muted);font-size:13px;display:block;margin-top:4px}
-.back{display:inline-block;color:#83beff;font-size:12px;font-weight:700;letter-spacing:.14em;text-decoration:none;margin-bottom:6px}
-.back:hover{color:#fff}
-.hdr-actions{display:flex;gap:8px;flex-wrap:wrap}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#030a18f2;backdrop-filter:blur(10px);margin:12px 0 0;border-bottom:1px solid var(--line)}
+.credit{color:var(--muted);font-size:13px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);margin:12px 0 0;border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
 .tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:500 14px var(--font-body);padding:11px 12px 9px;cursor:pointer;white-space:nowrap}
 .tabs button:hover{color:var(--fg)}
 .tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent);font-weight:600}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 main{padding-block:20px 40px;display:grid;gap:20px}
 .banner{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:9px 12px;font-size:13px}
 .banner button{margin-left:auto}
@@ -64,6 +52,7 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 tr.sub td{font-weight:600;background:var(--field)}
 tr.grp td{text-align:left;font:600 12px var(--font-body);color:var(--accent);padding-top:12px;text-transform:uppercase;letter-spacing:.06em;border-bottom:0}
 tbody tr:last-child td{border-bottom:0}
+input[type=text]{font:inherit;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:5px;padding:5px 7px;width:150px}
 input[type=number],select{font:inherit;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:5px;padding:5px 7px;width:92px;text-align:right;font-variant-numeric:tabular-nums}
 input.sm{width:68px}input.lg{width:130px}
 select{width:auto;max-width:210px;text-align:left}
@@ -71,7 +60,6 @@ select{width:auto;max-width:210px;text-align:left}
 .pill.no{background:var(--field);color:var(--muted);font-weight:500}
 .btn{font:500 13px var(--font-body);background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:5px 11px;cursor:pointer}
 .btn:hover{border-color:var(--accent)}
-.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .seg button{border:0;background:var(--surface);color:var(--muted);font:500 13px var(--font-body);padding:5px 12px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
@@ -79,46 +67,53 @@ select{width:auto;max-width:210px;text-align:left}
 .inline{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .inline label{display:flex;gap:7px;align-items:center;font-size:13.5px;color:var(--muted)}
 .pos{color:var(--accent);font-weight:600}
+details.tips{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0 16px}
+details.tips summary{cursor:pointer;font:600 14px var(--font-head);padding:12px 0;color:var(--accent);list-style:none;display:flex;align-items:center;gap:9px}
+details.tips summary::-webkit-details-marker{display:none}
+details.tips summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent-soft);font-weight:700;line-height:1}
+details.tips[open] summary::before{content:"\2212"}
+details.tips .body{padding-bottom:14px;display:grid;gap:10px}
+details.tips ul,section.box ul{margin:0;padding-left:18px;display:grid;gap:6px}
+details.tips li,section.box li{max-width:75ch}
+.src{color:var(--muted);font-size:12.5px;margin:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;max-width:none}
+.steps li::before{content:counter(s);font:700 13px var(--font-head);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-fg);margin-bottom:6px}
+.steps b{display:block}.steps span{color:var(--muted);font-size:13.5px}
+ol.order{margin:0;padding-left:0;list-style:none;display:grid;gap:6px;counter-reset:o}
+ol.order li{counter-increment:o;display:flex;gap:10px;align-items:center;max-width:none}
+ol.order li::before{content:counter(o);flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:700 12.5px var(--font-head)}
+dl.gl{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:8px 18px;margin:0}
+dl.gl dt{font-weight:600}dl.gl dd{margin:0;color:var(--muted)}
+@media (max-width:520px){dl.gl{grid-template-columns:1fr;gap:0}dl.gl dd{margin-bottom:8px}}
+a{color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:6px 0 10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.bar a.repbtn{display:inline-block;font:500 13px var(--font-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:5px 11px;letter-spacing:0}
+.bar a{font-size:13.5px;text-decoration:none;font-weight:500}
+.bar a:hover{text-decoration:underline}
+.bk{margin-bottom:12px}
+.bk textarea{width:100%;font:12px ui-monospace,Menlo,Consolas,monospace;background:var(--field);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;resize:vertical}
+.buffs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.buffs div{background:var(--accent-soft);border-radius:8px;padding:9px 11px;min-width:0}
+.buffs small{display:block;color:var(--muted);font-size:12px}
+.buffs b{display:block;font-family:var(--font-head)}
 footer{color:var(--muted);font-size:12.5px;padding-bottom:28px}
-dialog{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);padding:18px;max-width:min(560px,92vw);width:100%}
-dialog::backdrop{background:rgba(0,0,0,.45)}
-dialog h2{font:600 18px var(--font-head);margin:0 0 6px}
-dialog p{margin:0 0 10px;color:var(--muted);font-size:13.5px}
-dialog textarea{width:100%;min-height:110px;font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:8px;resize:vertical;word-break:break-all}
-dialog .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
-dialog .msg{font-size:13px;color:var(--accent);min-height:1.2em}
 @media (max-width:520px){h1{font-size:22px}.totals b{font-size:19px}}
 @media (prefers-reduced-motion:no-preference){.tabs button{transition:color .12s}}
 </style>
-</head>
-<body>
+
 <div class="wrap">
-<header>
-  <div><a class="back" href="../preview.html">← DTF 261</a><h1>Hotties Calculator</h1><span class="credit">All credit really goes to OWL</span></div>
-  <div class="hdr-actions">
-    <button class="btn primary" id="installBtn" hidden>Install app</button>
-    <button class="btn" id="backupBtn">Backup / restore</button>
-  </div>
-</header>
+<header><h1>Hotties Calculator</h1><span class="credit">Formulas inspired by OWL, a Lands of Jail moderator</span></header>
+<div class="bar"><a href="../preview.html">← DTF 261</a><span class="acts"><a class="btn repbtn" id="rep" href="mailto:dtf261hottie@gmail.com?subject=Hotties%20Calculator%20issue">Report an issue</a><button class="btn" id="bkOpen" type="button">Backup / restore</button></span></div>
+<section class="box bk" id="bk" hidden><h3>Backup / restore</h3><p class="note" style="margin:0 0 8px">Your entries are saved on this device only. Copy this code and keep it somewhere safe, or paste a code from another device and press Restore.</p><textarea id="bkText" rows="4" spellcheck="false" aria-label="Backup code"></textarea><div class="inline" style="margin-top:8px"><button class="btn" id="bkCopy" type="button">Copy code</button><button class="btn" id="bkRestore" type="button">Restore from code</button><button class="btn" id="bkClose" type="button">Close</button></div><p class="note" id="bkMsg" role="status"></p></section>
 <nav><div class="tabs" role="tablist" id="tabs"></div></nav>
 <main id="main"></main>
-<footer>Costs come from the original spreadsheet's reference tables. Your entries are saved on this device only; use Backup / restore to move them to another phone or browser.</footer>
+<footer><p style="margin:0 0 8px"><b>Heads up:</b> this calculator is new and some numbers are still being double-checked against the game and other sources. Please check important costs in game before you spend. If you find something wrong, use <b>Report an issue</b> at the top or email <a href="mailto:dtf261hottie@gmail.com?subject=Hotties%20Calculator%20issue">dtf261hottie@gmail.com</a>.</p>Costs come from the original spreadsheet, community guides and <a href="https://lojxlab.com/upgrades/" target="_blank" rel="noopener">LOJ XLab</a>, credited on the Start here tab. Your entries are saved in this browser only. Use Backup / restore to move them to another device.</footer>
 </div>
 
-<dialog id="backupDlg">
-  <h2>Backup / restore</h2>
-  <p>Copy this code and keep it somewhere safe, or paste a code from another device and press Restore.</p>
-  <textarea id="backupTxt" spellcheck="false" aria-label="Backup code"></textarea>
-  <div class="row">
-    <button class="btn primary" id="copyBtn">Copy code</button>
-    <button class="btn" id="restoreBtn">Restore from code</button>
-    <button class="btn" id="closeDlg" style="margin-left:auto">Close</button>
-  </div>
-  <div class="msg" id="backupMsg" role="status"></div>
-</dialog>
-
 <script>
-const DATA = {"buildings":{"Warden's Office":[[1,1250,0],[2,1600,0],[3,2450,0],[4,3000,0],[5,3600,0],[6,1800,120],[7,2000,180],[8,2300,240],[9,2550,360],[10,3150,840]],"Shieldbearer Barracks":[[1,650,0],[2,750,0],[3,1150,0],[4,1250,0],[5,1500,0],[6,800,50],[7,900,75],[8,1050,110],[9,1150,160],[10,1450,375]],"Bomber Barracks":[[1,650,0],[2,750,0],[3,1150,0],[4,1250,0],[5,1500,0],[6,800,50],[7,900,75],[8,1050,110],[9,1150,160],[10,1450,375]],"Shooter Barracks":[[1,650,0],[2,750,0],[3,1150,0],[4,1250,0],[5,1500,0],[6,800,50],[7,900,75],[8,1050,110],[9,1150,160],[10,1450,375]],"Communication Center":[[1,250,0],[2,300,0],[3,400,0],[4,550,0],[5,650,0],[6,450,25],[7,500,40],[8,550,60],[9,500,70],[10,650,170]],"Command Center":[[1,250,0],[2,300,0],[3,400,0],[4,550,0],[5,650,0],[6,350,25],[7,400,40],[8,450,60],[9,650,85],[10,800,205]],"Medical Station":[[1,250,0],[2,300,0],[3,400,0],[4,550,0],[5,650,0],[6,350,25],[7,400,40],[8,450,60],[9,0,0],[10,0,0]]},"collections":[[1,"UNCOMMON","Base","UNCOMMON - Base",3000,30,0,0],[2,"UNCOMMON","1 Star","UNCOMMON - 1 Star",7500,75,0,0],[3,"RARE","Base","RARE - Base",13500,135,0,0],[4,"RARE","1 Star","RARE - 1 Star",20000,200,0,0],[5,"RARE","2 Star","RARE - 2 Star",5000,50,70,0],[6,"RARE","3 Star","RARE - 3 Star",6000,60,80,0],[7,"EPIC","Base","EPIC - Base",7000,70,90,0],[8,"EPIC","1 Star","EPIC - 1 Star",8000,80,100,0],[9,"EPIC","2 Star","EPIC - 2 Star",9000,90,110,0],[10,"EPIC","3 Star","EPIC - 3 Star",10000,100,120,0],[11,"EPIC - T1","Base","EPIC - T1 - Base",15000,150,140,0],[12,"EPIC - T1","1 Star","EPIC - T1 - 1 Star",20000,200,150,0],[13,"EPIC - T1","2 Star","EPIC - T1 - 2 Star",25000,250,170,0],[14,"EPIC - T1","3 Star","EPIC - T1 - 3 Star",30000,300,210,0],[15,"LEGENDARY","Base","LEGENDARY - Base",41000,410,90,0],[16,"LEGENDARY","1 Star","LEGENDARY - 1 Star",43000,430,90,0],[17,"LEGENDARY","2 Star","LEGENDARY - 2 Star",47000,470,100,0],[18,"LEGENDARY","3 Star","LEGENDARY - 3 Star",49000,490,100,0],[19,"LEGENDARY - T1","Base","LEGENDARY - T1 - Base",53000,530,100,0],[20,"LEGENDARY - T1","1 Star","LEGENDARY - T1 - 1 Star",57000,570,120,0],[21,"LEGENDARY - T1","2 Star","LEGENDARY - T1 - 2 Star",61000,610,120,0],[22,"LEGENDARY - T1","3 Star","LEGENDARY - T1 - 3 Star",66000,660,120,0],[23,"LEGENDARY - T2","Base","LEGENDARY - T2 - Base",71000,710,120,0],[24,"LEGENDARY - T2","1 Star","LEGENDARY - T2 - 1 Star",83000,830,160,0],[25,"LEGENDARY - T2","2 Star","LEGENDARY - T2 - 2 Star",88000,880,170,0],[26,"LEGENDARY - T2","3 Star","LEGENDARY - T2 - 3 Star",95000,950,180,0],[27,"EXOTIC","Base","EXOTIC - Base",100000,1000,180,15],[28,"EXOTIC","1 Star","EXOTIC - 1 Star",105000,1050,190,20],[29,"EXOTIC","2 Star","EXOTIC - 2 Star",110000,1100,200,20],[30,"EXOTIC","3 Star","EXOTIC - 3 Star",115000,1150,210,25],[31,"EXOTIC - T1","Base","EXOTIC - T1 - Base",120000,1200,245,25],[32,"EXOTIC - T1","1 Star","EXOTIC - T1 - 1 Star",125000,1250,255,30],[33,"EXOTIC - T1","2 Star","EXOTIC - T1 - 2 Star",130000,1300,265,30],[34,"EXOTIC - T1","3 Star","EXOTIC - T1 - 3 Star",135000,1350,275,35],[35,"EXOTIC - T2","Base","EXOTIC - T2 - Base",140000,1400,310,35],[36,"EXOTIC - T2","1 Star","EXOTIC - T2 - 1 Star",145000,1450,315,40],[37,"EXOTIC - T2","2 Star","EXOTIC - T2 - 2 Star",150000,1500,325,40],[38,"EXOTIC - T2","3 Star","EXOTIC - T2 - 3 Star",160000,1600,335,45],[39,"EXOTIC - T3","Base","EXOTIC - T3 - Base",165000,1650,350,45],[40,"EXOTIC - T3","1 Star","EXOTIC - T3 - 1 Star",170000,1700,365,50],[41,"EXOTIC - T3","2 Star","EXOTIC - T3 - 2 Star",175000,1750,385,50],[42,"EXOTIC - T3","3 Star","EXOTIC - T3 - 3 Star",180000,1800,410,55]],"robot_cost":[0,2160,6500,18100,39800,69780],"robot2":[[0,0,0,0],[2160,1,1,0],[4320,2,1,1],[6500,2,2,0],[8660,3,2,1],[13000,4,2,2],[20260,4,3,1],[24600,5,3,2],[36200,6,3,3],[46300,6,4,2],[57900,7,4,3],[76280,7,5,2],[79600,8,4,4],[87880,8,5,3],[109580,9,5,4],[139560,10,5,5]],"robot3":[[0,0,0,0,0],[2160,1,1,0,0],[4320,2,1,1,0],[6480,3,1,1,1],[8660,3,2,1,0],[10820,4,2,1,1],[13000,4,2,2,0],[15160,5,2,2,1],[19500,6,2,2,2],[26760,6,3,2,1],[31100,7,3,2,2],[38360,7,3,3,1],[42700,8,3,3,2],[52800,8,4,2,2],[54300,9,3,3,3],[64400,9,4,3,2],[76000,10,4,3,3],[86100,10,4,4,2],[94380,10,5,3,2],[97700,11,4,4,3],[105980,11,5,3,3],[116080,11,5,4,2],[119400,12,4,4,4],[127680,12,5,4,3],[146060,12,5,5,2],[149380,13,5,4,4],[157660,13,5,5,3],[179360,14,5,5,4],[209340,15,5,5,5]],"heroes":[["Season 1","Tyrone"],["Season 1","Phoenix"],["Season 1","Tormund"],["Season 1","Devilian"],["Season 1","Vivian"],["Season 1","Inata"],["Season 2","Alph"],["Season 2","Ceasar"],["Season 2","Mireya"],["Season 2","Lanchester"],["Season 3","Vironics"],["Season 3","whisper"],["Season 3","Xuanming"],["Season 3","Sawyer"],["Season 4","Koschevoi"],["Season 4","Drake"],["Season 4","Zoltan"],["Season 4","Ryuichi Ito"],["Season 5","Ada"],["Season 5","Edwin"],["Season 5","Marcus"],["Season 5","Lee"],["Season 6","Wukong"],["Season 6","Otto"],["Season 6","Kate"],["Season 6","Worrell"],["Season 7","Fran & Pike"],["Season 7","Boogie"],["Season 7","Rin"],["Season 7","Rex"]],"hero_cum":[0,10,35,60,105,150,215,280,365,450,550],"tome":[[0,1,10,10],[1,2,50,60],[2,3,90,110],[3,4,160,200],[4,5,270,330],[5,6,380,460],[6,7,480,600],[7,8,540,660],[8,9,620,780],[9,10,760,920],[10,11,920,1040],[11,12,1040,1240]],"tome_books":["Lethality Book 1","Lethality Book 2","Lethality Book 3","HP Book 1","HP Book 2","HP Book 3"],"reform":[[1,20,0],[2,40,0],[3,60,0],[4,80,0],[5,100,0],[6,120,0],[7,140,0],[8,160,0],[9,180,0],[10,200,0],[11,220,200],[12,240,400],[13,260,600],[14,280,800],[15,300,1000],[16,320,1200],[17,340,1400],[18,360,1600],[19,380,1800],[20,400,2000]],"promo":[[101,4900,0,0,null],[102,5000,0,0,null],[103,5100,0,0,null],[104,5200,0,0,null],[105,5300,0,0,null],[106,5400,0,0,null],[107,5500,0,0,null],[108,5600,0,0,null],[109,5700,0,0,null],[110,5800,0,0,null],[111,5900,0,0,null],[112,6000,0,0,null],[113,6100,0,0,null],[114,6200,0,0,null],[115,6300,0,0,null],[116,6400,0,0,null],[117,6500,0,0,null],[118,6600,0,0,null],[119,6700,0,0,null],[120,6800,600,20,"Breakthrough Lv 120 (Legendary T1 -> Legendary T2)"],[121,6900,0,0,null],[122,7000,0,0,null],[123,7100,0,0,null],[124,7200,0,0,null],[125,7300,0,0,null],[126,7400,0,0,null],[127,7500,0,0,null],[128,7600,0,0,null],[129,7700,0,0,null],[130,7800,0,0,null],[131,7900,0,0,null],[132,8000,0,0,null],[133,8100,0,0,null],[134,8200,0,0,null],[135,8300,0,0,null],[136,8400,0,0,null],[137,8500,0,0,null],[138,8600,0,0,null],[139,8700,0,0,null],[140,8800,1000,40,"Breakthrough Lv 140 (Legendary T2 -> Exotic)"],[141,8900,0,0,null],[142,9000,0,0,null],[143,9100,0,0,null],[144,9200,0,0,null],[145,9300,0,0,null],[146,9400,0,0,null],[147,9500,0,0,null],[148,9600,0,0,null],[149,9700,0,0,null],[150,9800,0,0,null],[151,9900,0,0,null],[152,10000,0,0,null],[153,10100,0,0,null],[154,10200,0,0,null],[155,10300,0,0,null],[156,10400,0,0,null],[157,10500,0,0,null],[158,10600,0,0,null],[159,10700,0,0,null],[160,10800,1000,60,"Breakthrough Lv 160 (Exotic -> Exotic T1)"],[161,11000,0,0,null],[162,11200,0,0,null],[163,11400,0,0,null],[164,11600,0,0,null],[165,11800,0,0,null],[166,12000,0,0,null],[167,12200,0,0,null],[168,12400,0,0,null],[169,12600,0,0,null],[170,12800,0,0,null],[171,13000,0,0,null],[172,13200,0,0,null],[173,13400,0,0,null],[174,13600,0,0,null],[175,13800,0,0,null],[176,14000,0,0,null],[177,14200,0,0,null],[178,14400,0,0,null],[179,14600,0,0,null],[180,14800,2000,80,"Breakthrough Lv 180 (Exotic T1 -> Exotic T2)"],[181,15000,0,0,null],[182,15200,0,0,null],[183,15400,0,0,null],[184,15600,0,0,null],[185,15800,0,0,null],[186,16000,0,0,null],[187,16200,0,0,null],[188,16400,0,0,null],[189,16600,0,0,null],[190,16800,0,0,null],[191,17000,0,0,null],[192,17200,0,0,null],[193,17400,0,0,null],[194,17600,0,0,null],[195,17800,0,0,null],[196,18000,0,0,null],[197,18200,0,0,null],[198,18400,0,0,null],[199,18600,0,0,null],[200,18800,2000,100,"Breakthrough Lv 200 (Exotic T2 -> Exotic T3)"]],"hyper":[["T1",1,30,600000,600000,120000,30000,5000],["T1",2,50,960000,960000,192000,48000,8000],["T1",3,80,1500000,1500000,312000,78000,13000],["T1",4,130,2400000,2400000,480000,120000,21000],["T1",5,220,4000000,4000000,800000,200000,33000],["T2",1,80,1600000,1600000,320000,80000,10000],["T2",2,100,2000000,2000000,400000,100000,14000],["T2",3,140,2500000,2500000,500000,125000,18000],["T2",4,180,3000000,3000000,600000,150000,25000],["T2",5,240,4000000,4000000,800000,200000,34000],["T2",6,300,5000000,5000000,1000000,250000,46000],["T2",7,380,6000000,6000000,1200000,300000,62000],["T2",8,480,8000000,8000000,1600000,400000,83000],["T2",9,600,9000000,9000000,1800000,450000,83000],["T2",10,800,12000000,12000000,2400000,600000,83000],["T3",1,160,2000000,2000000,400000,100000,23000],["T3",2,200,2500000,2500000,500000,125000,28000],["T3",3,240,3000000,3000000,600000,150000,34000],["T3",4,290,4000000,4000000,800000,200000,41000],["T3",5,360,4500000,4500000,900000,225000,51000],["T3",6,430,6000000,6000000,1200000,300000,62000],["T3",7,530,7000000,7000000,1400000,350000,76000],["T3",8,650,8500000,8500000,1700000,425000,83000],["T3",9,810,11000000,11000000,2200000,550000,110000],["T3",10,1010,13000000,13000000,2600000,650000,130000],["T3",11,1260,15500000,15500000,3100000,775000,160000],["T3",12,1580,19000000,19000000,3800000,950000,200000],["T4",1,4500,170000000,170000000,34000000,85000000,1000000],["T5A",1,200,5000000,5000000,1000000,250000,30000],["T5A",2,260,6500000,6500000,1300000,325000,40000],["T5A",3,340,9000000,9000000,1800000,450000,55000],["T5A",4,440,12500000,12500000,2500000,625000,75000],["T5A",5,590,16500000,16500000,3300000,825000,100000],["T5A",6,800,22000000,22000000,4400000,1100000,130000],["T5A",7,1120,30000000,30000000,6000000,1500000,180000],["T5A",8,1570,40000000,40000000,8000000,2000000,240000],["T5A",9,2360,54000000,54000000,10800000,2700000,330000],["T5A",10,3530,73000000,73000000,14600000,3600000,445500],["T5B",1,200,5000000,5000000,1000000,250000,30000],["T5B",2,260,6500000,6500000,1300000,325000,40000],["T5B",3,340,9000000,9000000,1800000,450000,55000],["T5B",4,440,12500000,12500000,2500000,625000,75000],["T5B",5,590,16500000,16500000,3300000,825000,100000],["T5B",6,800,22000000,22000000,4400000,1100000,130000],["T5B",7,1120,30000000,30000000,6000000,1500000,180000],["T5B",8,1570,40000000,40000000,8000000,2000000,240000],["T5B",9,2360,54000000,54000000,10800000,2700000,330000],["T5B",10,3530,73000000,73000000,14600000,3600000,445500]]};
+const DATA = {"buildings":{"Warden's Office":[[1,1250,0],[2,1600,0],[3,2450,0],[4,3000,0],[5,3600,0],[6,1800,120],[7,2000,180],[8,2300,240],[9,2550,360],[10,3150,840]],"Shieldbearer Barracks":[[1,650,0],[2,750,0],[3,1150,0],[4,1250,0],[5,1500,0],[6,800,50],[7,900,75],[8,1050,110],[9,1150,160],[10,1450,375]],"Bomber Barracks":[[1,650,0],[2,750,0],[3,1150,0],[4,1250,0],[5,1500,0],[6,800,50],[7,900,75],[8,1050,110],[9,1150,160],[10,1450,375]],"Shooter Barracks":[[1,650,0],[2,750,0],[3,1150,0],[4,1250,0],[5,1500,0],[6,800,50],[7,900,75],[8,1050,110],[9,1150,160],[10,1450,375]],"Communication Center":[[1,250,0],[2,300,0],[3,400,0],[4,550,0],[5,650,0],[6,450,25],[7,500,40],[8,550,60],[9,650,85],[10,800,205]],"Command Center":[[1,250,0],[2,300,0],[3,400,0],[4,550,0],[5,650,0],[6,350,25],[7,400,40],[8,450,60],[9,500,70],[10,650,170]],"Medical Station":[[1,250,0],[2,300,0],[3,400,0],[4,550,0],[5,650,0],[6,350,25],[7,400,40],[8,450,60],[9,0,0],[10,0,0]]},"collections":[[1,"UNCOMMON","Base","UNCOMMON - Base",3000,30,0,0],[2,"UNCOMMON","1 Star","UNCOMMON - 1 Star",7500,75,0,0],[3,"RARE","Base","RARE - Base",13500,135,0,0],[4,"RARE","1 Star","RARE - 1 Star",20000,200,0,0],[5,"RARE","2 Star","RARE - 2 Star",5000,50,70,0],[6,"RARE","3 Star","RARE - 3 Star",6000,60,80,0],[7,"EPIC","Base","EPIC - Base",7000,70,90,0],[8,"EPIC","1 Star","EPIC - 1 Star",8000,80,100,0],[9,"EPIC","2 Star","EPIC - 2 Star",9000,90,110,0],[10,"EPIC","3 Star","EPIC - 3 Star",10000,100,120,0],[11,"EPIC - T1","Base","EPIC - T1 - Base",15000,150,140,0],[12,"EPIC - T1","1 Star","EPIC - T1 - 1 Star",20000,200,150,0],[13,"EPIC - T1","2 Star","EPIC - T1 - 2 Star",25000,250,170,0],[14,"EPIC - T1","3 Star","EPIC - T1 - 3 Star",30000,300,210,0],[15,"LEGENDARY","Base","LEGENDARY - Base",41000,410,90,0],[16,"LEGENDARY","1 Star","LEGENDARY - 1 Star",43000,430,90,0],[17,"LEGENDARY","2 Star","LEGENDARY - 2 Star",47000,470,100,0],[18,"LEGENDARY","3 Star","LEGENDARY - 3 Star",49000,490,100,0],[19,"LEGENDARY - T1","Base","LEGENDARY - T1 - Base",53000,530,100,0],[20,"LEGENDARY - T1","1 Star","LEGENDARY - T1 - 1 Star",57000,570,120,0],[21,"LEGENDARY - T1","2 Star","LEGENDARY - T1 - 2 Star",61000,610,120,0],[22,"LEGENDARY - T1","3 Star","LEGENDARY - T1 - 3 Star",66000,660,120,0],[23,"LEGENDARY - T2","Base","LEGENDARY - T2 - Base",71000,710,120,0],[24,"LEGENDARY - T2","1 Star","LEGENDARY - T2 - 1 Star",83000,830,160,0],[25,"LEGENDARY - T2","2 Star","LEGENDARY - T2 - 2 Star",88000,880,170,0],[26,"LEGENDARY - T2","3 Star","LEGENDARY - T2 - 3 Star",95000,950,180,0],[27,"EXOTIC","Base","EXOTIC - Base",100000,1000,180,15],[28,"EXOTIC","1 Star","EXOTIC - 1 Star",105000,1050,190,20],[29,"EXOTIC","2 Star","EXOTIC - 2 Star",110000,1100,200,20],[30,"EXOTIC","3 Star","EXOTIC - 3 Star",115000,1150,210,25],[31,"EXOTIC - T1","Base","EXOTIC - T1 - Base",120000,1200,245,25],[32,"EXOTIC - T1","1 Star","EXOTIC - T1 - 1 Star",125000,1250,255,30],[33,"EXOTIC - T1","2 Star","EXOTIC - T1 - 2 Star",130000,1300,265,30],[34,"EXOTIC - T1","3 Star","EXOTIC - T1 - 3 Star",135000,1350,275,35],[35,"EXOTIC - T2","Base","EXOTIC - T2 - Base",140000,1400,310,35],[36,"EXOTIC - T2","1 Star","EXOTIC - T2 - 1 Star",145000,1450,315,40],[37,"EXOTIC - T2","2 Star","EXOTIC - T2 - 2 Star",150000,1500,325,40],[38,"EXOTIC - T2","3 Star","EXOTIC - T2 - 3 Star",160000,1600,335,45],[39,"EXOTIC - T3","Base","EXOTIC - T3 - Base",165000,1650,350,45],[40,"EXOTIC - T3","1 Star","EXOTIC - T3 - 1 Star",170000,1700,365,50],[41,"EXOTIC - T3","2 Star","EXOTIC - T3 - 2 Star",175000,1750,385,50],[42,"EXOTIC - T3","3 Star","EXOTIC - T3 - 3 Star",180000,1800,410,55]],"robot_cost":[0,2160,6500,18100,39800,69780],"robot2":[[0,0,0,0],[2160,1,1,0],[4320,2,1,1],[6500,2,2,0],[8660,3,2,1],[13000,4,2,2],[20260,4,3,1],[24600,5,3,2],[36200,6,3,3],[46300,6,4,2],[57900,7,4,3],[76280,7,5,2],[79600,8,4,4],[87880,8,5,3],[109580,9,5,4],[139560,10,5,5]],"robot3":[[0,0,0,0,0],[2160,1,1,0,0],[4320,2,1,1,0],[6480,3,1,1,1],[8660,3,2,1,0],[10820,4,2,1,1],[13000,4,2,2,0],[15160,5,2,2,1],[19500,6,2,2,2],[26760,6,3,2,1],[31100,7,3,2,2],[38360,7,3,3,1],[42700,8,3,3,2],[52800,8,4,2,2],[54300,9,3,3,3],[64400,9,4,3,2],[76000,10,4,3,3],[86100,10,4,4,2],[94380,10,5,3,2],[97700,11,4,4,3],[105980,11,5,3,3],[116080,11,5,4,2],[119400,12,4,4,4],[127680,12,5,4,3],[146060,12,5,5,2],[149380,13,5,4,4],[157660,13,5,5,3],[179360,14,5,5,4],[209340,15,5,5,5]],"heroes":[["Season 1","Tyrone"],["Season 1","Phoenix"],["Season 1","Tormund"],["Season 1","Devilian"],["Season 1","Vivian"],["Season 1","Inata"],["Season 2","Alph"],["Season 2","Ceasar"],["Season 2","Mireya"],["Season 2","Lanchester"],["Season 3","Vironics"],["Season 3","whisper"],["Season 3","Xuanming"],["Season 3","Sawyer"],["Season 4","Koschevoi"],["Season 4","Drake"],["Season 4","Zoltan"],["Season 4","Ryuichi Ito"],["Season 5","Ada"],["Season 5","Edwin"],["Season 5","Marcus"],["Season 5","Lee"],["Season 6","Wukong"],["Season 6","Otto"],["Season 6","Kate"],["Season 6","Worrell"],["Season 7","Fran & Pike"],["Season 7","Boogie"],["Season 7","Rin"],["Season 7","Rex"]],"hero_cum":[0,10,35,60,105,150,215,280,365,450,550],"tome":[[0,1,10,10,0],[1,2,50,60,0],[2,3,90,110,0],[3,4,160,200,0],[4,5,270,330,0],[5,6,380,460,0],[6,7,480,600,0],[7,8,540,660,0],[8,9,620,780,0],[9,10,760,920,0],[10,11,920,1040,0],[11,12,1040,1240,0],[12,13,1040,1240,8],[13,14,1080,1300,15],[14,15,1080,1300,22],[15,16,1120,1400,35],[16,17,1120,1400,50],[17,18,1180,1540,66]],"tome_books":["Lethality Book 1","Lethality Book 2","Lethality Book 3","HP Book 1","HP Book 2","HP Book 3"],"reform":[[1,20,0],[2,40,0],[3,60,0],[4,80,0],[5,100,0],[6,120,0],[7,140,0],[8,160,0],[9,180,0],[10,200,0],[11,220,200],[12,240,400],[13,260,600],[14,280,800],[15,300,1000],[16,320,1200],[17,340,1400],[18,360,1600],[19,380,1800],[20,400,2000]],"promo":[[101,4900,0,0,null],[102,5000,0,0,null],[103,5100,0,0,null],[104,5200,0,0,null],[105,5300,0,0,null],[106,5400,0,0,null],[107,5500,0,0,null],[108,5600,0,0,null],[109,5700,0,0,null],[110,5800,0,0,null],[111,5900,0,0,null],[112,6000,0,0,null],[113,6100,0,0,null],[114,6200,0,0,null],[115,6300,0,0,null],[116,6400,0,0,null],[117,6500,0,0,null],[118,6600,0,0,null],[119,6700,0,0,null],[120,6800,600,20,"Breakthrough Lv 120 (Legendary T1 -> Legendary T2)"],[121,6900,0,0,null],[122,7000,0,0,null],[123,7100,0,0,null],[124,7200,0,0,null],[125,7300,0,0,null],[126,7400,0,0,null],[127,7500,0,0,null],[128,7600,0,0,null],[129,7700,0,0,null],[130,7800,0,0,null],[131,7900,0,0,null],[132,8000,0,0,null],[133,8100,0,0,null],[134,8200,0,0,null],[135,8300,0,0,null],[136,8400,0,0,null],[137,8500,0,0,null],[138,8600,0,0,null],[139,8700,0,0,null],[140,8800,1000,40,"Breakthrough Lv 140 (Legendary T2 -> Exotic)"],[141,8900,0,0,null],[142,9000,0,0,null],[143,9100,0,0,null],[144,9200,0,0,null],[145,9300,0,0,null],[146,9400,0,0,null],[147,9500,0,0,null],[148,9600,0,0,null],[149,9700,0,0,null],[150,9800,0,0,null],[151,9900,0,0,null],[152,10000,0,0,null],[153,10100,0,0,null],[154,10200,0,0,null],[155,10300,0,0,null],[156,10400,0,0,null],[157,10500,0,0,null],[158,10600,0,0,null],[159,10700,0,0,null],[160,10800,1000,60,"Breakthrough Lv 160 (Exotic -> Exotic T1)"],[161,11000,0,0,null],[162,11200,0,0,null],[163,11400,0,0,null],[164,11600,0,0,null],[165,11800,0,0,null],[166,12000,0,0,null],[167,12200,0,0,null],[168,12400,0,0,null],[169,12600,0,0,null],[170,12800,0,0,null],[171,13000,0,0,null],[172,13200,0,0,null],[173,13400,0,0,null],[174,13600,0,0,null],[175,13800,0,0,null],[176,14000,0,0,null],[177,14200,0,0,null],[178,14400,0,0,null],[179,14600,0,0,null],[180,14800,2000,80,"Breakthrough Lv 180 (Exotic T1 -> Exotic T2)"],[181,15000,0,0,null],[182,15200,0,0,null],[183,15400,0,0,null],[184,15600,0,0,null],[185,15800,0,0,null],[186,16000,0,0,null],[187,16200,0,0,null],[188,16400,0,0,null],[189,16600,0,0,null],[190,16800,0,0,null],[191,17000,0,0,null],[192,17200,0,0,null],[193,17400,0,0,null],[194,17600,0,0,null],[195,17800,0,0,null],[196,18000,0,0,null],[197,18200,0,0,null],[198,18400,0,0,null],[199,18600,0,0,null],[200,18800,2000,100,"Breakthrough Lv 200 (Exotic T2 -> Exotic T3)"]],"hyper":[["T1",1,30,600000,600000,120000,30000,5000],["T1",2,50,960000,960000,192000,48000,8000],["T1",3,80,1500000,1500000,312000,78000,13000],["T1",4,130,2400000,2400000,480000,120000,21000],["T1",5,220,4000000,4000000,800000,200000,33000],["T2",1,80,1600000,1600000,320000,80000,10000],["T2",2,100,2000000,2000000,400000,100000,14000],["T2",3,140,2500000,2500000,500000,125000,18000],["T2",4,180,3000000,3000000,600000,150000,25000],["T2",5,240,4000000,4000000,800000,200000,34000],["T2",6,300,5000000,5000000,1000000,250000,46000],["T2",7,380,6000000,6000000,1200000,300000,62000],["T2",8,480,8000000,8000000,1600000,400000,83000],["T2",9,600,9000000,9000000,1800000,450000,83000],["T2",10,800,12000000,12000000,2400000,600000,83000],["T3",1,160,2000000,2000000,400000,100000,23000],["T3",2,200,2500000,2500000,500000,125000,28000],["T3",3,240,3000000,3000000,600000,150000,34000],["T3",4,290,4000000,4000000,800000,200000,41000],["T3",5,360,4500000,4500000,900000,225000,51000],["T3",6,430,6000000,6000000,1200000,300000,62000],["T3",7,530,7000000,7000000,1400000,350000,76000],["T3",8,650,8500000,8500000,1700000,425000,83000],["T3",9,810,11000000,11000000,2200000,550000,110000],["T3",10,1010,13000000,13000000,2600000,650000,130000],["T3",11,1260,15500000,15500000,3100000,775000,160000],["T3",12,1580,19000000,19000000,3800000,950000,200000],["T4",1,4500,170000000,170000000,34000000,8500000,1000000],["T5A",1,200,5000000,5000000,1000000,250000,30000],["T5A",2,260,6500000,6500000,1300000,325000,40000],["T5A",3,340,9000000,9000000,1800000,450000,55000],["T5A",4,440,12500000,12500000,2500000,625000,75000],["T5A",5,590,16500000,16500000,3300000,825000,100000],["T5A",6,800,22000000,22000000,4400000,1100000,130000],["T5A",7,1120,30000000,30000000,6000000,1500000,180000],["T5A",8,1570,40000000,40000000,8000000,2000000,240000],["T5A",9,2360,54000000,54000000,10800000,2700000,330000],["T5A",10,3530,73000000,73000000,14600000,3600000,445500],["T5B",1,200,5000000,5000000,1000000,250000,30000],["T5B",2,260,6500000,6500000,1300000,325000,40000],["T5B",3,340,9000000,9000000,1800000,450000,55000],["T5B",4,440,12500000,12500000,2500000,625000,75000],["T5B",5,590,16500000,16500000,3300000,825000,100000],["T5B",6,800,22000000,22000000,4400000,1100000,130000],["T5B",7,1120,30000000,30000000,6000000,1500000,180000],["T5B",8,1570,40000000,40000000,8000000,2000000,240000],["T5B",9,2360,54000000,54000000,10800000,2700000,330000],["T5B",10,3530,73000000,73000000,14600000,3600000,445500]],"hyper_techs":[["Tier 1 • Expedition Capacity","Tier 1 • Expedition Capacity"],["Tier 2 • Lethality","Tier 2 • Lethality"],["Tier 2 • ATK","Tier 2 • ATK"],["Tier 2 • DEF","Tier 2 • DEF"],["Tier 2 • HP","Tier 2 • HP"],["Tier 3 • Rally Capacity","Tier 3 • Rally Capacity"],["Tier 4 • Unlock T11 Bastion","Tier 4 • Unlock T11 Bastion"],["Tier 5A • Healing / Lethality","Tier 5A • Healing / Lethality"],["Tier 5B • Training / HP","Tier 5B • Training / HP"]],"office":[[2,0,350,0,0,6],[3,0,1600,0,0,60],[4,0,3600,700,0,180],[5,0,15000,3000,0,360],[6,0,40000.0,8000.0,2000.0,1800],[7,0,140000.0,28000.0,2000.0,3600],[8,0,240000.0,48000.0,12000.0,9000],[9,0,500000.0,100000.0,25000.0,16200],[10,0,900000.0,180000.0,45000.0,21600],[11,2500000.0,2500000.0,500000.0,125000.0,27000],[12,3000000.0,3000000.0,600000.0,150000.0,32400],[13,4500000.0,4500000.0,900000.0,225000.0,39600],[14,6000000.0,6000000.0,1200000.0,300000.0,50400],[15,9000000.0,9000000.0,1800000.0,450000.0,64800],[16,12000000.0,12000000.0,2400000.0,600000.0,91438],[17,18000000.0,18000000.0,3600000.0,900000.0,131640],[18,25000000.0,25000000.0,5000000.0,1200000.0,157980],[19,30000000.0,30000000.0,6000000.0,1500000.0,237000],[20,40000000.0,40000000.0,8000000.0,2000000.0,296280],[21,50000000.0,50000000.0,10000000.0,2500000.0,385140],[22,70000000.0,70000000.0,14000000.0,3500000.0,577740],[23,90000000.0,90000000.0,18000000.0,4500000.0,808800],[24,120000000.0,120000000.0,24000000.0,6000000.0,1132380],[25,160000000.0,160000000.0,32000000.0,8000000.0,1585320],[26,210000000.0,210000000.0,40000000.0,10500000.0,1823160],[27,300000000.0,300000000.0,60000000.0,15000000.0,2187780],[28,350000000.0,350000000.0,70000000.0,17500000.0,2515920],[29,450000000.0,450000000.0,90000000.0,22500000.0,2893320],[30,600000000.0,600000000.0,120000000.0,30000000.0,3471720]],"office_req":{"2":"Kitchen Lv 1","3":"Cell 1 Lv 2","4":"Factory Lv 3","5":"Cell 3 Lv 3","6":"Supply Center Lv 1, Shower Room 1 Lv 5","7":"Playground Lv 5","8":"Shieldbearer Barracks Lv 7","9":"Communications Center Lv 8, Medical Station Lv 1","10":"Shooter Barracks Lv 9, Lab Lv 1","11":"Communications Center Lv 10, Bomber Barracks Lv 10","12":"Communications Center Lv 11, Command Center Lv 1","13":"Communications Center Lv 12, Shieldbearer Barracks Lv 12","14":"Communications Center Lv 13, Shooter Barracks Lv 13","15":"Communications Center Lv 14, Bomber Barracks Lv 14","16":"Communications Center Lv 15, Lab Lv 15","17":"Communications Center Lv 16, Shieldbearer Barracks Lv 16","18":"Communications Center Lv 17, Shooter Barracks Lv 17","19":"Communications Center Lv 18, Bomber Barracks Lv 18","20":"Communications Center Lv 19, Lab Lv 19","21":"Communications Center Lv 20, Shieldbearer Barracks Lv 20","22":"Communications Center Lv 21, Shooter Barracks Lv 21","23":"Communications Center Lv 22, Bomber Barracks Lv 22","24":"Communications Center Lv 23, Lab Lv 23","25":"Communications Center Lv 24 (second building not confirmed yet)","26":"Communications Center Lv 25, Shooter Barracks Lv 25","27":"Communications Center Lv 26, Bomber Barracks Lv 26","28":"Communications Center Lv 27, Lab Lv 27","29":"Communications Center Lv 28, Shieldbearer Barracks Lv 28","30":"Communications Center Lv 29, Shooter Barracks Lv 29"},"vip":[4980,9980,24000,59000,82000,119000,201000,698000,1202000,2380000,4820000],"hstar":[0,20,60,175,475,1075],"sat_r":[[1565,10],[2840,20],[4730,40],[7480,60]],"sat_sr":[[1740,20],[3125,40],[5205,60],[8225,100],[12350,150],[17565,200]],"sat_ssr":[280,120,130,145,155,165,175,185,205,225,240,260,275,290,310,325,340,355,380,405,430,450,470,495,515,540,560,580,615,655,685,720,750,785,820,850,885,915,960,1010,1055,1100,1140,1185,1230,1275,1320,1360,1415,1475,1530,1585,1640,1695,1750,1805,1860,1915,1985,2055,2120,2185,2250,2315,2380,2445,2510,2575,2640,2710,2745,2780,2815,2850,2885,2920,2955,2990,3025,3060,3105,3145,3185,3225,3265,3305,3345,3385,3425,3470],"sat_bt":[30,60,100,150,210,280,360,450,500],"pa":[[10,1200,20,0],[20,2310,30,0],[30,3600,40,10],[40,5320,60,15],[50,7560,80,20],[60,10260,100,30],[70,19400,130,40],[80,24800,160,50],[90,30300,190,70],[100,36300,230,90]]};
 const KEY='hotties-calc-v1';
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
@@ -132,28 +127,29 @@ const EX={
   't_0_c':3,'t_0_t':9,'t_3_c':0,'t_3_t':6,'t_have_w':2000,'t_have_k':2500,
   'r_0_c':0,'r_0_t':12,'r_1_c':5,'r_1_t':12,
   'p_0_c':100,'p_0_t':140,'p_1_c':110,'p_1_t':130,
-  'y_0_1_c':2,'y_0_1_t':6,'y_1_1_c':0,'y_1_1_t':5,'y_0_0_c':1,'y_0_0_t':5,'y_have_0':1200,'y_cards':530000,'y_cores':2500,'y_other':100
+  'o_c':20,'o_tg':25,'sa_sc':30,'sa_st':60,'sa_rt':20,'sa_yt':30,'sa_hd':20000,'hs_0_c':2,'hs_0_t':4,'hs_1_c':3,'hs_1_t':4,'v_c':8,'v_t':10,'pa_c':20,'pa_t':50,'y_0_1_c':2,'y_0_1_t':6,'y_1_1_c':0,'y_1_1_t':5,'y_0_0_c':1,'y_0_0_t':5,'y_have_0':1200,'y_cards':530000,'y_cores':2500,'y_other':100
 };
 if(!Object.keys(S).length){S=Object.assign({},EX);examples=true;}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 const g=(k,lo=0,hi=1e12)=>clamp(parseInt(S[k])||0,lo,hi);
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const ni=(k,o={})=>{const lo=o.min??0,hi=o.max??1e12;return `<input type="number" inputmode="numeric" id="${esc(k)}" data-k="${esc(k)}" data-min="${lo}" data-max="${hi}" min="${lo}" ${o.max!=null?`max="${hi}"`:''} class="${o.cls||''}" value="${esc(S[k]??0)}" aria-label="${esc(o.label||k)}">`};
+const ni=(k,o={})=>{const lo=o.min??0,hi=o.max??1e12;return `<input type="number" inputmode="numeric" id="${k}" data-k="${k}" data-min="${lo}" data-max="${hi}" min="${lo}" ${o.max!=null?`max="${hi}"`:''} class="${o.cls||''}" value="${S[k]??0}" aria-label="${o.label||k}">`};
+const out=(k,cls='')=>`<span data-o="${k}" class="${cls}">0</span>`;
 const sumRange=(rows,lvlIdx,lo,hi,valIdx)=>rows.reduce((a,r)=>a+(r[lvlIdx]>lo&&r[lvlIdx]<=hi?r[valIdx]:0),0);
 const totalsBox=items=>`<div class="totals">${items.map(([l,k,hl])=>`<div class="${hl?'hl':''}"><span>${l}</span><b data-o="${k}">0</b></div>`).join('')}</div>`;
-const lead=(t,p,reset)=>`<div class="lead"><div><h2>${t}</h2><p>${p}</p></div><button class="btn" data-reset="${reset}">Clear this tab</button></div>`;
+const lead=(t,p,reset)=>`<div class="lead"><div><h2>${t}</h2><p>${p}</p></div>${reset?`<button class="btn" data-reset="${reset}">Clear this tab</button>`:''}</div>${TIPS[reset]||''}`;
 
+const TIPS={};
 const P=[];
 /* ---------- Base ---------- */
 P.push({id:'base',name:'Base',
  html(){
   const names=Object.keys(DATA.buildings);
-  return lead('Full base','Pick each building’s current and target level. Needs are totalled against the Forticlad (FC) you already hold.','b_')+
-  totalsBox([['Forticlad needed','b_fc'],['Refined FC needed','b_afc'],['Net FC to collect','b_netfc',1],['Net Refined FC to collect','b_netafc',1]])+
-  `<section class="box"><div class="scroll"><table><thead><tr><th>Building</th><th>Current</th><th>Target</th><th>FC</th><th>Refined FC</th></tr></thead><tbody>`+
-  names.map(n=>`<tr><td>${n}</td><td>${ni('b_'+n+'_c',{min:0,max:10,cls:'sm',label:n+' current level'})}</td><td>${ni('b_'+n+'_t',{min:0,max:10,cls:'sm',label:n+' target level'})}</td><td data-o="${esc('b_'+n+'_fc')}">0</td><td data-o="${esc('b_'+n+'_afc')}">0</td></tr>`).join('')+
+  return lead('Base upgrades','Pick each building’s current and target Forticlad level. The totals show the Forticlad Cores (FC) and Advanced Forticlad Cores (AFC) you need, minus what you already hold.','b_')+
+  totalsBox([['Forticlad Cores (FC) needed','b_fc'],['Advanced Forticlad Cores (AFC) needed','b_afc'],['FC still to collect','b_netfc',1],['AFC still to collect','b_netafc',1]])+
+  `<section class="box"><div class="inline" style="margin-bottom:10px"><span style="color:var(--muted);font-size:13.5px">Quick plan: set every target to</span><span class="seg">${[6,7,8,9,10].map(l=>`<button data-allt="${l}">Forticlad ${l}</button>`).join('')}</span></div><div class="scroll"><table><thead><tr><th>Building</th><th>Current</th><th>Target</th><th>FC</th><th>AFC</th></tr></thead><tbody>`+
+  names.map(n=>`<tr><td>${n}</td><td>${ni('b_'+n+'_c',{min:0,max:10,cls:'sm',label:n+' current level'})}</td><td>${ni('b_'+n+'_t',{min:0,max:10,cls:'sm',label:n+' target level'})}</td><td data-o="b_${n}_fc">0</td><td data-o="b_${n}_afc">0</td></tr>`).join('')+
   `</tbody></table></div></section>`+
-  `<section class="box"><h3>Owned</h3><div class="inline"><label>Owned FC ${ni('b_have_fc',{cls:'lg'})}</label><label>Owned Refined FC ${ni('b_have_afc',{cls:'lg'})}</label></div></section>`;
+  `<section class="box"><h3>What you have</h3><div class="inline"><label>FC you have ${ni('b_have_fc',{cls:'lg'})}</label><label>AFC you have ${ni('b_have_afc',{cls:'lg'})}</label></div></section>`;
  },
  calc(){
   const o={};let fc=0,afc=0;
@@ -169,20 +165,20 @@ P.push({id:'base',name:'Base',
 /* ---------- Robots ---------- */
 const CORE=['Solo','Rally','Defence'];
 const lookup=(tbl,chips)=>{let r=tbl[0];for(const row of tbl){if(row[0]<=chips)r=row;else break;}return r;};
-P.push({id:'robots',name:'Robots',
+P.push({id:'robots',name:'Power Armor',
  html(){
   const n=g('rmode',0,3)||2;
   const robotBlocks=Array.from({length:n},(_,i)=>`<section class="box"><h3>${i===0?'Robot 1 (main)':'Robot '+(i+1)}</h3><div class="scroll"><table><thead><tr><th>Core type</th><th>Cores now</th><th>Chips held</th><th>Target cores</th><th>Chips needed</th><th>After leftovers</th><th>Boxes</th></tr></thead><tbody>`+
    CORE.map((c,j)=>`<tr><td>${c}</td><td data-o="rc${i}_${j}">0</td><td data-o="rh${i}_${j}">0</td><td>${ni(`rt${i}_${j}`,{min:0,max:5,cls:'sm',label:`Robot ${i+1} ${c} target cores`})}</td><td data-o="rn${i}_${j}">0</td><td data-o="ra${i}_${j}">0</td><td data-o="rb${i}_${j}" class="pos">0</td></tr>`).join('')+
    `<tr class="sub"><td>Total</td><td></td><td data-o="rh${i}_t">0</td><td></td><td data-o="rn${i}_t">0</td><td data-o="ra${i}_t">0</td><td data-o="rb${i}_t">0</td></tr></tbody></table></div></section>`).join('');
-  return lead('Robot cores','Enter the chips you hold for each core type. The split below shows how many cores each robot can reach with the fewest chips, then what each robot still needs.','r')+
+  return lead('Power Armor','Power Armor is what the game calls it. Some players say robots. Enter the chips you hold for each core type. The split below shows how many cores each armor can reach with the fewest chips, then what each one still needs.','r')+
   totalsBox([['Chips held','r_held'],['Chips spent on split','r_spent'],['Chips left over','r_left'],['Boxes still needed','r_boxes',1]])+
   `<div class="two"><section class="box"><h3>Chips you hold</h3><div class="scroll"><table><thead><tr><th>Core type</th><th>Chips</th><th>Main robot target (0–5)</th><th>Chips needed</th><th>Boxes</th></tr></thead><tbody>`+
   CORE.map((c,j)=>`<tr><td>${c}</td><td>${ni('chip'+j,{cls:'lg',label:c+' chips'})}</td><td>${ni('rs'+j,{min:0,max:5,cls:'sm',label:c+' single robot target'})}</td><td data-o="rs_n${j}">0</td><td data-o="rs_b${j}" class="pos">0</td></tr>`).join('')+
   `</tbody></table></div><p class="note">Boxes give 2 chips each, rounded up. The target column answers: what does one robot need to reach that core level?</p></section>`+
   `<section class="box"><h3>Core split</h3><div class="inline" style="margin-bottom:8px"><span style="color:var(--muted);font-size:13.5px">Robots</span><span class="seg"><button data-rmode="2" aria-pressed="${n===2}">2 robots</button><button data-rmode="3" aria-pressed="${n===3}">3 robots</button></span></div><div class="scroll"><table><thead><tr><th>Core type</th>${Array.from({length:n},(_,i)=>`<th>R${i+1}</th>`).join('')}<th>Total</th><th>Spent</th><th>Left</th></tr></thead><tbody>`+
   CORE.map((c,j)=>`<tr><td>${c}</td>${Array.from({length:n},(_,i)=>`<td data-o="rc${i}_${j}">0</td>`).join('')}<td data-o="rtot${j}">0</td><td data-o="rsp${j}">0</td><td data-o="rl${j}">0</td></tr>`).join('')+
-  `</tbody></table></div></section></div>`+robotBlocks;
+  `</tbody></table></div></section></div>`+robotBlocks+paLevels();
  },
  calc(){
   const n=g('rmode',0,3)||2,tbl=n===3?DATA.robot3:DATA.robot2,cost=DATA.robot_cost,o={};
@@ -201,8 +197,23 @@ P.push({id:'robots',name:'Robots',
   }
   for(let i=0;i<n;i++){o[`rh${i}_t`]=tot.h[i];o[`rn${i}_t`]=tot.n[i];o[`ra${i}_t`]=tot.a[i];o[`rb${i}_t`]=tot.b[i];boxes+=tot.b[i];}
   o.r_held=held;o.r_spent=spent;o.r_left=left;o.r_boxes=boxes;
+  Object.assign(o,paCalc());
   return o;
  }});
+
+
+/* ---------- Power Armor levels (LOJ XLab) ---------- */
+const paSel=(k,vals,lbl)=>`<select id="${k}" data-k="${k}" aria-label="${lbl}">${vals.map(v=>`<option value="${v}"${g(k)===v?' selected':''}>${v}</option>`).join('')}</select>`;
+function paLevels(){
+  return `<section class="box"><h3>Armor levels 1–100</h3><div class="inline" style="margin-bottom:10px"><label>From level ${paSel('pa_c',[1,10,20,30,40,50,60,70,80,90],'Armor level from')}</label><label>To level ${paSel('pa_t',[10,20,30,40,50,60,70,80,90,100],'Armor level to')}</label></div>`+
+  `<div class="totals"><div class="hl"><span>Prisoner Armor Data</span><b data-o="pa_d">0</b></div><div class="hl"><span>Power Modules</span><b data-o="pa_pm">0</b></div><div class="hl"><span>Advanced Power Modules</span><b data-o="pa_apm">0</b></div></div>`+
+  `<p class="note">Costs are listed in blocks of 10 levels, so pick the start and end of a block. Advanced Power Modules start at level 20.</p></section>`;
+}
+function paCalc(){
+  const c=g('pa_c',0,100),t=g('pa_t',0,100),o={pa_d:0,pa_pm:0,pa_apm:0};
+  DATA.pa.forEach(r=>{if(r[0]>c&&r[0]<=t){o.pa_d+=r[1];o.pa_pm+=r[2];o.pa_apm+=r[3];}});
+  return o;
+}
 
 /* ---------- Hero gear ---------- */
 P.push({id:'heroes',name:'Hero gear',
@@ -253,21 +264,21 @@ const tomeRows=[];TROOPS.forEach(t=>TB.forEach(b=>tomeRows.push([t,b])));
 P.push({id:'tomes',name:'Tomes',
  html(){
   let last='';
-  const rows=tomeRows.map(([t,b],i)=>{let h='';if(t!==last){h=`<tr class="grp"><td colspan="5">${t}</td></tr>`;last=t;}
-   return h+`<tr><td>${b}</td><td>${ni(`t_${i}_c`,{max:12,cls:'sm',label:t+' '+b+' current'})}</td><td>${ni(`t_${i}_t`,{max:12,cls:'sm',label:t+' '+b+' desired'})}</td><td data-o="t_${i}_w">0</td><td data-o="t_${i}_k">0</td></tr>`}).join('');
-  return lead('Tomes','Each troop has three Lethality and three HP books, levels 0–12. Needs are in Seals of Wisdom and Seals of Knowledge.','t_')+
-  totalsBox([['Wisdom needed','t_nw',1],['Knowledge needed','t_nk',1],['Wisdom, all books','t_tw'],['Knowledge, all books','t_tk']])+
-  `<section class="box"><div class="scroll"><table><thead><tr><th>Book</th><th>Current</th><th>Desired</th><th>Wisdom</th><th>Knowledge</th></tr></thead><tbody>${rows}`+
-  `<tr class="sub"><td>Grand total</td><td></td><td></td><td data-o="t_tw">0</td><td data-o="t_tk">0</td></tr>`+
-  `<tr><td>I have</td><td></td><td></td><td>${ni('t_have_w',{cls:'lg',label:'Wisdom owned'})}</td><td>${ni('t_have_k',{cls:'lg',label:'Knowledge owned'})}</td></tr>`+
-  `<tr class="sub"><td>Still need</td><td></td><td></td><td data-o="t_nw">0</td><td data-o="t_nk">0</td></tr></tbody></table></div>`+
-  `<p class="note">Maxing every book for one troop costs 31,920 Wisdom and 38,460 Knowledge; all three troops cost 95,760 and 115,380.</p></section>`;
+  const rows=tomeRows.map(([t,b],i)=>{let h='';if(t!==last){h=`<tr class="grp"><td colspan="6">${t}</td></tr>`;last=t;}
+   return h+`<tr><td>${b}</td><td>${ni(`t_${i}_c`,{max:18,cls:'sm',label:t+' '+b+' current'})}</td><td>${ni(`t_${i}_t`,{max:18,cls:'sm',label:t+' '+b+' desired'})}</td><td data-o="t_${i}_w">0</td><td data-o="t_${i}_k">0</td><td data-o="t_${i}_m">0</td></tr>`}).join('');
+  return lead('Tomes','Each troop has three Lethality and three HP books, levels 0–18. Needs are in Seals of Wisdom, Seals of Knowledge and, from level 13, Seals of Mystery Tome.','t_')+
+  totalsBox([['Wisdom needed','t_nw',1],['Knowledge needed','t_nk',1],['Mystery Tome Seals needed','t_nm',1],['Wisdom, all books','t_tw'],['Knowledge, all books','t_tk'],['Mystery Tome Seals, all books','t_tm']])+
+  `<section class="box"><div class="scroll"><table><thead><tr><th>Book</th><th>Current</th><th>Desired</th><th>Wisdom</th><th>Knowledge</th><th>Mystery</th></tr></thead><tbody>${rows}`+
+  `<tr class="sub"><td>Grand total</td><td></td><td></td><td data-o="t_tw">0</td><td data-o="t_tk">0</td><td data-o="t_tm">0</td></tr>`+
+  `<tr><td>I have</td><td></td><td></td><td>${ni('t_have_w',{cls:'lg',label:'Wisdom owned'})}</td><td>${ni('t_have_k',{cls:'lg',label:'Knowledge owned'})}</td><td>${ni('t_have_m',{cls:'lg',label:'Mystery Tome Seals owned'})}</td></tr>`+
+  `<tr class="sub"><td>Still need</td><td></td><td></td><td data-o="t_nw">0</td><td data-o="t_nk">0</td><td data-o="t_nm">0</td></tr></tbody></table></div></section>`;
  },
  calc(){
-  const o={};let w=0,k=0;
-  tomeRows.forEach((_,i)=>{const c=g(`t_${i}_c`,0,12),t=g(`t_${i}_t`,0,12);
-   const a=sumRange(DATA.tome,1,c,t,2),b=sumRange(DATA.tome,1,c,t,3);o[`t_${i}_w`]=a;o[`t_${i}_k`]=b;w+=a;k+=b;});
-  o.t_tw=w;o.t_tk=k;o.t_nw=Math.max(0,w-g('t_have_w'));o.t_nk=Math.max(0,k-g('t_have_k'));return o;
+  const o={};let w=0,k=0,m=0;
+  tomeRows.forEach((_,i)=>{const c=g(`t_${i}_c`,0,18),t=g(`t_${i}_t`,0,18);
+   const a=sumRange(DATA.tome,1,c,t,2),b=sumRange(DATA.tome,1,c,t,3),d=sumRange(DATA.tome,1,c,t,4);
+   o[`t_${i}_w`]=a;o[`t_${i}_k`]=b;o[`t_${i}_m`]=d;w+=a;k+=b;m+=d;});
+  o.t_tw=w;o.t_tk=k;o.t_tm=m;o.t_nw=Math.max(0,w-g('t_have_w'));o.t_nk=Math.max(0,k-g('t_have_k'));o.t_nm=Math.max(0,m-g('t_have_m'));return o;
  }});
 
 /* ---------- Reformation ---------- */
@@ -325,8 +336,8 @@ P.push({id:'hyperalloy',name:'Hyperalloy',
   `<tr><td>Total required</td>${RES.map((_,j)=>`<td data-o="y_t${j}">0</td>`).join('')}</tr>`+
   `<tr><td>I have</td>${RES.map((_,j)=>`<td>${ni('y_have_'+j,{cls:'lg',label:RES[j]+' owned'})}</td>`).join('')}</tr>`+
   `<tr class="sub"><td>Still needed</td>${RES.map((_,j)=>`<td data-o="y_n${j}">0</td>`).join('')}</tr></tbody></table></div></section>`+
-  `<section class="box"><h3>Daily exchange estimate</h3><div class="inline"><label>Gold cards to exchange ${ni('y_cards',{cls:'lg'})}</label><label>FC cores to exchange ${ni('y_cores',{cls:'lg'})}</label><label>Other daily Hyperalloy ${ni('y_other',{cls:'lg'})}</label></div>`+
-  `<p class="note">265,000 gold cards give 50 Hyperalloy and 2,500 FC cores give 3,000, in whole batches. From cards: <b data-o="y_fc">0</b>. From cores: <b data-o="y_fo">0</b>.</p></section>`;
+  `<section class="box"><h3>Daily exchange estimate</h3><div class="inline"><label>Gold cards to exchange ${ni('y_cards',{cls:'lg'})}</label><label>Forticlad Cores (FC) to exchange ${ni('y_cores',{cls:'lg'})}</label><label>Other daily Hyperalloy ${ni('y_other',{cls:'lg'})}</label></div>`+
+  `<p class="note">265,000 gold cards give 50 Hyperalloy and 2,500 Forticlad Cores give 3,000, in whole batches. From cards: <b data-o="y_fc">0</b>. From cores: <b data-o="y_fo">0</b>.</p></section>`;
  },
  calc(){
   const o={},tot=Array(6).fill(0);
@@ -341,6 +352,299 @@ P.push({id:'hyperalloy',name:'Hyperalloy',
   return o;
  }});
 
+
+
+/* ---------- New panels from LOJ XLab data ---------- */
+const short=n=>{const f=x=>String(+x.toFixed(2));return n>=1e9?f(n/1e9)+'B':n>=1e6?f(n/1e6)+'M':n>=1e3?f(n/1e3)+'K':String(n);};
+const fmtTime=s=>{const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;return d?`${d}d ${h}h ${m}m`:h?`${h}h ${m}m`:m?`${m}m`:`${x}s`;};
+const officePanel={id:'office',name:'Office',
+ html(){
+  return lead('Warden’s Office 2–30','Pick your Office level now and the one you want. The totals add up resources and build time for every level in between, before any speed-ups.','o_')+
+  totalsBox([['Food','o_f'],['Wood','o_w'],['Steel','o_s'],['Gasoline','o_g'],['Total in wood','o_wood',1],['Build time','o_t',1]])+
+  `<section class="box"><div class="inline" style="margin-bottom:10px"><label>Office level now ${ni('o_c',{min:1,max:30,cls:'sm',label:'Office level now'})}</label><label>Target level ${ni('o_tg',{min:1,max:30,cls:'sm',label:'Office target level'})}</label></div>`+
+  `<p class="note" style="margin:0 0 10px" data-o="o_next">Enter a target level above your current one.</p>`+
+  `<div class="scroll"><table><thead><tr><th>Level</th><th style="text-align:left">Needs first</th><th>Food</th><th>Wood</th><th>Steel</th><th>Gas</th><th>Time</th></tr></thead><tbody data-oh="o_rows"></tbody></table></div>`+
+  `<p class="note">Total in wood prices every resource in wood: 1 steel is 5 wood and 1 gasoline is 20 wood.</p></section>`;
+ },
+ calc(){
+  const c=g('o_c',1,30),t=g('o_tg',1,30),o={};let f=0,w=0,st=0,ga=0,tm=0,rows='';
+  DATA.office.forEach(r=>{if(r[0]>c&&r[0]<=t){f+=r[1];w+=r[2];st+=r[3];ga+=r[4];tm+=r[5];
+   rows+=`<tr><td>${r[0]}</td><td style="text-align:left;white-space:normal;min-width:220px">${DATA.office_req[r[0]]}</td><td>${r[1]?short(r[1]):'–'}</td><td>${short(r[2])}</td><td>${r[3]?short(r[3]):'–'}</td><td>${r[4]?short(r[4]):'–'}</td><td>${fmtTime(r[5])}</td></tr>`;}});
+  o.o_f=f;o.o_w=w;o.o_s=st;o.o_g=ga;o.o_wood=f+w+5*st+20*ga;o.o_t=tm?fmtTime(tm):'0';
+  o.o_rows=rows||`<tr><td colspan="7" style="text-align:left;color:var(--muted)">No levels selected.</td></tr>`;
+  o.o_next=c<30?`Next level, Office ${c+1}, needs: ${DATA.office_req[c+1]}.`:'Office is at level 30.';
+  return o;
+ }};
+
+const selTen=(k,max,lbl)=>`<select id="${k}" data-k="${k}" aria-label="${lbl}">${Array.from({length:max/10+1},(_,i)=>`<option value="${i*10}"${g(k)===i*10?' selected':''}>${i*10}</option>`).join('')}</select>`;
+const satPanel={id:'satellite',name:'Satellites',
+ html(){
+  return lead('Satellites','Data Disks pay for levels. Planet Coins pay for a breakthrough every 10 levels. Rare satellites go to level 40, SR to 60 and SSR to 90.','sa_')+
+  totalsBox([['Data Disks needed','sa_d'],['Planet Coins needed','sa_c'],['Disks still to collect','sa_nd',1],['Coins still to collect','sa_nc',1]])+
+  `<div class="two"><section class="box"><h3>Rare and SR (by 10 levels)</h3><table><thead><tr><th>Grade</th><th>From</th><th>To</th><th>Disks</th><th>Coins</th></tr></thead><tbody>`+
+  `<tr><td>Rare</td><td>${selTen('sa_rc',40,'Rare from')}</td><td>${selTen('sa_rt',40,'Rare to')}</td><td data-o="sa_rd">0</td><td data-o="sa_rp">0</td></tr>`+
+  `<tr><td>SR</td><td>${selTen('sa_yc',60,'SR from')}</td><td>${selTen('sa_yt',60,'SR to')}</td><td data-o="sa_yd">0</td><td data-o="sa_yp">0</td></tr></tbody></table></section>`+
+  `<section class="box"><h3>SSR (level by level)</h3><table><thead><tr><th>Grade</th><th>From</th><th>To</th><th>Disks</th><th>Coins</th></tr></thead><tbody>`+
+  `<tr><td>SSR</td><td>${ni('sa_sc',{max:90,cls:'sm',label:'SSR from level'})}</td><td>${ni('sa_st',{max:90,cls:'sm',label:'SSR to level'})}</td><td data-o="sa_sd">0</td><td data-o="sa_sp">0</td></tr></tbody></table></section></div>`+
+  `<section class="box"><h3>What you have</h3><div class="inline"><label>Data Disks ${ni('sa_hd',{cls:'lg'})}</label><label>Planet Coins ${ni('sa_hc',{cls:'lg'})}</label></div></section>`;
+ },
+ calc(){
+  const o={},band=(tbl,c,t)=>{let d=0,p=0;tbl.forEach((r,i)=>{const hi=(i+1)*10;if(hi>c&&hi<=t){d+=r[0];p+=r[1];}});return [d,p];};
+  const [rd,rp]=band(DATA.sat_r,g('sa_rc',0,40),g('sa_rt',0,40));
+  const [yd,yp]=band(DATA.sat_sr,g('sa_yc',0,60),g('sa_yt',0,60));
+  const sc=g('sa_sc',0,90),st=g('sa_st',0,90);let sd=0,sp=0;
+  for(let n=sc+1;n<=st;n++){sd+=DATA.sat_ssr[n-1];if(n%10===0)sp+=DATA.sat_bt[n/10-1];}
+  Object.assign(o,{sa_rd:rd,sa_rp:rp,sa_yd:yd,sa_yp:yp,sa_sd:sd,sa_sp:sp});
+  o.sa_d=rd+yd+sd;o.sa_c=rp+yp+sp;o.sa_nd=Math.max(0,o.sa_d-g('sa_hd'));o.sa_nc=Math.max(0,o.sa_c-g('sa_hc'));return o;
+ }};
+
+const hsPanel={id:'herostars',name:'Hero stars',
+ html(){
+  const rows=Array.from({length:10},(_,i)=>`<tr><td><input type="text" id="hs_${i}_n" data-k="hs_${i}_n" maxlength="24" placeholder="Hero ${i+1}" value="${(S['hs_'+i+'_n']||'').replace(/"/g,'&quot;')}" aria-label="Hero ${i+1} name"></td><td>${ni(`hs_${i}_c`,{max:5,cls:'sm',label:'Hero '+(i+1)+' stars now'})}</td><td>${ni(`hs_${i}_t`,{max:5,cls:'sm',label:'Hero '+(i+1)+' target stars'})}</td><td data-o="hs_${i}_s">0</td></tr>`).join('');
+  return lead('Hero stars','List the heroes you want to star up. Stars run from 0 (not recruited) to 5. Costs are in hero shards.','hs_')+
+  totalsBox([['Hero shards needed','hs_total',1],['Heroes to upgrade','hs_count'],['Shards you have','hs_have_o'],['Still to collect','hs_need',1]])+
+  `<section class="box"><div class="scroll"><table><thead><tr><th>Hero</th><th>Stars now</th><th>Target</th><th>Shards</th></tr></thead><tbody>${rows}`+
+  `<tr><td>Shards I have</td><td></td><td></td><td>${ni('hs_have',{cls:'lg',label:'Hero shards owned'})}</td></tr></tbody></table></div></section>`;
+ },
+ calc(){
+  const o={},cum=DATA.hstar;let tot=0,n=0;
+  for(let i=0;i<10;i++){const c=g(`hs_${i}_c`,0,5),t=g(`hs_${i}_t`,0,5),v=t>c?cum[t]-cum[c]:0;o[`hs_${i}_s`]=v;tot+=v;if(v)n++;}
+  o.hs_total=tot;o.hs_count=n;o.hs_have_o=g('hs_have');o.hs_need=Math.max(0,tot-g('hs_have'));return o;
+ }};
+
+const vipPanel={id:'vip',name:'VIP',
+ html(){
+  return lead('VIP levels','VIP 1 to 12. One VIP point costs 2 diamonds, so the diamond cost is double the EXP.','v_')+
+  totalsBox([['VIP EXP needed','v_exp',1],['Diamonds','v_dia'],['EXP still needed','v_need',1],['Share of the climb to VIP 12','v_share']])+
+  `<section class="box"><div class="inline"><label>VIP level now ${ni('v_c',{min:1,max:12,cls:'sm',label:'VIP level now'})}</label><label>Target VIP ${ni('v_t',{min:1,max:12,cls:'sm',label:'Target VIP level'})}</label><label>VIP EXP you have ${ni('v_have',{cls:'lg'})}</label></div></section>`;
+ },
+ calc(){
+  const c=g('v_c',1,12),t=g('v_t',1,12),o={};let e=0;DATA.vip.forEach((x,i)=>{const lvl=i+2;if(lvl>c&&lvl<=t)e+=x;});
+  o.v_exp=e;o.v_dia=e*2;o.v_need=Math.max(0,e-g('v_have'));o.v_share=Math.round(e/9599960*100)+'%';return o;
+ }};
+
+const SVS=[
+ {n:'Forticlad Core (FC)',pts:3000,days:[1,2,5],get:o=>o.b_fc},
+ {n:'Advanced Forticlad Core (AFC)',pts:45000,days:[1,2,5],get:o=>o.b_afc},
+ {n:'Hyperalloy',pts:1500,days:[1,2,5],get:o=>o.y_t0},
+ {n:'Exclusive Equipment parts',pts:12000,days:[4,5],get:o=>o.h_total},
+ {n:'Precision Gears',pts:6000,days:[4,5],get:o=>o.r_g},
+ {n:'Magnets',pts:3000,days:[4,5],get:o=>o.r_m+o.p_m},
+ {n:'Potential Coils',pts:60000,days:[4,5],get:o=>o.p_k},
+ {n:'Advanced Power Modules',pts:9600,days:[3,5],get:o=>o.pa_apm},
+ {n:'Power Modules',pts:1920,days:[3,5],get:o=>o.pa_pm}
+];
+
+const TP=[9,12,15,24,36,54,75,105,135,180,216];
+function svsExtra(){
+ const B=[['Day 1','Construction',''],['Day 2','Research','Start a boosted troop training batch'],['Day 3','Healing',''],['Day 4','Training',''],['Day 5','Lethality','After 10 ST. Applies Day 5 and 6']];
+ const buffs=`<section class="box"><h3>Server 261 Supreme buffs</h3><div class="buffs">${B.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b><small>${x[2]||'&nbsp;'}</small></div>`).join('')}</div><p class="note">Our Supreme Warden sets these buffs for the server, so you will not find them on other sites. Battle plan training begins Wednesday or Thursday, with more details to come. Source: DTF 261 SvS Prep Week guide.</p></section>`;
+ const rows=TP.map((p,i)=>`<tr><td>Lv. ${i+1}</td><td>${p}</td><td>${ni('tr_n'+(i+1),{cls:'lg',label:'Soldiers trained at level '+(i+1)})}</td><td data-o="tr_r${i+1}">0</td></tr>`).join('');
+ const train=`<section class="box"><h3>Day 4 troop training points</h3><p class="note" style="margin:0 0 10px">Training a soldier scores the points for its level. Promoting a soldier scores the new level minus the old level. Enter how many soldiers you will train or promote.</p>`+
+  `<div class="two"><div><div class="scroll"><table><thead><tr><th>Level</th><th>Points each</th><th>Soldiers trained</th><th>Points</th></tr></thead><tbody>${rows}</tbody></table></div></div>`+
+  `<div><b style="font:600 14px var(--font-head)">Promotions</b><div class="inline" style="margin:8px 0"><label>From Lv. ${ni('tr_pf',{min:1,max:11,cls:'sm',label:'Promote from level'})}</label><label>To Lv. ${ni('tr_pt',{min:1,max:11,cls:'sm',label:'Promote to level'})}</label><label>Soldiers ${ni('tr_pc',{cls:'lg',label:'Soldiers promoted'})}</label></div><p class="note">Example: 1,000 soldiers promoted from Lv. 8 to Lv. 9 score (135 − 105) × 1,000 = 30,000 points.</p>`+
+  totalsBox([['Training points','tr_train'],['Promotion points','tr_promo'],['Day 4 troop total','tr_tot',1]])+`<div style="margin-top:10px"><button class="btn" data-reset="tr_">Clear training</button></div></div></div>`+
+  `<p class="note">Point values for levels 1 to 11 come from LOJ Strats. Training speedup minutes do not score on Day 4.</p></section>`;
+ const chk=tips([
+  '<b>Save materials.</b> Hold Forticlad materials, tomes, satellite chips and equipment parts for the days that score them. Open module chests on Days 3 and 5, and use hero shards and Reinforcement Spins on Days 2 and 3.',
+  '<b>Save speedups.</b> Speedups score on Days 1, 2 and 5. Training speedups do not score on Day 4.',
+  '<b>Buffs before you spend.</b> Check your Felon Yard Time (Phantom for construction, Feline for research, Black Widow for training) and your Duty position. Director of Justice helps construction, research and training. On Day 4, Director of Defense boosts training speed and capacity.',
+  '<b>Prison and Warden buffs.</b> The Training Capacity buff raises troops per batch and is separate from training speed. Warden buffs: Inspirational Speech (training speed, 10 minutes, 2-day cooldown) and Rapid Construction (construction speed, 10 minutes). Check your Power Armor buffs too.',
+  '<b>Order of play.</b> Confirm the event day and what it scores. Turn on the buffs first, start the construction, research or troop batch, then use speedups. For Day 4, set up the Felon, Duty position, Warden buff and prison buff before you start training.'
+ ],'LOJ Strats, SvS preparation page. Check the server 261 Supreme buff for the day too.');
+ return buffs+train+chk.replace('Tips and more info','Pre-SvS checklist');
+}
+const SVS_DAYS=['Forticlad','Gathering','Rallies','Training','Mixed'];
+const svsPanel={id:'svs',name:'SvS planner',
+ html(){
+  const rows=SVS.map((it,i)=>`<tr><td>${it.n}</td><td data-o="s_${i}_a">0</td>${[1,2,3,4,5].map(d=>`<td data-o="s_${i}_${d}">–</td>`).join('')}<td data-o="s_${i}_b">–</td></tr>`).join('');
+  return lead('SvS prep points','Each item scores points only on certain SvS days. This tab reads the amounts from your other tabs and shows which day each one should go on.','')+
+  totalsBox([['Best day for the whole plan','s_best',1],['Points on that day','s_bestpts'],['Points if each item goes on its best day','s_split',1]])+
+  `<section class="box"><div class="scroll"><table><thead><tr><th>Item</th><th>Your plan</th>${SVS_DAYS.map((d,i)=>`<th>Day ${i+1}<br>${d}</th>`).join('')}<th>Best day</th></tr></thead><tbody>${rows}`+
+  `<tr class="sub"><td>Points per day</td><td></td>${[1,2,3,4,5].map(d=>`<td data-o="s_t${d}">0</td>`).join('')}<td></td></tr></tbody></table></div>`+
+  `<p class="note">Amounts come from the Base, Hero gear, Power Armor, Reformation, Promotion and Hyperalloy tabs. A dash means the item scores nothing that day. Speedups score on Days 1, 2 and 5 only, at 90 points a minute, and are not tracked here. Day 4 also includes the troop training points below.</p></section>`+svsExtra();
+ },
+ calc(){
+  const all={};P.forEach(p=>{if(p.id!=='svs')Object.assign(all,p.calc());});
+  const o={},tot=[0,0,0,0,0,0];let split=0;
+  SVS.forEach((it,i)=>{const a=Math.round(it.get(all)||0);o[`s_${i}_a`]=a;let best=0,bd=0;
+   for(let d=1;d<=5;d++){if(it.days.includes(d)){const v=a*it.pts;o[`s_${i}_${d}`]=a?v:0;tot[d]+=v;if(a&&it.pts>=best){best=it.pts;}}else o[`s_${i}_${d}`]='–';}
+   const dl=it.days,ds=dl.length>1?'Day '+dl.slice(0,-1).join(', ')+' or '+dl[dl.length-1]:'Day '+dl[0];o[`s_${i}_b`]=a?ds:'–';split+=a*it.pts;});
+  let trn=0;for(let l=1;l<=11;l++){const n=g('tr_n'+l);o['tr_r'+l]=n*TP[l-1];trn+=n*TP[l-1];}
+  const pf=g('tr_pf',1,11),pt=g('tr_pt',1,11),pro=pt>pf?g('tr_pc')*(TP[pt-1]-TP[pf-1]):0;o.tr_train=trn;o.tr_promo=pro;o.tr_tot=trn+pro;tot[4]+=trn+pro;split+=trn+pro;
+  let bd=1;for(let d=1;d<=5;d++){o['s_t'+d]=tot[d];if(tot[d]>tot[bd])bd=d;}
+  o.s_best=tot[bd]?`Day ${bd} · ${SVS_DAYS[bd-1]}`:'Add amounts on other tabs';o.s_bestpts=tot[bd];o.s_split=split;return o;
+ }};
+P.splice(1,0,officePanel);
+P.push(satPanel,hsPanel,vipPanel,svsPanel);
+
+/* ---------- Tips and Start here ---------- */
+const tips=(items,src,extra='')=>`<details class="tips"><summary><span aria-hidden="true">💡</span> Tips and more info</summary><div class="body"><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>${extra}${src?`<p class="src">Sources: ${src}</p>`:''}</div></details>`;
+const tc=t=>t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace(' - ',' ');
+function troveTable(){
+  const m={},order=[];
+  DATA.collections.forEach(r=>{if(!m[r[1]]){m[r[1]]=[0,0,0,0];order.push(r[1]);}for(let j=0;j<4;j++)m[r[1]][j]+=r[4+j];});
+  return `<div class="scroll"><table><thead><tr><th>Collection type, all levels</th><th>Common</th><th>Rare</th><th>Precious</th><th>Legendary</th></tr></thead><tbody>`+
+   order.map(k=>`<tr><td>${tc(k)}</td>${m[k].map(v=>`<td>${fmt(v)}</td>`).join('')}</tr>`).join('')+`</tbody></table></div>`;
+}
+function promoTable(){
+  const R=[['Legendary T1','Legendary T2',100,120],['Legendary T2','Exotic',120,140],['Exotic','Exotic T1',140,160],['Exotic T1','Exotic T2',160,180],['Exotic T2','Exotic T3',180,200]];
+  return `<div class="scroll"><table><thead><tr><th>Levels</th><th>Tier change</th><th>Bolts</th><th>Magnets</th><th>Coils</th></tr></thead><tbody>`+
+   R.map(([a,b,lo,hi])=>`<tr><td>${lo}–${hi}</td><td style="text-align:left">${a} to ${b}</td><td>${fmt(sumRange(DATA.promo,0,lo,hi,1))}</td><td>${fmt(sumRange(DATA.promo,0,lo,hi,2))}</td><td>${fmt(sumRange(DATA.promo,0,lo,hi,3))}</td></tr>`).join('')+`</tbody></table></div>`;
+}
+const SRC={fc:'FC6–FC8 Guide by Nick #368',sheet:'the original spreadsheet by OWL'};
+TIPS['b_']=tips([
+ 'Levels here are Forticlad levels. Forticlad 1 to 5 only need Forticlad Cores (FC). From Forticlad 6 on, each upgrade also needs Advanced Forticlad Cores (AFC).',
+ 'Forticlad 9 and 10 add 16,100 FC and 3,335 AFC for the six main buildings. They have no Medical Station upgrade.',
+ 'Taking all seven buildings from Forticlad 5 to 8 costs 1,620 AFC and 18,250 FC. By level: Forticlad 6 is 345 AFC and 5,350 FC, Forticlad 7 is 525 AFC and 6,000 FC, and Forticlad 8 is 750 AFC and 6,900 FC.',
+ 'The FC you spend crafting AFC is not part of those totals. Plan for it on top.',
+ 'Each Forticlad level is built in 5 stages. The guide lists the per-stage cost as one fifth of the total, so you can spread the spending out.',
+ 'You craft AFC in the Forticlad Energy Station by exchanging FC. Exchanges 1 to 20 each week cost 40 FC for at least 2 AFC. Exchanges 21 to 40 cost 100 FC for at least 4 AFC. After 40, the cost and the AFC amount both rise, and the exact numbers are not published.',
+ 'The AFC you receive is random, so you can get more than the minimum.',
+ 'Your first exchange each day is half price, so do one every day.',
+ 'You can exchange at most 18,360 FC per week. The counter resets every week.',
+ 'Short on resources? Start with the Warden’s Office, the three Barracks and the Command Center.',
+ 'Forticlad 8 unlocks troop bonuses. Shieldbearers get +4% HP plus a skill that cuts incoming damage by an extra 14%. Bombers have a 20% chance to reduce damage taken by 25% when attacked. Shooters get +4% Lethality plus a Sniper skill that deals an extra 20% damage.'
+],SRC.fc+' and LOJ XLab');
+TIPS['r']=tips([
+ 'Upgrade pattern, repeated until your cores are maxed: Troop Lethality, then Shooter Lethality, then Troop HP, then Shield HP, then Activate Core. Then repeat.',
+ 'After every core in the tree is maxed, move on to Shooter HP, then Shieldbearer Lethality.',
+ 'Do last: the lowest-value upgrades. Only take these when you are out of better options or have spare cores.',
+ 'Why this order works: Lethality means faster kills, HP means better survivability, and Bombers are the lowest value.',
+ 'Chips to bring one armor to core level 1, 2, 3, 4 and 5: 2,160, 6,500, 18,100, 39,800 and 69,780. A box gives 2 chips.',
+ 'The core split shares your chips across 2 or 3 armors. The same leftover chips are subtracted from every armor\u2019s shortfall, so the box total can run a little low when you plan for several at once.',
+ 'Armor levels 1 to 100 take 141,050 Prisoner Armor Data, 1,040 Power Modules and 325 Advanced Power Modules. Levels 60 to 100 take 79% of the data, so treat this as a long project.'
+],'Power Armor Core Guide by Jermski (community Discord), '+SRC.sheet+' and LOJ XLab',
+ `<ol class="order"><li>Troop Lethality</li><li>Shooter Lethality</li><li>Troop HP</li><li>Shield HP</li><li>Activate Core, then repeat</li></ol>`);
+TIPS['h_']=tips([
+ 'Gear levels run from 0 to 10. Enter your current level and the one you want. Levels you already have cost nothing.',
+ 'Total materials to reach each level from 0: level 1 is 10, 2 is 35, 3 is 60, 4 is 105, 5 is 150, 6 is 215, 7 is 280, 8 is 365, 9 is 450 and 10 is 550.',
+ 'A hero shows Maxed once the current level is 10. Heroes are listed by season, with the newest at the bottom.'
+],SRC.sheet);
+TIPS['c_']=tips([
+ 'Every slot climbs from Uncommon to Exotic T3. Each type has a Base level and 1 to 3 stars. Pick where the slot is now and where you want it, and the calculator adds up every level in between.',
+ 'Taking one slot from the start to Exotic T3 costs 3,158,000 Common, 31,580 Rare, 7,325 Precious and 560 Legendary Trove Souvenir Coins. There are six slots, so a full set is six times that.',
+ 'Legendary coins are not needed until Exotic. Exotic Base is the first level that costs any.'
+],'Trove Collection table by BabyBliss and '+SRC.sheet,troveTable());
+TIPS['t_']=tips([
+ 'Each troop has six books: three Lethality and three HP. Seals of Wisdom and Seals of Knowledge pay for every level. Levels 13 to 18 also need Seals of Mystery Tome.',
+ 'One book from level 0 to 12 costs 5,320 Wisdom and 6,410 Knowledge. From 0 to 18 it costs 11,940 Wisdom, 14,590 Knowledge and 196 Mystery Tome Seals.',
+ 'All six books for one troop: 31,920 Wisdom and 38,460 Knowledge to level 12, or 71,640 Wisdom, 87,540 Knowledge and 1,176 Mystery Tome Seals to level 18. All three troops to level 18 cost 214,920, 262,620 and 3,528.',
+ 'The bonus stat for a book rises from 18.90% at level 1 to 126.00% at level 12 and 250.00% at level 18.',
+ 'The spreadsheet also lists an extra bonus when all six books of a troop reach level 3, 6, 9 and 12: 12%, 23%, 34% and 45%.',
+ 'Mystery Tome Seals are the wall for levels 13 to 18. Check how many you can get before you plan past level 12.'
+],SRC.sheet+', the Heart of War tome cost table and LOJ XLab\u2019s tome guide');
+TIPS['r_']=tips([
+ 'Reformation covers gloves, helmet, vest and shoes for each hero type, from level 0 to 20.',
+ 'Precision Gears cost 20 times the level you are reaching: level 1 costs 20, level 10 costs 200 and level 20 costs 400.',
+ 'Magnets are only needed from level 11. Level 11 costs 200 and each level after adds 200, up to 2,000 at level 20.',
+ 'One piece from 0 to 20 costs 4,200 gears and 11,000 magnets. All 12 pieces cost 50,400 gears and 132,000 magnets.'
+],SRC.sheet);
+TIPS['p_']=tips([
+ 'Promotion covers hero gear from level 100 to 200. Bolts are spent on every level, from 4,900 for level 101 up to 18,800 for level 200.',
+ 'Magnets and potential coils are only spent on a breakthrough, which comes every 20 levels starting at level 120. The cost counts once you reach that level.',
+ 'Totals for each 20-level range:'
+],'Hero Equip level guide (Kairuku) and '+SRC.sheet,promoTable());
+TIPS['y_']=tips([
+ 'Each Forticlad Lab level costs Hyperalloy plus food, wood, steel, gasoline and gold cards. Enter 0 for a technology you have not started.',
+ 'Each troop has its own lab progress. Tier 2 has four separate technologies (Lethality, ATK, DEF and HP). Tier 4 unlocks the T11 Bastion, so its level is 0 or 1.',
+ 'Fill in the I have row to see what is still missing, then the daily exchange box to estimate how many days that takes.',
+ '265,000 gold cards give 50 Hyperalloy and 2,500 Forticlad Cores give 3,000, in whole batches. Forticlad Cores are also needed for base upgrades, so check the Base tab before spending them here.'
+],'Forticlad Lab guide by Nick #368 and '+SRC.sheet);
+
+TIPS['o_']=tips([
+ 'The Comms Rule: Office level N needs the Communications Center at level N minus 1. Bring Comms up to your Office level before every upgrade and from Office 11 to 30 the Office never waits.',
+ 'From Office 11, each level also asks for one more building, in a fixed order: Bomber Barracks, Command Center (level 12 only), Shieldbearer Barracks, Shooter Barracks, Bomber Barracks, Lab, then repeat. The Needs first column shows it.',
+ 'Office 21 to 30 takes about 201 days of build time before speed-ups, so save your speed-ups for the Office and Comms.',
+ 'Your offline cap stops growing at Office 27, at 12 hours. After that, each level only adds Power.',
+ 'After Office 30 the Office moves to Forticlad levels. Office 30 to Forticlad 8 takes 52,500 Forticlad Cores and 1,620 Advanced Forticlad Cores. Use the Base tab to plan that part.',
+ 'Two numbers on the source table are still unconfirmed: the gasoline cost at level 7 and the second building for level 25.'
+],'Warden\\u2019s Office table by SgtCharles, in-game screenshots by MIR\\u00d6X, via LOJ XLab');
+TIPS['sa_']=tips([
+ 'Data Disks pay for levels. Planet Coins pay for the breakthrough every 10 levels, so plan your coins first.',
+ 'One SSR from 0 to 90 takes 135,040 Data Disks and 2,140 Planet Coins. Rare to 40 takes 16,615 disks and 130 coins. SR to 60 takes 48,210 disks and 570 coins.',
+ 'Disks climb late. SSR levels 80 to 90 take 32,855 disks, more than levels 0 to 40 together (18,655).',
+ 'Breakthroughs 70, 80 and 90 alone take 1,310 Planet Coins.',
+ 'Planet Coins come from the Satellite Promo Pack, Cosmic Exploration, Space Project, the Satellite Weekly Pass and the Planet Coin Pack. They can also buy Data Disks.',
+ 'Breakthrough coins are counted when you reach the 10-level mark, so a plan that ends at level 60 includes the level 60 breakthrough.'
+],'Satellite table by NICK, tested by MIR\\u00d6X and MOR\\u00d6X, via LOJ XLab');
+TIPS['hs_']=tips([
+ 'A 5-star hero takes 1,075 hero shards from recruit. More than half of that, 600, is the 5th star alone.',
+ 'Getting to 4 stars costs 475 shards and is the efficient stop for most heroes. Save the 5th star for heroes your main line-up uses.',
+ 'Shards for each star: 1 star is 20, 2 stars add 40, 3 stars add 115, 4 stars add 300 and 5 stars add 600.',
+ 'Every star is filled in 6 parts, and the 6th part is the expensive one. For stars 2 to 4 it costs 2.5 to 3 times the other parts.',
+ 'Skills stop at level 4 until the hero reaches 4 stars.',
+ 'The Legendary Hero Shard turns into shards of any Legendary hero you have recruited, except Phoenix and Tyronn.'
+],'Hero Star table by SgtCharles, in-game screenshots by MIR\\u00d6X, via LOJ XLab');
+TIPS['v_']=tips([
+ 'VIP 1 to 12 takes 9,599,960 VIP EXP, or about 19.2 million diamonds. One VIP point costs 2 diamonds.',
+ 'The last step, VIP 11 to 12, is half the whole climb (4.82 million EXP). It costs more than VIP 1 to 11 together.',
+ 'The jump at VIP 8 to 9 is 3.5 times the step before it (698,000 against 201,000). That is where the climb gets steep.',
+ 'VIP packs: 10 VIP points cost 20 diamonds, 100 cost 200, 1,000 cost 2,000 and 10,000 cost 20,000.'
+],'VIP table by NICK, checked by MIR\\u00d6X and MOR\\u00d6X, via LOJ XLab');
+TIPS['']=tips([
+ 'Each SvS day scores different items. Spend an item on a day that scores it, and check the best day column.',
+ 'Day 1 Forticlad: Advanced Forticlad Core 45,000, Cosmic Core 43,750, Satellite Chip 9,800, Forticlad Core 3,000, Hyperalloy 1,500.',
+ 'Day 2 Gathering: Reinforcement spin 24,000, Legendary shard 9,120, the same Forticlad items as Day 1, plus gathering. 1,000 wood, 200 steel and 50 gasoline are each worth 6 points.',
+ 'Day 3 Rallies: Beast rally 90,000, Fugitives 27,000 to 36,000, Advanced Power Module 9,600, Power Module 1,920, hero shards.',
+ 'Day 4 Training: Potential Coil 60,000, Cosmic Core 43,750, Exclusive Equipment part 12,000, Precision Gear 6,000, Magnet 3,000. No speedups score on this day.',
+ 'Day 5 Mixed: Potential Coil 60,000, Advanced Forticlad Core 45,000, Exclusive Equipment part 12,000, Advanced Power Module 9,600, Precision Gear 6,000, Forticlad Core 3,000, Magnet 3,000, Hyperalloy 1,500.',
+ 'Keep your Forticlad Cores whole in SvS week. The daily exchange turns 2,500 Cores into 3,000 Hyperalloy. On Day 1, 2 or 5 the 2,500 Cores score 7.5 million points, while the Hyperalloy they buy scores 4.5 million. LOJ XLab lists one open question: whether the exchange itself counts as using the Cores.',
+ 'These are the points if you spend the item on that day. They do not include speedups.'
+],'official LOJ Discord master guides (5-day points guide, Sep 2026) and LOJ XLab');
+
+function walls(){
+  const T=t=>DATA.hyper.filter(r=>r[0]===t).reduce((x,r)=>x+r[2],0);
+  const bast=T('T1')+4*T('T2')+T('T3')+T('T4'),full=bast+T('T5A')+T('T5B');
+  const rm=sumRange(DATA.reform,0,10,20,2),pm=sumRange(DATA.promo,0,100,200,2),pc=sumRange(DATA.promo,0,100,200,3);
+  const lc=DATA.collections.reduce((x,r)=>x+r[7],0),pl=DATA.sat_bt.reduce((x,y)=>x+y,0),ms=6*DATA.tome.reduce((x,r)=>x+r[4],0);
+  return [
+   ['Hyperalloy',`${fmt(bast)} to the Bastion, ${fmt(full)} for a full Lab`,'Forticlad Lab, one troop type'],
+   ['Magnets',`${fmt(rm)} for Reformation 11–20, ${fmt(pm)} per equipment piece for promotion 100–200`,'Reformation’s top levels and every promotion'],
+   ['Potential Coils',`${fmt(pc)} per equipment piece, 100–200`,'Promotion to Legendary T2 and above'],
+   ['Legendary coins',`${fmt(lc)} for every Exotic collection`,'Exotic Trove collections only'],
+   ['Planet Coins',`${fmt(pl)} for an SSR satellite to 90`,'A breakthrough every 10 levels'],
+   ['Mystery Tome Seals',`${fmt(ms)} per troop type, tome 12 to 18`,'Tome levels 13 to 18']
+  ];
+}
+P.unshift({id:'start',name:'Start here',
+ html(){
+  return `<div class="lead"><div><h2>Plan before you spend</h2><p>Enter what you have and what you want. Each tab adds up the cost for you, so you can see what is worth saving for.</p></div></div>`+
+  `<section class="box" style="border-color:var(--warn)"><h3>Still being checked</h3><p style="margin:0">This calculator is new, and a few numbers are still being double-checked against the game and other sources. Treat the totals as a close guide and confirm big costs in game. Found a mistake? Use <b>Report an issue</b> at the top of the page or email <a href="mailto:dtf261hottie@gmail.com?subject=Hotties%20Calculator%20issue">dtf261hottie@gmail.com</a>. Tell us the tab, the levels you entered and what looked wrong.</p></section>`+
+  `<ol class="steps"><li><b>Pick a tab</b><span>Choose what you are upgrading: base buildings, Power Armor, tomes, hero gear and so on.</span></li><li><b>Enter your levels</b><span>Type your current level and the level you want. Leave a row at 0 to skip it.</span></li><li><b>Read the totals</b><span>The boxes at the top show everything you need. Fill in what you already have to see what is still missing.</span></li></ol>`+
+  `<div class="two"><section class="box"><h3>Where to spend first</h3><ul>`+
+   `<li>Office: keep the Communications Center at your Office level, so the Office never waits.</li>`+
+   `<li>Forticlad base: start with the Warden’s Office, the three Barracks and the Command Center.</li>`+
+   `<li>Reach Forticlad 8 to unlock the troop bonuses for Shieldbearers, Bombers and Shooters.</li>`+
+   `<li>Do your first Forticlad Core exchange every day. It is half price.</li>`+
+   `<li>Plan around the weekly limit of 18,360 FC exchanged.</li>`+
+   `<li>Before SvS week, open the SvS planner to see which day each item scores on.</li></ul></section>`+
+  `<section class="box"><h3>Where is your next wall?</h3><p class="note" style="margin:0 0 8px">Six items stop late-game players. Each one gates a different upgrade.</p><ul>`+
+   walls().map(w=>`<li><b>${w[0]}:</b> ${w[1]}. <span style="color:var(--muted)">Gates ${w[2]}.</span></li>`).join('')+`</ul></section></div>`+
+  `<section class="box"><h3>Terms</h3><dl class="gl">`+
+   `<dt>FC</dt><dd>Normal Forticlad Core. Pays for Forticlad base upgrades and can be exchanged for Hyperalloy.</dd>`+
+   `<dt>AFC</dt><dd>Advanced Forticlad Core. Crafted from FC in the Forticlad Energy Station and needed from Forticlad 6.</dd>`+
+   `<dt>Power Armor</dt><dd>The game’s name for what many players call robots. The Power Armor tab covers both names.</dd>`+
+   `<dt>Hyperalloy</dt><dd>The main cost of Forticlad Lab technologies.</dd>`+
+   `<dt>Seals of Wisdom, Knowledge and Mystery Tome</dt><dd>Pay for tome levels. Mystery Tome Seals start at level 13.</dd>`+
+   `<dt>Trove Souvenir Coins</dt><dd>Common, Rare, Precious and Legendary coins that pay for trove collection levels.</dd>`+
+   `<dt>Bolts, Magnets, Potential Coils</dt><dd>Pay for hero gear promotion from level 100 to 200.</dd>`+
+   `<dt>Precision Gears and Magnets</dt><dd>Pay for equipment reformation.</dd>`+
+   `<dt>Data Disks and Planet Coins</dt><dd>Data Disks pay for satellite levels. Planet Coins pay for the breakthrough every 10 levels.</dd>`+
+   `<dt>Chips and boxes</dt><dd>Power Armor core currency. One box gives 2 chips.</dd>`+
+   `<dt>SvS</dt><dd>The server-versus-server event. Each of its five prep days scores different items.</dd></dl></section>`+
+  `<section class="box"><h3>Credits</h3><ul>`+
+   `<li>Formula credit: this calculator was inspired by OWL, a Lands of Jail moderator. He built the original spreadsheet, and the starting formulas came from it. The other tabs, data checks and later additions were added afterward by DTF 261.</li>`+
+   `<li><a href="https://lojxlab.com/upgrades/" target="_blank" rel="noopener">LOJ XLab</a>: Warden’s Office, Power Armor levels, satellite, VIP, hero star and SvS day data, tome costs to level 18, and cross-checks on our other tables.</li>`+
+   `<li>Original tables credited by LOJ XLab: Nick (satellite, VIP, Forticlad Lab), SgtCharles (Warden’s Office, hero star), Kairuku (hero equipment). In-game checks by MIRÖX and MORÖX.</li>`+
+   `<li>FC6–FC8 Guide and Forticlad Lab costs: Nick #368.</li>`+
+   `<li>Tome cost table: Heart of War.</li>`+
+   `<li>Power Armor Core Guide: Jermski, from the community Discord.</li>`+
+   `<li>Trove Collection table: BabyBliss.</li></ul>`+
+   `<p class="note">Game data © Singapore Just Game Technology. This calculator is fan-made and is not affiliated with the publisher. Your entries are saved in this browser only. Use Clear this tab to start a tab over.</p></section>`;
+ },
+ calc(){return {};}});
+
 /* ---------- App shell ---------- */
 const tabsEl=document.getElementById('tabs'),mainEl=document.getElementById('main');
 let cur=P[0].id;
@@ -349,6 +653,7 @@ function show(id){
   cur=P.find(p=>p.id===id)?id:P[0].id;
   tabsEl.innerHTML=P.map(p=>`<button role="tab" data-tab="${p.id}" aria-selected="${p.id===cur}">${p.name}</button>`).join('');
   mainEl.innerHTML=bannerHtml()+P.find(p=>p.id===cur).html();
+  const rp=document.getElementById('rep');if(rp)rp.href='mailto:dtf261hottie@gmail.com?subject='+encodeURIComponent('Hotties Calculator issue: '+(P.find(p=>p.id===cur)||{}).name)+'&body='+encodeURIComponent('Tab: '+(P.find(p=>p.id===cur)||{}).name+'\nWhat I entered:\nWhat I expected:\nWhat I saw:\n');
   update();
 }
 function update(){
@@ -358,46 +663,41 @@ function update(){
     el.textContent=typeof v==='number'?fmt(v):v;
     if(el.classList.contains('pill'))el.className='pill'+(v==='Maxed'?'':' no');
   });
+  mainEl.querySelectorAll('[data-oh]').forEach(el=>{const v=o[el.dataset.oh];if(v!==undefined)el.innerHTML=v;});
 }
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;S[k]=e.target.value;save();update();});
 document.addEventListener('change',e=>{
   const t=e.target,k=t.dataset&&t.dataset.k;if(!k)return;
-  if(t.tagName==='INPUT'){const v=clamp(parseInt(t.value)||0,+t.dataset.min,+t.dataset.max);t.value=v;S[k]=v;}
+  if(t.tagName==='INPUT'&&t.type==='text'){S[k]=t.value;}
+  else if(t.tagName==='INPUT'){const v=clamp(parseInt(t.value)||0,+t.dataset.min,+t.dataset.max);t.value=v;S[k]=v;}
   else S[k]=t.value;
   save();update();
 });
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.tab){location.hash=b.dataset.tab;return;}
+  if(b.dataset.allt){Object.keys(DATA.buildings).forEach(n=>{S['b_'+n+'_t']=+b.dataset.allt;});save();show(cur);return;}
   if(b.dataset.rmode){S.rmode=+b.dataset.rmode;save();show(cur);return;}
-  if(b.dataset.reset){const pre=b.dataset.reset;Object.keys(S).forEach(k=>{if(pre==='r'?/^(chip|rt|rs|rmode)/.test(k):k.startsWith(pre))delete S[k];});save();show(cur);return;}
+  if(b.dataset.reset){const pre=b.dataset.reset;Object.keys(S).forEach(k=>{if(pre==='r'?/^(chip|rt|rs|rmode|pa_)/.test(k):k.startsWith(pre))delete S[k];});save();show(cur);return;}
+  if(b.id==='bkOpen'){const bk=document.getElementById('bk');bk.hidden=!bk.hidden;if(!bk.hidden){document.getElementById('bkText').value=bkCode();bkMsg('');}return;}
+  if(b.id==='bkClose'){document.getElementById('bk').hidden=true;return;}
+  if(b.id==='bkCopy'){const ta=document.getElementById('bkText');ta.value=bkCode();ta.select();const pr=navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(ta.value):Promise.reject();pr.then(()=>bkMsg('Code copied. Keep it somewhere safe.'),()=>bkMsg('Code selected. Copy it with your keyboard or the long-press menu.'));return;}
+  if(b.id==='bkRestore'){restoreCode(document.getElementById('bkText').value);return;}
   if(b.id==='clearAll'){S={_c:1};examples=false;save();show(cur);}
 });
+function bkCode(){try{return 'HC1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));}catch(e){return '';}}
+function bkMsg(t){document.getElementById('bkMsg').textContent=t;}
+function restoreCode(txt){
+  try{
+    const o=JSON.parse(decodeURIComponent(escape(atob(String(txt).trim().replace(/^HC1:/,'')))));
+    if(!o||typeof o!=='object'||Array.isArray(o))throw new Error('bad');
+    const n={};Object.keys(o).forEach(k=>{const v=o[k];if(/^[\w' .-]{1,60}$/.test(k)&&(typeof v==='number'||(typeof v==='string'&&v.length<200)))n[k]=v;});
+    if(!Object.keys(n).length)throw new Error('empty');
+    n._c=1;S=n;examples=false;save();show(cur);bkMsg('Restored '+(Object.keys(n).length-1)+' entries.');
+  }catch(e){bkMsg('That code did not work. Copy the whole code and try again.');}
+}
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1)||P[0].id);
-
-/* ---------- Backup / restore ---------- */
-const dlg=document.getElementById('backupDlg'),txt=document.getElementById('backupTxt'),msg=document.getElementById('backupMsg');
-const encode=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-const decode=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
-document.getElementById('backupBtn').onclick=()=>{txt.value=encode(S);msg.textContent='';dlg.showModal?dlg.showModal():dlg.setAttribute('open','');};
-document.getElementById('closeDlg').onclick=()=>dlg.close?dlg.close():dlg.removeAttribute('open');
-document.getElementById('copyBtn').onclick=async()=>{
-  try{await navigator.clipboard.writeText(txt.value);msg.textContent='Copied.';}
-  catch(e){txt.select();msg.textContent='Select all and copy the code manually.';}
-};
-document.getElementById('restoreBtn').onclick=()=>{
-  try{const o=decode(txt.value);if(!o||typeof o!=='object'||Array.isArray(o))throw 0;
-    S=o;examples=false;save();show(cur);msg.textContent='Restored. Your numbers are loaded.';}
-  catch(e){msg.textContent='That code could not be read. Check you pasted the whole thing.';}
-};
-
-/* ---------- Install + offline ---------- */
-let deferredPrompt=null;const installBtn=document.getElementById('installBtn');
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.hidden=false;});
-installBtn.onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.hidden=true;};
-window.addEventListener('appinstalled',()=>{installBtn.hidden=true;});
-if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 </script>
-</body>
-</html>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+<style>:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#030915;--surface:#0b172b;--fg:#f2f7ff;--muted:#9fb4cf;--line:#1f4470;--accent:#4ba3ff;--accent-fg:#03101f;--accent-soft:#10305a;--field:#071226;--warn:#ffcf7a;--warn-soft:#2a210c;color-scheme:dark;}body{background:radial-gradient(ellipse at 60% -20%,#173a73 0%,transparent 55%) fixed,var(--bg)}.bar a{color:#83beff;font-weight:700;letter-spacing:.08em}.bar a:hover{color:#fff}[hidden]{display:none!important}</style></body></html>
