@@ -105,11 +105,11 @@ footer{color:var(--muted);font-size:12.5px;padding-bottom:28px}
 
 <div class="wrap">
 <header><h1>Hotties Calculator</h1><span class="credit">Formulas inspired by OWL, a Lands of Jail moderator</span></header>
-<div class="bar"><a href="../preview.html">← DTF 261</a><span class="acts"><a class="btn repbtn" id="rep" href="mailto:dtf261hottie@gmail.com?subject=Hotties%20Calculator%20issue">Report an issue</a><button class="btn" id="bkOpen" type="button">Backup / restore</button></span></div>
+<div class="bar"><a href="../preview.html">← DTF 261</a><span class="acts"><a class="btn repbtn mailme" id="rep" href="#">Report an issue</a><button class="btn" id="bkOpen" type="button">Backup / restore</button></span></div>
 <section class="box bk" id="bk" hidden><h3>Backup / restore</h3><p class="note" style="margin:0 0 8px">Your entries are saved on this device only. Copy this code and keep it somewhere safe, or paste a code from another device and press Restore.</p><textarea id="bkText" rows="4" spellcheck="false" aria-label="Backup code"></textarea><div class="inline" style="margin-top:8px"><button class="btn" id="bkCopy" type="button">Copy code</button><button class="btn" id="bkRestore" type="button">Restore from code</button><button class="btn" id="bkClose" type="button">Close</button></div><p class="note" id="bkMsg" role="status"></p></section>
 <nav><div class="tabs" role="tablist" id="tabs"></div></nav>
 <main id="main"></main>
-<footer><p style="margin:0 0 8px"><b>Heads up:</b> this calculator is new and some numbers are still being double-checked against the game and other sources. Please check important costs in game before you spend. If you find something wrong, use <b>Report an issue</b> at the top or email <a href="mailto:dtf261hottie@gmail.com?subject=Hotties%20Calculator%20issue">dtf261hottie@gmail.com</a>.</p>Costs come from the original spreadsheet, community guides and <a href="https://lojxlab.com/upgrades/" target="_blank" rel="noopener">LOJ XLab</a>, credited on the Start here tab. Your entries are saved in this browser only. Use Backup / restore to move them to another device.</footer>
+<footer><p style="margin:0 0 8px"><b>Heads up:</b> this calculator is new and some numbers are still being double-checked against the game and other sources. Please check important costs in game before you spend. If you find something wrong, use <b>Report an issue</b> at the top of the page.</p>Costs come from the original spreadsheet, community guides and <a href="https://lojxlab.com/upgrades/" target="_blank" rel="noopener">LOJ XLab</a>, credited on the Start here tab. Your entries are saved in this browser only. Use Backup / restore to move them to another device.</footer>
 </div>
 
 <script>
@@ -610,7 +610,7 @@ function walls(){
 P.unshift({id:'start',name:'Start here',
  html(){
   return `<div class="lead"><div><h2>Plan before you spend</h2><p>Enter what you have and what you want. Each tab adds up the cost for you, so you can see what is worth saving for.</p></div></div>`+
-  `<section class="box" style="border-color:var(--warn)"><h3>Still being checked</h3><p style="margin:0">This calculator is new, and a few numbers are still being double-checked against the game and other sources. Treat the totals as a close guide and confirm big costs in game. Found a mistake? Use <b>Report an issue</b> at the top of the page or email <a href="mailto:dtf261hottie@gmail.com?subject=Hotties%20Calculator%20issue">dtf261hottie@gmail.com</a>. Tell us the tab, the levels you entered and what looked wrong.</p></section>`+
+  `<section class="box" style="border-color:var(--warn)"><h3>Still being checked</h3><p style="margin:0">This calculator is new, and a few numbers are still being double-checked against the game and other sources. Treat the totals as a close guide and confirm big costs in game. Found a mistake? Use <b>Report an issue</b> at the top of the page. Tell us the tab, the levels you entered and what looked wrong.</p></section>`+
   `<ol class="steps"><li><b>Pick a tab</b><span>Choose what you are upgrading: base buildings, Power Armor, tomes, hero gear and so on.</span></li><li><b>Enter your levels</b><span>Type your current level and the level you want. Leave a row at 0 to skip it.</span></li><li><b>Read the totals</b><span>The boxes at the top show everything you need. Fill in what you already have to see what is still missing.</span></li></ol>`+
   `<div class="two"><section class="box"><h3>Where to spend first</h3><ul>`+
    `<li>Office: keep the Communications Center at your Office level, so the Office never waits.</li>`+
@@ -653,7 +653,6 @@ function show(id){
   cur=P.find(p=>p.id===id)?id:P[0].id;
   tabsEl.innerHTML=P.map(p=>`<button role="tab" data-tab="${p.id}" aria-selected="${p.id===cur}">${p.name}</button>`).join('');
   mainEl.innerHTML=bannerHtml()+P.find(p=>p.id===cur).html();
-  const rp=document.getElementById('rep');if(rp)rp.href='mailto:dtf261hottie@gmail.com?subject='+encodeURIComponent('Hotties Calculator issue: '+(P.find(p=>p.id===cur)||{}).name)+'&body='+encodeURIComponent('Tab: '+(P.find(p=>p.id===cur)||{}).name+'\nWhat I entered:\nWhat I expected:\nWhat I saw:\n');
   update();
 }
 function update(){
@@ -674,6 +673,8 @@ document.addEventListener('change',e=>{
   save();update();
 });
 document.addEventListener('click',e=>{
+  const ml=e.target.closest('a.mailme');
+  if(ml){e.preventDefault();const tn=(P.find(p=>p.id===cur)||{}).name||'';location.href='mailto:'+['dtf261hottie','gmail.com'].join('@')+'?subject='+encodeURIComponent('Hotties Calculator issue: '+tn)+'&body='+encodeURIComponent('Tab: '+tn+'\nWhat I entered:\nWhat I expected:\nWhat I saw:\n');return;}
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.tab){location.hash=b.dataset.tab;return;}
   if(b.dataset.allt){Object.keys(DATA.buildings).forEach(n=>{S['b_'+n+'_t']=+b.dataset.allt;});save();show(cur);return;}
