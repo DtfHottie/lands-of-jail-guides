@@ -163,8 +163,6 @@ document.addEventListener('click',e=>{const id=e.target&&e.target.id;
  if(id==='yShotYes')send(true);
  else if(id==='yShotNo'){const f=document.getElementById('yShotFix');if(f)f.hidden=false;}
  else if(id==='yShotSend')send(false);});
-/* Beta switch: ?beta=1 turns the screenshot box on in this browser, ?beta=0 turns it off. */
-try{const q=new URLSearchParams(location.search).get('beta');if(q==='1')localStorage.setItem('hotties-beta','1');if(q==='0')localStorage.removeItem('hotties-beta');}catch(e){}
 window.HYPERSHOT={run,report:()=>LAST&&report(false,'')};
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='yShotFile'&&e.target.files.length){const f=[...e.target.files];e.target.value='';run(f);}});
 })();
