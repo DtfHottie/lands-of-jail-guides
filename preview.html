@@ -232,4 +232,48 @@ document.addEventListener("DOMContentLoaded",()=>{
 <p>We expect daily activity and participation in alliance events, including Crystal Clash, Sandsea, Trial Cage, SVS, Supreme and Alliance Brawl. <b>Real life always comes first</b> — just communicate absences with an R4 or R5. We're a team, and showing up matters.</p>
 <p><b>Come check us out first!</b> Create a mini account in Server 261 and, when space allows, we can bring it into DTF so you can meet the crew and see if we're the right fit. You are welcome to explore the other 261 alliances, too. Minis may move to our academy alliance when space is needed in DTF.</p>
 <p class="smallnote">Recruitment spots, migration invitations, event times and roster availability change. Message DTF leadership in-game to ask questions or discuss joining. No pressure — finding the right fit matters.</p>
-</div>Read Our Rules</a><a class="btn secondary" href="#guides">Explore the Arsenal</a><a class="btn secondary" href="https://www.youtube.com/@dtf261loj" rel="noopener" target="_blank">DTF on YouTube ↗</a></div></section></main> <section id="events" style="padding:40px 15px;max-width:1250px;margin:auto;">   <h2 style="text-align:center;color:#e8c77a;">     DTF EVENT COMMAND CENTER   </h2>   <p style="text-align:center;">     Know what's happening in the yard!   </p>   <iframe     src="events-beta.html"     title="DTF Event Tracker"     style="width:100%;height:1100px;border:none;border-radius:16px;"     loading="lazy">   </iframe> </section> <footer class="foot"><div class="wrap"><span>© DTF 261 • DOWN TO FIGHT</span><span>WE DON'T BACK DOWN. • DTF 261</span></div></footer><script> const tracker = document.getElementById('events'); const arsenal = document.getElementById('guides'); if (tracker && arsenal) {   arsenal.before(tracker); } </script> <script> const nav = document.querySelector('.links'); const events = document.getElementById('events');  if (nav && events && !nav.querySelector('a[href="#events"]')) {   const link = document.createElement('a');   link.href = '#events';   link.textContent = 'EVENTS';   const guides = nav.querySelector('a[href="#guides"]');   if (guides) {     guides.after(link);   } else {     nav.appendChild(link);   }   events.style.scrollMarginTop = '110px'; } </script> </body></html>
+</div>Read Our Rules</a><a class="btn secondary" href="#guides">Explore the Arsenal</a><a class="btn secondary" href="https://www.youtube.com/@dtf261loj" rel="noopener" target="_blank">DTF on YouTube ↗</a></div></section></main> <section id="events" style="padding:40px 15px;max-width:1250px;margin:auto;">   <h2 style="text-align:center;color:#e8c77a;">     DTF EVENT COMMAND CENTER   </h2>   <p style="text-align:center;">     Know what's happening in the yard!   </p>   <iframe     src="events-beta.html"     title="DTF Event Tracker"     style="width:100%;height:1100px;border:none;border-radius:16px;"     loading="lazy">   </iframe> </section> <footer class="foot"><div class="wrap"><span>© DTF 261 • DOWN TO FIGHT</span><span>WE DON'T BACK DOWN. • DTF 261</span></div></footer><script> const tracker = document.getElementById('events'); const arsenal = document.getElementById('guides'); if (tracker && arsenal) {   arsenal.before(tracker); } </script> <script> const nav = document.querySelector('.links'); const events = document.getElementById('events');  if (nav && events && !nav.querySelector('a[href="#events"]')) {   const link = document.createElement('a');   link.href = '#events';   link.textContent = 'EVENTS';   const guides = nav.querySelector('a[href="#guides"]');   if (guides) {     guides.after(link);   } else {     nav.appendChild(link);   }   events.style.scrollMarginTop = '110px'; } </script> <!-- ===== DTF LANGUAGE PICKER + EVENT PANEL AUTO-HEIGHT ===== -->
+<style id="dtf-lang-css">
+.dtf-lang{position:fixed;right:18px;bottom:18px;z-index:9998;font-family:"Rajdhani",system-ui,sans-serif}
+.dtf-lang>button{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;cursor:pointer;color:#fff;font:700 14px/1 "Rajdhani",system-ui,sans-serif;letter-spacing:.12em;
+  background:linear-gradient(135deg,#1f6bff,#7b5cff);border:1px solid rgba(255,255,255,.25);box-shadow:0 8px 30px rgba(42,140,255,.5)}
+.dtf-lang>button:hover{transform:translateY(-2px)}
+.dtf-lang ul{position:absolute;right:0;bottom:52px;margin:0;padding:8px;list-style:none;min-width:210px;max-height:60vh;overflow:auto;border-radius:16px;
+  background:rgba(5,14,30,.96);border:1px solid rgba(95,224,255,.35);box-shadow:0 20px 60px rgba(0,0,0,.6);display:none}
+.dtf-lang.open ul{display:block}
+.dtf-lang li button{width:100%;text-align:left;padding:9px 12px;border:0;border-radius:10px;background:none;color:#dbe9ff;cursor:pointer;font:600 15px/1.2 system-ui,sans-serif}
+.dtf-lang li button:hover,.dtf-lang li button[aria-current="true"]{background:rgba(42,140,255,.25);color:#fff}
+.dtf-lang li small{display:block;color:#7f9dbc;font-size:11px}
+.dtf-lang .note{padding:8px 12px 4px;color:#7f9dbc;font:500 11px/1.4 system-ui,sans-serif}
+body{top:0!important}.skiptranslate>iframe,iframe.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}
+#google_translate_element{display:none}font{background:none!important;box-shadow:none!important}
+</style>
+<div class="dtf-lang notranslate" id="dtf-lang" translate="no">
+  <ul id="dtf-lang-list" role="menu" aria-label="Choose language"></ul>
+  <button type="button" id="dtf-lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="dtf-lang-list">🌐 <span id="dtf-lang-cur">EN</span></button>
+</div>
+<div id="google_translate_element"></div>
+<script id="dtf-lang-js">
+(()=>{
+const LANGS=[["en","English","EN"],["fr","Français","FR"],["ar","العربية","AR"],["id","Bahasa Indonesia","ID"],["ko","한국어","KO"],["tl","Filipino","PH"],["es","Español","ES"],["pt","Português","PT"],["de","Deutsch","DE"],["it","Italiano","IT"],["tr","Türkçe","TR"],["vi","Tiếng Việt","VI"],["th","ไทย","TH"],["ja","日本語","JA"],["zh-CN","中文","ZH"],["ru","Русский","RU"]];
+const get=()=>{const m=document.cookie.match(/(?:^|; )googtrans=\/[^/]+\/([^;]+)/);return m?decodeURIComponent(m[1]):"en"};
+const cur=get(),box=document.getElementById("dtf-lang"),btn=document.getElementById("dtf-lang-btn"),list=document.getElementById("dtf-lang-list");
+const found=LANGS.find(l=>l[0]===cur);document.getElementById("dtf-lang-cur").textContent=found?found[2]:cur.toUpperCase();
+list.innerHTML=LANGS.map(([c,n])=>`<li><button type="button" role="menuitem" data-l="${c}" ${c===cur?'aria-current="true"':''}>${n}</button></li>`).join("")+
+  '<li class="note">Machine translation by Google. Game terms may read oddly.</li>';
+function setLang(c){const host=location.hostname,exp=c==="en"?"; expires=Thu, 01 Jan 1970 00:00:00 GMT":"";
+  for(const d of ["",host,"."+host]){document.cookie=`googtrans=${c==="en"?"":"/en/"+c}${exp}; path=/${d?"; domain="+d:""}`}
+  location.reload()}
+btn.addEventListener("click",()=>{const o=box.classList.toggle("open");btn.setAttribute("aria-expanded",o)});
+list.addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(b)setLang(b.dataset.l)});
+document.addEventListener("click",e=>{if(!box.contains(e.target)){box.classList.remove("open");btn.setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")box.classList.remove("open")});
+if(cur!=="en"){
+  window.dtfTranslateInit=()=>new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element");
+  const s=document.createElement("script");s.src="https://translate.google.com/translate_a/element.js?cb=dtfTranslateInit";document.head.appendChild(s)}
+// Event tracker: grow the embedded panel to fit its content.
+addEventListener("message",e=>{if(e.data&&e.data.dtfEventsHeight){const f=document.querySelector('iframe[src*="events-beta"]');if(f)f.style.height=(e.data.dtfEventsHeight+8)+"px"}});
+})();
+</script>
+<!-- ===== END DTF LANGUAGE PICKER ===== -->
+</body></html>
