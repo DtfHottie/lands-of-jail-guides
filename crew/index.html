@@ -105,6 +105,11 @@ h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;margin:
 .hofrow.top{border-color:rgba(255,210,94,.6);background:linear-gradient(90deg,rgba(255,210,94,.16),rgba(2,8,20,.55))}
 .hofempty{color:var(--soft);font-size:.92rem;padding:14px;border:1px dashed rgba(255,210,94,.35);border-radius:12px;text-align:center}
 @media(max-width:800px){.hofwrap{grid-template-columns:1fr}}
+/* pink cards */
+.person.pink{border-color:rgba(255,95,176,.75);background:linear-gradient(160deg,rgba(255,63,164,.30),rgba(45,10,40,.78));box-shadow:0 0 40px rgba(255,63,164,.3)}
+.person.pink:hover{border-color:#ff8ad1;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 40px rgba(255,63,164,.5)}
+.person.pink .pfp{border-color:#ff8ad1}.person.pink .pfp.init{background:linear-gradient(135deg,#ff3fa4,#ff9ad5)}
+.person.pink .ttl{color:#ffa6d9}.person.pink .rank{background:#ff8ad1}.person.pink .mini{color:#ffa6d9;border-color:rgba(255,138,209,.5)}
 /* superlatives */
 .awardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
 .award{border-radius:20px;padding:20px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
@@ -272,11 +277,12 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:30px 20px;text-a
 // ===== SETTINGS =====
 // Paste the Google Apps Script web-app URL here (ends in /exec).
 const API = "https://script.google.com/macros/s/AKfycbwschwzfMdh1ThjvxBg_JF4Hywf6WJOr_VDsmCUtkrm5xneqPNbCrdVq1OINdFj_1pPFQ/exec";
+const PINK = ["isla"]; // names whose cards show in pink
 const LEADERS = [
   {name:"JERMSKI", rank:"R5", title:"Founder • Leader of DTF", bio:"It ain't just a server… it's a family.", photos:["pfp/jermski-1.webp","pfp/jermski-2.webp","pfp/jermski-3.webp"]},
   {name:"Hottie", rank:"R4", title:"The Naughty List Warden", bio:"Making a list. Checking your march twice.", photos:["pfp/hottie-warden.webp","pfp/hottie-ballcracker.webp","pfp/hottie-club.webp","pfp/hottie-gladiator.webp","pfp/hottie-nightmare.webp"]},
   {name:"Dae", rank:"R4", title:"Same Dae. Same team. Same chaos.", bio:"", photos:["pfp/dae-1.webp","pfp/hottie-2.webp"]},
-  {name:"Orly", rank:"R4", title:"261's #1 Killer", bio:"", photos:["pfp/orly-1.webp","pfp/hottie-1.webp","pfp/orly-2.webp","pfp/orly-3.webp"]},
+  {name:"Orly", rank:"R4", title:"261's #1 Killer", bio:"", photos:["pfp/orly-3.webp","pfp/orly-1.webp","pfp/hottie-1.webp","pfp/orly-2.webp"]},
   {name:"JesusSaves", rank:"R4", title:"Goalkeeper of Grace", bio:"", photos:["pfp/jesussaves-1.webp","pfp/jesussaves-2.webp","pfp/jesussaves-3.webp"]},
   {name:"Joe", rank:"R4", title:"Family First • Mopar Always", bio:"", photos:["pfp/joe-1.webp"]},
   {name:"Madmartagain", rank:"R4", title:"Magic Mad", bio:"", photos:["pfp/madmartagain-1.webp","pfp/madmartagain-2.webp","pfp/madmartagain-3.webp"]},
@@ -307,7 +313,7 @@ function render(){
   $("#boss").innerHTML=`<div class="boss">${pfp(boss)}<div><span class="rank r5">R5</span><div class="nm">${esc(boss.name)}</div><div class="ttl">${esc(boss.title)}</div>${boss.bio?`<p class="bio">${esc(boss.bio)}</p>`:""}${personHtml(boss)}</div></div>`;
   $("#r4").innerHTML=ls.slice(1).map(p=>`<div class="person">${pfp(p)}<span class="rank">${esc(p.rank)}</span><div class="nm">${esc(p.name)}</div><div class="ttl">${esc(p.title)}</div>${p.bio?`<p class="bio">${esc(p.bio)}</p>`:""}${personHtml(p)}</div>`).join("");
   const ms=data.members;
-  $("#members").innerHTML=ms.length?ms.map(p=>`<div class="person">${pfpOrInit(p)}${p.rank?`<span class="rank">${esc(p.rank)}</span>`:""}<div class="nm">${esc(p.name)}</div>${p.title?`<div class="ttl">${esc(p.title)}</div>`:""}${p.bio?`<p class="bio">${esc(p.bio)}</p>`:""}${personHtml(p)}</div>`).join("")
+  $("#members").innerHTML=ms.length?ms.map(p=>`<div class="person ${PINK.includes(p.name.toLowerCase())?"pink":""}">${pfpOrInit(p)}${p.rank?`<span class="rank">${esc(p.rank)}</span>`:""}<div class="nm">${esc(p.name)}</div>${p.title?`<div class="ttl">${esc(p.title)}</div>`:""}${p.bio?`<p class="bio">${esc(p.bio)}</p>`:""}${personHtml(p)}</div>`).join("")
     :`<div class="empty"><b>Be the first</b>No one has claimed their spot yet. Tap <i>Claim your spot</i> to get your card on the site.</div>`;
   $("#awardgrid").innerHTML=data.superlatives.length?data.superlatives.map(s=>{const t=Object.entries(data.tally[s.id]||{}).sort((a,b)=>b[1]-a[1]),tot=t.reduce((a,b)=>a+b[1],0),top=t.slice(0,3),max=top[0]?top[0][1]:1;
     return `<div class="award"><div class="em">${esc(s.emoji)}</div><h3>${esc(s.title)}</h3>${top.length?top.map((r,i)=>`<div class="bar"><span class="medal">${["🥇","🥈","🥉"][i]}</span><span class="who">${esc(r[0])}</span><span class="track"><span class="fill" style="width:${Math.round(r[1]/max*100)}%"></span></span><span class="n">${r[1]}</span></div>`).join(""):`<p class="nov">No votes yet. Be the first!</p>`}
