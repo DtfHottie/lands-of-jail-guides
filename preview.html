@@ -255,7 +255,7 @@ body{top:0!important}.skiptranslate>iframe,iframe.skiptranslate,#goog-gt-tt,.goo
 <div id="google_translate_element"></div>
 <script id="dtf-lang-js">
 (()=>{
-const LANGS=[["en","English","EN"],["fr","Français","FR"],["ar","العربية","AR"],["id","Bahasa Indonesia","ID"],["ko","한국어","KO"],["tl","Filipino","PH"],["es","Español","ES"],["pt","Português","PT"],["de","Deutsch","DE"],["it","Italiano","IT"],["tr","Türkçe","TR"],["vi","Tiếng Việt","VI"],["th","ไทย","TH"],["ja","日本語","JA"],["zh-CN","中文","ZH"],["ru","Русский","RU"]];
+const LANGS=[["en","English","EN"],["fr","Français","FR"],["ar","العربية","AR"],["de","Deutsch","DE"],["es","Español","ES"],["pt","Português","PT"]];
 const get=()=>{const m=document.cookie.match(/(?:^|; )googtrans=\/[^/]+\/([^;]+)/);return m?decodeURIComponent(m[1]):"en"};
 const cur=get(),box=document.getElementById("dtf-lang"),btn=document.getElementById("dtf-lang-btn"),list=document.getElementById("dtf-lang-list");
 const found=LANGS.find(l=>l[0]===cur);document.getElementById("dtf-lang-cur").textContent=found?found[2]:cur.toUpperCase();
