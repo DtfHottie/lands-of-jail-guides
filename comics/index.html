@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DTF 261 | Comics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2a8cff;--cyan:#5fe0ff;--violet:#7b5cff;--hot:#00f0ff;--pink:#ff3fa4;--bg:#02060f;
+  --card:rgba(12,26,50,.55);--line:rgba(95,224,255,.18);--soft:#b1c6df;
+  --glow:0 0 24px rgba(42,140,255,.55),0 0 60px rgba(42,140,255,.25)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:var(--bg);color:#e9f2ff;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+  background:radial-gradient(40% 35% at 20% 15%,rgba(42,140,255,.25),transparent 70%),
+  radial-gradient(35% 30% at 85% 25%,rgba(255,63,164,.16),transparent 70%),
+  radial-gradient(45% 40% at 50% 95%,rgba(123,92,255,.18),transparent 70%);
+  filter:blur(20px);animation:aur 24s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px);background-size:14px 14px;
+  mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 70%)}
+@keyframes aur{to{transform:translate(4%,-3%) rotate(6deg)}}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:50;background:rgba(3,9,21,.6);backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;max-width:1240px;margin:0 auto}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.12em}
+.mark b{font-size:1.25rem}.mark small{display:block;color:var(--cyan);font-size:.72rem;letter-spacing:.25em}
+.links{display:flex;gap:22px;flex-wrap:wrap;font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.12em;font-size:.95rem}
+.links a{text-decoration:none;color:var(--soft);position:relative}
+.links a:hover,.links a.on{color:#fff}
+.links a.on::after,.links a:hover::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;
+  background:linear-gradient(90deg,var(--hot),var(--pink));box-shadow:var(--glow)}
+.hero{padding:70px 0 30px;text-align:center}
+.eyebrow{font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.35em;color:var(--hot);font-size:.85rem;text-shadow:0 0 12px rgba(0,240,255,.6)}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;margin:14px 0;
+  font-size:clamp(3.2rem,9vw,7.5rem);
+  background:linear-gradient(100deg,#2a8cff,#5fe0ff 30%,#fff 45%,#ff3fa4 65%,#7b5cff);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;
+  filter:drop-shadow(0 0 24px rgba(42,140,255,.5))}
+@keyframes shine{to{background-position:-250% 0}}
+.hero p{color:var(--soft);max-width:640px;margin:0 auto;font-size:1.08rem;line-height:1.6}
+.count{display:inline-flex;gap:26px;margin-top:22px;font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.15em;color:var(--soft)}
+.count b{font-family:Anton,sans-serif;font-weight:400;color:#fff;font-size:1.8rem;letter-spacing:.02em;display:block;text-shadow:0 0 18px rgba(42,140,255,.9)}
+.chips{position:sticky;top:66px;z-index:40;display:flex;gap:10px;overflow-x:auto;padding:14px 20px;margin:20px auto 0;max-width:1240px;scrollbar-width:none;background:linear-gradient(180deg,rgba(2,6,15,.92) 70%,transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.1em;font-size:.85rem;text-decoration:none;
+  padding:9px 16px;border-radius:999px;background:rgba(10,24,48,.75);border:1px solid var(--line);backdrop-filter:blur(8px);color:var(--soft);transition:all .25s}
+.chip:hover{color:#fff;border-color:rgba(95,224,255,.6);box-shadow:var(--glow)}
+.story{padding:56px 0 10px;scroll-margin-top:130px}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.num{font-family:Anton,sans-serif;color:transparent;-webkit-text-stroke:1px rgba(95,224,255,.55);font-size:3.4rem;line-height:1;margin-right:16px}
+.shead h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;margin:0;font-size:clamp(1.8rem,4vw,2.8rem);
+  background:linear-gradient(180deg,#fff 30%,#8fc4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shead p{margin:6px 0 0;color:var(--soft)}
+.tl{display:flex;align-items:center}
+.read{font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.14em;font-size:.9rem;border:0;cursor:pointer;color:#fff;
+  padding:12px 20px;border-radius:12px;background:linear-gradient(135deg,#1f6bff,#2a8cff 45%,#7b5cff);box-shadow:0 8px 30px rgba(42,140,255,.45);
+  position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.read::before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s}
+.read:hover{transform:translateY(-3px)}.read:hover::before{left:140%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.page{position:relative;display:block;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:zoom-in;
+  background:var(--card);aspect-ratio:1/1;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.page img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.page:hover{transform:translateY(-6px) rotate(-.6deg);border-color:rgba(95,224,255,.6);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(42,140,255,.35)}
+.page:hover img{transform:scale(1.06)}
+.page span{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.08em;font-size:.92rem;text-align:left;
+  background:linear-gradient(transparent,rgba(2,6,15,.92))}
+.page i{position:absolute;top:10px;left:10px;font-style:normal;font-family:Anton,sans-serif;font-size:.85rem;background:#ffe14d;color:#111;padding:3px 8px;border-radius:6px;transform:rotate(-4deg);box-shadow:2px 2px 0 #000}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:30px 20px;text-align:center;font-family:Rajdhani,sans-serif;letter-spacing:.2em;color:var(--soft)}
+/* reader */
+.reader{position:fixed;inset:0;z-index:100;background:rgba(1,4,10,.94);backdrop-filter:blur(10px);display:none;flex-direction:column}
+.reader.open{display:flex}
+.rbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.1em}
+.rbar .rt{color:var(--cyan)}.rbar .rc{color:#fff}
+.rbtn{background:rgba(10,24,48,.8);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font:inherit}
+.rbtn:hover{border-color:rgba(95,224,255,.7);box-shadow:var(--glow)}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0;padding:0 64px 10px}
+.stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 0 60px rgba(42,140,255,.3);transition:opacity .2s}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;font-size:1.4rem}
+.prev{left:10px}.next{right:10px}
+.dots{display:flex;gap:6px;justify-content:center;padding:6px 0 16px;flex-wrap:wrap}
+.dots b{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer}
+.dots b.on{background:var(--hot);box-shadow:var(--glow)}
+@media (max-width:640px){.links{display:none}.stage{padding:0 6px 10px}.arrow{display:none}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.num{font-size:2.4rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="nav">
+  <a class="mark" href="../preview.html"><span><b>DTF 261</b><small>DOWN TO FIGHT</small></span></a>
+  <nav class="links">
+    <a href="../preview.html#home">HOME</a><a href="../preview.html#guides">GUIDES</a><a href="../preview.html#events">EVENTS</a>
+    <a href="../preview.html#about">OUR CREW</a><a class="on" href="./">COMICS</a><a href="../preview.html#rules">RULES</a>
+  </nav>
+</div></header>
+<section class="hero wrap">
+  <div class="eyebrow">LANDS OF JAIL • SERVER 261</div>
+  <h1>DTF Comics</h1>
+  <p>Good people. Great stories. Always. Every chapter of DTF chaos, in reading order. Tap any page to start reading, and use the arrows or swipe to turn pages.</p>
+  <div class="count"><span><b id="nS">0</b>STORIES</span><span><b id="nP">0</b>PAGES</span></div>
+</section>
+<nav class="chips" id="chips"></nav>
+<main class="wrap" id="lib"></main>
+<footer>© DTF 261 • DOWN TO FIGHT • SAME CREW. DIFFERENT CHAOS.</footer>
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Comic reader">
+  <div class="rbar"><span class="rt" id="rt"></span><span class="rc" id="rc"></span><button class="rbtn" id="rx" aria-label="Close reader">✕ CLOSE</button></div>
+  <div class="stage" id="stage"><button class="rbtn arrow prev" id="rp" aria-label="Previous page">‹</button><img id="ri" alt=""><button class="rbtn arrow next" id="rn" aria-label="Next page">›</button></div>
+  <div class="dots" id="rd"></div>
+</div>
+<script>
+const STORIES=[{"id": "crew", "t": "Brooklyn Joe & the Crew", "b": "Where it all started: meet the DTF family, then ride along with Brooklyn Joe.", "p": [{"f": "crew-01.webp", "c": "The Crew", "w": 918, "h": 839}, {"f": "crew-02.webp", "c": "Brooklyn Joe", "w": 918, "h": 839}]}, {"id": "vw", "t": "The Volkswagen Saga", "b": "Vol Vixen's road from TDW to A2Z to 281, and finally home to DTF 261.", "p": [{"f": "vw-01.webp", "c": "Chapter 1", "w": 735, "h": 735}, {"f": "vw-02.webp", "c": "Chapter 2", "w": 735, "h": 735}, {"f": "vw-03.webp", "c": "Chapter 3", "w": 735, "h": 735}, {"f": "vw-04.webp", "c": "Chapter 4", "w": 735, "h": 735}, {"f": "vw-05.webp", "c": "Chapter 5", "w": 735, "h": 735}, {"f": "vw-06.webp", "c": "Chapter 6", "w": 735, "h": 735}, {"f": "vw-07.webp", "c": "Chapter 7", "w": 735, "h": 735}]}, {"id": "isla", "t": "Isla: How DTF Created Satan", "b": "Pancakes, a business trip, a wedding invite, and one very big promotion.", "p": [{"f": "isla-01.webp", "c": "Part 1", "w": 700, "h": 735}, {"f": "isla-02.webp", "c": "Part 2", "w": 735, "h": 735}, {"f": "isla-03.webp", "c": "Part 3", "w": 735, "h": 735}, {"f": "isla-04.webp", "c": "Part 4", "w": 735, "h": 735}, {"f": "isla-05.webp", "c": "Part 5", "w": 735, "h": 735}, {"f": "isla-06.webp", "c": "Part 6", "w": 735, "h": 735}]}, {"id": "jerms", "t": "Jermski vs. HulkWhale", "b": "One wrong rally, one crying whale, and a shield that never comes down.", "p": [{"f": "jerms-01.webp", "c": "Part 1", "w": 1254, "h": 1254}, {"f": "jerms-02.webp", "c": "Part 2", "w": 1254, "h": 1254}, {"f": "jerms-03.webp", "c": "Part 3", "w": 1222, "h": 1287}]}, {"id": "orly", "t": "The Orly Chronicles", "b": "Professor Orly is in session. Strategy, pranks and an SVS kill count.", "p": [{"f": "orly-01.webp", "c": "Page 1: The Professor", "w": 1254, "h": 1254}, {"f": "orly-02.webp", "c": "Page 3: The Prank", "w": 1254, "h": 1254}, {"f": "orly-03.webp", "c": "Page 5: The SVS Hunter", "w": 1254, "h": 1254}]}, {"id": "hottie-isla", "t": "The Hottie Chronicles: Isla Edition", "b": "New server, new wife, Sin Wagon, and a crown for Mistress Hottie.", "p": [{"f": "hottie-isla-01.webp", "c": "Page 1: New Server. New Wife.", "w": 1254, "h": 1254}, {"f": "hottie-isla-02.webp", "c": "Page 3: Sin Wagon", "w": 1254, "h": 1254}, {"f": "hottie-isla-03.webp", "c": "Page 4: I Do... Again", "w": 1254, "h": 1254}, {"f": "hottie-isla-04.webp", "c": "Page 5: Mistress Hottie", "w": 1254, "h": 1254}]}, {"id": "hottie-orly", "t": "The Hottie Chronicles: Orly Edition", "b": "The prank begins, the Kill Wagon rolls, and the vows get renewed.", "p": [{"f": "hottie-orly-01.webp", "c": "Page 2: The Prank Begins", "w": 1254, "h": 1254}, {"f": "hottie-orly-02.webp", "c": "Page 3: Sin Wagon", "w": 1254, "h": 1254}, {"f": "hottie-orly-03.webp", "c": "Page 4: I Do... Again", "w": 1254, "h": 1254}]}, {"id": "mistress", "t": "Mistress Hottie: Issue #261", "b": "The cover issue. Same crew. Different chaos.", "p": [{"f": "mistress-01.webp", "c": "Cover", "w": 1254, "h": 1254}]}, {"id": "cb", "t": "The CB Files", "b": "Trolls, jailbreaks, spa escapes and SVS stands with ChairyB and the squad.", "p": [{"f": "cb-01.webp", "c": "Page 1", "w": 1191, "h": 1133}, {"f": "cb-02.webp", "c": "Page 2", "w": 1318, "h": 1318}, {"f": "cb-03.webp", "c": "Page 3", "w": 1318, "h": 1318}, {"f": "cb-04.webp", "c": "Page 4", "w": 1206, "h": 1204}, {"f": "cb-05.webp", "c": "Page 5", "w": 1318, "h": 1318}, {"f": "cb-06.webp", "c": "Page 6", "w": 1318, "h": 1318}, {"f": "cb-07.webp", "c": "Page 7", "w": 1206, "h": 1072}, {"f": "cb-08.webp", "c": "SVS Defenders", "w": 1600, "h": 1067}]}, {"id": "singles", "t": "Singles", "b": "Stand-alone portraits from the crew.", "p": [{"f": "singles-01.webp", "c": "JS", "w": 1526, "h": 1526}, {"f": "singles-02.webp", "c": "Natalie", "w": 992, "h": 1058}]}];
+const lib=document.getElementById("lib"),chips=document.getElementById("chips");
+let pages=0;
+STORIES.forEach((s,si)=>{
+  pages+=s.p.length;
+  chips.insertAdjacentHTML("beforeend",`<a class="chip" href="#${s.id}">${s.t}</a>`);
+  const sec=document.createElement("section");sec.className="story";sec.id=s.id;
+  sec.innerHTML=`<div class="shead"><div class="tl"><span class="num">${String(si+1).padStart(2,"0")}</span><div><h2>${s.t}</h2><p>${s.b}</p></div></div>
+    <button class="read" data-s="${si}" data-p="0">READ FROM START • ${s.p.length} ${s.p.length>1?"PAGES":"PAGE"}</button></div>
+    <div class="grid">${s.p.map((p,pi)=>`<button class="page" data-s="${si}" data-p="${pi}" aria-label="${s.t}, ${p.c}">
+      <img src="thumbs/${p.f}" alt="${s.t}, ${p.c}" loading="lazy" width="560" height="560"><i>${pi+1}</i><span>${p.c}</span></button>`).join("")}</div>`;
+  lib.appendChild(sec);
+});
+document.getElementById("nS").textContent=STORIES.length;document.getElementById("nP").textContent=pages;
+const R=document.getElementById("reader"),ri=document.getElementById("ri"),rt=document.getElementById("rt"),rc=document.getElementById("rc"),rd=document.getElementById("rd");
+let cs=0,cp=0;
+function show(){const s=STORIES[cs],p=s.p[cp];ri.style.opacity=0;ri.onload=()=>ri.style.opacity=1;ri.src="img/"+p.f;ri.alt=s.t+", "+p.c;
+  rt.textContent=s.t;rc.textContent=`${p.c} • ${cp+1} / ${s.p.length}`;
+  rd.innerHTML=s.p.map((_,i)=>`<b class="${i===cp?"on":""}" data-i="${i}"></b>`).join("");
+  const n=s.p[cp+1]||(STORIES[cs+1]&&STORIES[cs+1].p[0]);if(n){new Image().src="img/"+n.f}}
+function open(s,p){cs=s;cp=p;show();R.classList.add("open");document.body.style.overflow="hidden";document.getElementById("rx").focus()}
+function close(){R.classList.remove("open");document.body.style.overflow=""}
+function go(d){cp+=d;if(cp>=STORIES[cs].p.length){if(cs<STORIES.length-1){cs++;cp=0}else cp--}
+  else if(cp<0){if(cs>0){cs--;cp=STORIES[cs].p.length-1}else cp=0}show()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)open(+b.dataset.s,+b.dataset.p);
+  const d=e.target.closest("#rd b");if(d){cp=+d.dataset.i;show()}});
+document.getElementById("rx").onclick=close;document.getElementById("rp").onclick=()=>go(-1);document.getElementById("rn").onclick=()=>go(1);
+document.getElementById("stage").addEventListener("click",e=>{if(e.target.id==="stage")close()});
+addEventListener("keydown",e=>{if(!R.classList.contains("open"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+let tx=null;R.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+R.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(dx<0?1:-1);tx=null});
+</script>
+</body>
+</html>
