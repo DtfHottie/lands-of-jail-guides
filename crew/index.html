@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DTF 261 | The Crew</title>
+<meta property="og:type" content="website"><meta property="og:title" content="DTF 261 | The Crew & Hall of Fame"><meta property="og:description" content="Meet the DTF 261 crew, vote on superlatives and see our Hall of Fame.">
+<meta property="og:image" content="https://dtfhottie.github.io/lands-of-jail-guides/og-image.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#02060f">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -83,6 +86,25 @@ h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;margin:
 .mini:hover{background:rgba(42,140,255,.2);color:#fff}
 .empty{grid-column:1/-1;text-align:center;padding:36px 20px;border:1px dashed rgba(95,224,255,.35);border-radius:20px;color:var(--soft)}
 .empty b{display:block;font-family:Anton,sans-serif;font-size:1.6rem;color:#fff;font-weight:400;margin-bottom:6px;text-transform:uppercase}
+
+/* hall of fame */
+.hofwrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.hofpanel{border-radius:22px;padding:22px;position:relative;overflow:hidden;border:1px solid rgba(255,210,94,.45);
+  background:linear-gradient(160deg,rgba(255,210,94,.12),rgba(12,26,50,.8) 40%);box-shadow:0 0 50px rgba(255,210,94,.12)}
+.hofpanel h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.6rem;margin:0 0 4px;color:var(--gold);letter-spacing:.03em}
+.hofpanel .sub{color:var(--soft);font-size:.9rem;margin:0 0 14px}
+.champ{display:flex;align-items:center;gap:16px;margin:4px 0 16px}
+.champ b{font-family:Anton,sans-serif;font-weight:400;font-size:4rem;line-height:1;color:#fff;text-shadow:0 0 24px rgba(255,210,94,.8)}
+.champ span{font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.18em;color:var(--gold)}
+.hofrow{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:12px;background:rgba(2,8,20,.55);border:1px solid rgba(255,210,94,.18);margin-top:8px}
+.hofrow .ic{font-size:1.5rem;width:34px;text-align:center;flex:none}
+.hofrow .mid{flex:1;min-width:0}
+.hofrow .t{font-weight:700}
+.hofrow .m{color:var(--muted);font-size:.82rem}
+.hofrow .st{font-family:Rajdhani,sans-serif;font-weight:700;color:var(--cyan);white-space:nowrap;text-align:right}
+.hofrow.top{border-color:rgba(255,210,94,.6);background:linear-gradient(90deg,rgba(255,210,94,.16),rgba(2,8,20,.55))}
+.hofempty{color:var(--soft);font-size:.92rem;padding:14px;border:1px dashed rgba(255,210,94,.35);border-radius:12px;text-align:center}
+@media(max-width:800px){.hofwrap{grid-template-columns:1fr}}
 /* superlatives */
 .awardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
 .award{border-radius:20px;padding:20px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
@@ -139,10 +161,10 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:30px 20px;text-a
 </head>
 <body>
 <header class="top"><div class="nav">
-  <a class="mark" href="../preview.html"><b>DTF 261</b><small>DOWN TO FIGHT</small></a>
+  <a class="mark" href="../"><b>DTF 261</b><small>DOWN TO FIGHT</small></a>
   <nav class="links">
-    <a href="../preview.html#home">HOME</a><a href="../preview.html#guides">GUIDES</a><a href="../preview.html#events">EVENTS</a>
-    <a class="on" href="./">CREW</a><a href="../comics/">COMICS</a><a href="../preview.html#rules">RULES</a>
+    <a href="../#home">HOME</a><a href="../#guides">GUIDES</a><a href="../#events">EVENTS</a>
+    <a class="on" href="./">CREW</a><a href="../comics/">COMICS</a><a href="../#rules">RULES</a>
   </nav>
 </div></header>
 
@@ -152,6 +174,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:30px 20px;text-a
   <p>Leadership, legends and the people who make DTF what it is. Claim your spot, give someone a shout-out, and vote on the crew's most important (and least serious) awards.</p>
   <div class="jump">
     <button class="btn gold" data-open="claim">⭐ CLAIM YOUR SPOT</button>
+    <a class="btn ghost" href="#hof">👑 HALL OF FAME</a>
     <a class="btn ghost" href="#awards">🏆 VOTE ON SUPERLATIVES</a>
     <button class="btn ghost" data-open="shout">📣 GIVE A SHOUT-OUT</button>
   </div>
@@ -163,6 +186,14 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:30px 20px;text-a
     <div class="shead"><div><h2>High Command</h2><p>Our R5 and R4 leadership team.</p></div><span class="asof">ROSTER AS OF DEC 5, 2026</span></div>
     <div id="boss"></div>
     <div class="grid" id="r4"></div>
+  </section>
+
+  <section class="block" id="hof">
+    <div class="shead"><div><h2>Hall of Fame</h2><p>SVS victories and the killers who carried them.</p></div></div>
+    <div class="hofwrap">
+      <div class="hofpanel"><h3>🏆 SVS Victories</h3><div class="champ"><b id="hof-n">8×</b><span>SVS<br>CHAMPIONS</span></div><div id="hof-svs"></div></div>
+      <div class="hofpanel"><h3>💀 Kill Leaders</h3><p class="sub">Top killers from our biggest fights.</p><div id="hof-kills"></div></div>
+    </div>
   </section>
 
   <section class="block" id="crew">
@@ -284,7 +315,15 @@ function render(){
     :`<div class="empty"><b>Coming soon</b>Superlative voting opens shortly.</div>`;
   $("#shoutwall").innerHTML=data.shoutouts.length?data.shoutouts.slice().reverse().map(s=>`<div class="card"><div class="to">FOR ${esc(s.for.toUpperCase())}</div><p>${esc(s.msg)}</p>${s.from?`<div class="fr">— ${esc(s.from)}</div>`:""}</div>`).join("")
     :`<div class="empty"><b>No shout-outs yet</b>Hype up a crewmate. Tap <i>Give a shout-out</i>.</div>`;
+  renderHof();
   $("#s-for").innerHTML=`<option value="">Choose a name…</option>`+data.ballot.map(n=>`<option>${esc(n)}</option>`).join("");
+}
+
+function renderHof(){const h=data.hof||[],svs=h.filter(x=>/svs/i.test(x.type)),kl=h.filter(x=>/kill/i.test(x.type)),other=h.filter(x=>!/svs|kill/i.test(x.type));
+  if(svs.length>8)$("#hof-n").textContent=svs.length+"×";
+  const row=(x,ic,top)=>`<div class="hofrow ${top?"top":""}"><span class="ic">${ic}</span><span class="mid"><div class="t">${esc(x.who||x.title)}</div><div class="m">${esc([x.who?x.title:"",x.date,x.notes].filter(Boolean).join(" • "))}</div></span>${x.stat?`<span class="st">${esc(x.stat)}</span>`:""}</div>`;
+  $("#hof-svs").innerHTML=svs.length?svs.map(x=>row({...x,who:x.title,title:""},"🏆")).join(""):`<div class="hofempty">Our wins are being logged. Check back soon!</div>`;
+  $("#hof-kills").innerHTML=(kl.length?kl.map((x,i)=>row(x,["🥇","🥈","🥉"][i]||"💀",i===0)).join(""):`<div class="hofempty">Kill leaders coming soon. Who's taking #1?</div>`)+other.map(x=>row(x,"⭐")).join("");
 }
 async function load(){
   if(!API){$("#status").textContent="Forms and voting are being set up. Check back soon!";render();return}
