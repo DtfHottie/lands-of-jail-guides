@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DTF 261 | The Crew</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2a8cff;--cyan:#5fe0ff;--violet:#7b5cff;--hot:#00f0ff;--pink:#ff3fa4;--gold:#ffd25e;--bg:#02060f;
+  --card:rgba(12,26,50,.6);--line:rgba(95,224,255,.18);--soft:#b1c6df;--muted:#7f9dbc;
+  --glow:0 0 24px rgba(42,140,255,.55),0 0 60px rgba(42,140,255,.25)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:var(--bg);color:#e9f2ff;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+  background:radial-gradient(40% 35% at 15% 10%,rgba(42,140,255,.25),transparent 70%),
+  radial-gradient(35% 30% at 85% 30%,rgba(255,210,94,.12),transparent 70%),
+  radial-gradient(45% 40% at 50% 95%,rgba(123,92,255,.2),transparent 70%);filter:blur(20px);animation:aur 24s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(95,224,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(95,224,255,.05) 1px,transparent 1px);background-size:56px 56px;
+  mask-image:radial-gradient(ellipse at 50% 20%,#000 25%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 25%,transparent 75%)}
+@keyframes aur{to{transform:translate(4%,-3%) rotate(6deg)}}
+a{color:inherit}button,input,select,textarea{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:50;background:rgba(3,9,21,.65);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;max-width:1180px;margin:0 auto}
+.mark{text-decoration:none;font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.12em}
+.mark b{font-size:1.25rem}.mark small{display:block;color:var(--cyan);font-size:.72rem;letter-spacing:.25em}
+.links{display:flex;gap:22px;flex-wrap:wrap;font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.12em;font-size:.95rem}
+.links a{text-decoration:none;color:var(--soft);position:relative}
+.links a:hover,.links a.on{color:#fff}
+.links a.on::after,.links a:hover::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:linear-gradient(90deg,var(--hot),var(--gold));box-shadow:var(--glow)}
+.hero{padding:64px 0 10px;text-align:center}
+.eyebrow{font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.35em;color:var(--hot);font-size:.85rem;text-shadow:0 0 12px rgba(0,240,255,.6)}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;margin:14px 0;font-size:clamp(3.2rem,9vw,7rem);
+  background:linear-gradient(100deg,#2a8cff,#5fe0ff 30%,#fff 45%,#ffd25e 65%,#7b5cff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 6s linear infinite;filter:drop-shadow(0 0 24px rgba(42,140,255,.5))}
+@keyframes shine{to{background-position:-250% 0}}
+.hero p{color:var(--soft);max-width:640px;margin:0 auto;font-size:1.06rem;line-height:1.6}
+.jump{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.btn{font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.14em;font-size:.9rem;border:0;cursor:pointer;color:#fff;text-decoration:none;display:inline-block;
+  padding:12px 20px;border-radius:12px;background:linear-gradient(135deg,#1f6bff,#2a8cff 45%,#7b5cff);box-shadow:0 8px 30px rgba(42,140,255,.4);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(42,140,255,.6)}
+.btn.ghost{background:rgba(10,24,48,.7);border:1px solid rgba(95,224,255,.45);box-shadow:none}
+.btn.gold{background:linear-gradient(135deg,#ffb84d,#ffd25e 50%,#ff7ab8);color:#1a1020}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+section.block{padding:60px 0 10px;scroll-margin-top:80px}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;margin:0;font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:.02em;
+  background:linear-gradient(180deg,#fff 30%,#8fc4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shead p{margin:6px 0 0;color:var(--soft)}
+.asof{font-size:.8rem;color:var(--muted);font-family:Rajdhani,sans-serif;letter-spacing:.14em}
+/* people */
+.boss{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;padding:26px;border-radius:24px;margin-bottom:22px;position:relative;overflow:hidden;
+  border:1px solid rgba(255,210,94,.5);background:linear-gradient(135deg,rgba(255,210,94,.12),rgba(12,26,50,.75) 45%,rgba(123,92,255,.15));box-shadow:0 0 60px rgba(255,210,94,.15)}
+.boss .pfp{width:240px;height:240px;border-radius:22px;border:2px solid var(--gold);box-shadow:0 0 40px rgba(255,210,94,.35)}
+.boss .nm{font-size:clamp(2.4rem,6vw,4rem)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.person{position:relative;border-radius:20px;padding:18px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);text-align:center;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.person:hover{transform:translateY(-6px);border-color:rgba(95,224,255,.6);box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 30px rgba(42,140,255,.3)}
+.pfp{width:150px;height:150px;border-radius:18px;object-fit:cover;display:block;margin:0 auto;background:#0b1d36;border:2px solid rgba(95,224,255,.45)}
+.pfp.init{display:flex;align-items:center;justify-content:center;font-family:Anton,sans-serif;font-size:3.2rem;color:#fff;
+  background:linear-gradient(135deg,#1f6bff,#7b5cff)}
+.gal{position:relative;display:block;width:max-content;margin:0 auto;cursor:pointer;border:0;padding:0;background:none}
+.gal .dots{display:flex;gap:5px;justify-content:center;margin-top:7px}
+.gal .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25)}
+.gal .dots i.on{background:var(--hot);box-shadow:var(--glow)}
+.boss .gal{margin:0}
+.rank{display:inline-block;margin-top:12px;font-family:Anton,sans-serif;font-size:.85rem;letter-spacing:.08em;padding:3px 10px;border-radius:8px;background:#ffe14d;color:#111;box-shadow:2px 2px 0 #000;transform:rotate(-3deg)}
+.rank.r5{background:var(--gold)}
+.nm{font-family:Anton,sans-serif;font-size:1.7rem;letter-spacing:.02em;margin:8px 0 2px;text-transform:uppercase;line-height:1.05;word-break:break-word}
+.ttl{font-family:Rajdhani,sans-serif;font-weight:700;color:var(--cyan);letter-spacing:.05em}
+.bio{color:var(--soft);font-size:.93rem;line-height:1.5;margin:8px 0 0}
+.awards{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.awards span{font-size:.72rem;font-weight:600;padding:4px 9px;border-radius:999px;background:rgba(255,210,94,.15);border:1px solid rgba(255,210,94,.45);color:#ffe9b0}
+.shouts{margin-top:10px;text-align:left}
+.shouts q{display:block;font-size:.85rem;color:#dbe9ff;background:rgba(5,14,30,.6);border-left:3px solid var(--pink);padding:7px 10px;border-radius:8px;margin-top:6px;quotes:none}
+.shouts q b{display:block;font-weight:600;color:var(--muted);font-size:.75rem;margin-top:2px}
+.mini{margin-top:12px;font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.1em;font-size:.8rem;cursor:pointer;color:var(--cyan);background:none;border:1px solid rgba(95,224,255,.35);border-radius:999px;padding:6px 12px}
+.mini:hover{background:rgba(42,140,255,.2);color:#fff}
+.empty{grid-column:1/-1;text-align:center;padding:36px 20px;border:1px dashed rgba(95,224,255,.35);border-radius:20px;color:var(--soft)}
+.empty b{display:block;font-family:Anton,sans-serif;font-size:1.6rem;color:#fff;font-weight:400;margin-bottom:6px;text-transform:uppercase}
+/* superlatives */
+.awardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.award{border-radius:20px;padding:20px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.award::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at 100% 0,rgba(255,210,94,.12),transparent 60%);pointer-events:none}
+.award .em{font-size:2rem}
+.award h3{font-family:Rajdhani,sans-serif;font-weight:700;font-size:1.25rem;margin:4px 0 12px;line-height:1.2}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:.9rem}
+.bar .medal{width:22px;text-align:center}
+.bar .who{flex:0 0 38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.bar .track{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--hot));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar:first-of-type .fill{background:linear-gradient(90deg,#ffb84d,var(--gold))}
+.bar .n{width:30px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.nov{color:var(--muted);font-size:.9rem;margin:8px 0 12px}
+.award .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+.award .mine{font-size:.8rem;color:var(--muted)}
+.award .mine b{color:var(--cyan)}
+.wall{columns:3 260px;column-gap:16px}
+.wall .card{break-inside:avoid;margin-bottom:16px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.wall .card .to{font-family:Rajdhani,sans-serif;font-weight:700;color:var(--pink);letter-spacing:.08em;font-size:.85rem}
+.wall .card p{margin:6px 0;line-height:1.5}
+.wall .card .fr{color:var(--muted);font-size:.8rem}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:30px 20px;text-align:center;font-family:Rajdhani,sans-serif;letter-spacing:.2em;color:var(--soft)}
+.status{text-align:center;color:var(--muted);font-size:.85rem;margin-top:14px}
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(1,4,10,.85);backdrop-filter:blur(8px)}
+.modal.open{display:flex}
+.sheet{width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:22px;padding:24px;background:linear-gradient(160deg,#0d2244,#070f20);border:1px solid rgba(95,224,255,.35);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.sheet h3{font-family:Anton,sans-serif;font-weight:400;font-size:1.9rem;margin:0 0 4px;text-transform:uppercase}
+.sheet .sub{color:var(--soft);margin:0 0 16px;font-size:.92rem;line-height:1.5}
+.sheet label{display:block;font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.1em;font-size:.82rem;color:var(--cyan);margin:14px 0 6px}
+.sheet label small{color:var(--muted);letter-spacing:0;font-family:Inter,sans-serif;font-weight:500;text-transform:none}
+.sheet input[type=text],.sheet select,.sheet textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid rgba(95,224,255,.3);background:rgba(2,8,20,.8);color:#fff;outline:none}
+.sheet input:focus,.sheet select:focus,.sheet textarea:focus{border-color:var(--hot);box-shadow:0 0 0 3px rgba(0,240,255,.15)}
+.sheet textarea{min-height:90px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px;border-radius:12px;background:rgba(255,210,94,.08);border:1px solid rgba(255,210,94,.35);font-size:.9rem;line-height:1.45}
+.check input{margin-top:3px;width:18px;height:18px;flex:none}
+.photo{display:flex;gap:14px;align-items:center}
+.photo img,.photo .ph{width:84px;height:84px;border-radius:14px;object-fit:cover;flex:none;border:1px dashed rgba(95,224,255,.45);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.75rem;text-align:center}
+.photo input{font-size:.85rem;color:var(--soft)}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.msg{margin-top:12px;font-size:.9rem;min-height:1.2em}
+.msg.err{color:#ff9a96}.msg.ok{color:#80d9b3}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:46vh;overflow:auto;margin-top:12px}
+.picks button{padding:10px;border-radius:12px;border:1px solid rgba(95,224,255,.3);background:rgba(2,8,20,.8);color:#fff;cursor:pointer;text-align:left;font-weight:600}
+.picks button:hover{border-color:var(--hot)}
+.picks button.on{background:linear-gradient(135deg,#1f6bff,#7b5cff);border-color:transparent}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);z-index:200;padding:12px 18px;border-radius:12px;background:#0f3b2e;border:1px solid #3fbf8f;color:#d9fff0;font-weight:600;transition:transform .35s}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:700px){.links{display:none}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.person{padding:12px}.person .pfp{width:100%;height:auto;aspect-ratio:1}.person .gal{width:100%}.nm{font-size:1.25rem}.ttl{font-size:.85rem}.bio{font-size:.82rem}.mini{font-size:.7rem;padding:5px 9px}.awardgrid{grid-template-columns:1fr}.boss{grid-template-columns:1fr;text-align:center}.boss .pfp{margin:0 auto;width:190px;height:190px}.bar .who{flex-basis:45%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="nav">
+  <a class="mark" href="../preview.html"><b>DTF 261</b><small>DOWN TO FIGHT</small></a>
+  <nav class="links">
+    <a href="../preview.html#home">HOME</a><a href="../preview.html#guides">GUIDES</a><a href="../preview.html#events">EVENTS</a>
+    <a class="on" href="./">CREW</a><a href="../comics/">COMICS</a><a href="../preview.html#rules">RULES</a>
+  </nav>
+</div></header>
+
+<section class="hero wrap">
+  <div class="eyebrow">LANDS OF JAIL • SERVER 261</div>
+  <h1>The Crew</h1>
+  <p>Leadership, legends and the people who make DTF what it is. Claim your spot, give someone a shout-out, and vote on the crew's most important (and least serious) awards.</p>
+  <div class="jump">
+    <button class="btn gold" data-open="claim">⭐ CLAIM YOUR SPOT</button>
+    <a class="btn ghost" href="#awards">🏆 VOTE ON SUPERLATIVES</a>
+    <button class="btn ghost" data-open="shout">📣 GIVE A SHOUT-OUT</button>
+  </div>
+  <div class="status" id="status"></div>
+</section>
+
+<main class="wrap">
+  <section class="block" id="leaders">
+    <div class="shead"><div><h2>High Command</h2><p>Our R5 and R4 leadership team.</p></div><span class="asof">ROSTER AS OF DEC 5, 2026</span></div>
+    <div id="boss"></div>
+    <div class="grid" id="r4"></div>
+  </section>
+
+  <section class="block" id="crew">
+    <div class="shead"><div><h2>The Crew</h2><p>Members who claimed their spot. Only shown once they've given permission and leadership has approved.</p></div>
+      <button class="btn" data-open="claim">⭐ CLAIM YOUR SPOT</button></div>
+    <div class="grid" id="members"></div>
+  </section>
+
+  <section class="block" id="awards">
+    <div class="shead"><div><h2>DTF Superlatives</h2><p>One vote per award, per device. Change your mind any time by voting again.</p></div>
+      <button class="btn ghost" data-open="suggest">➕ SUGGEST AN AWARD</button></div>
+    <div class="awardgrid" id="awardgrid"></div>
+  </section>
+
+  <section class="block" id="wall">
+    <div class="shead"><div><h2>Shout-Out Wall</h2><p>Kind words, roasts and receipts from the crew.</p></div>
+      <button class="btn ghost" data-open="shout">📣 GIVE A SHOUT-OUT</button></div>
+    <div class="wall" id="shoutwall"></div>
+  </section>
+</main>
+<footer>© DTF 261 • DOWN TO FIGHT • GOOD PEOPLE. GREAT STORIES. ALWAYS.</footer>
+
+<!-- CLAIM -->
+<div class="modal" id="m-claim" role="dialog" aria-modal="true" aria-labelledby="t-claim"><form class="sheet" data-type="claim">
+  <h3 id="t-claim">Claim your spot</h3>
+  <p class="sub">Tell the crew who you are. Nothing goes on the website until you give permission below <b>and</b> leadership approves it.</p>
+  <label for="c-name">IN-GAME NAME *</label><input type="text" id="c-name" name="name" maxlength="40" required autocomplete="off">
+  <label for="c-rank">RANK</label><select id="c-rank" name="rank"><option value="">Choose…</option><option>R3</option><option>R2</option><option>R1</option><option>R4</option><option>R5</option></select>
+  <label for="c-title">YOUR TITLE OR SUPERLATIVE <small>e.g. "Rally Queen", "Professional Shield Breaker"</small></label><input type="text" id="c-title" name="title" maxlength="80">
+  <label for="c-bio">A LITTLE ABOUT YOU <small>(where you're from, your role, fun fact)</small></label><textarea id="c-bio" name="bio" maxlength="300"></textarea>
+  <label>PROFILE PICTURE <small>(optional)</small></label>
+  <div class="photo"><div class="ph" id="c-prev">No photo</div><input type="file" id="c-photo" accept="image/*"></div>
+  <label for="c-contact">HOW CAN LEADERSHIP CONFIRM IT'S YOU? <small>Discord name or in-game note. Private, never shown.</small></label><input type="text" id="c-contact" name="contact" maxlength="80">
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label class="check"><input type="checkbox" name="consent" required><span>I give DTF permission to show my name, title, bio and picture on the DTF website. I can ask leadership to remove it any time.</span></label>
+  <div class="msg" role="status"></div>
+  <div class="row"><button type="button" class="btn ghost" data-close>CANCEL</button><button class="btn gold">SUBMIT FOR APPROVAL</button></div>
+</form></div>
+
+<!-- SHOUT -->
+<div class="modal" id="m-shout" role="dialog" aria-modal="true" aria-labelledby="t-shout"><form class="sheet" data-type="shout">
+  <h3 id="t-shout">Give a shout-out</h3>
+  <p class="sub">Say something nice (or a loving roast) about a crewmate. Leadership approves shout-outs before they appear.</p>
+  <label for="s-for">WHO IS IT FOR? *</label><select id="s-for" name="for" required></select>
+  <label for="s-msg">YOUR MESSAGE *</label><textarea id="s-msg" name="msg" maxlength="200" required placeholder="Best rally leader on the server. Never leaves anyone behind."></textarea>
+  <label for="s-from">FROM <small>(optional)</small></label><input type="text" id="s-from" name="from" maxlength="40">
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="msg" role="status"></div>
+  <div class="row"><button type="button" class="btn ghost" data-close>CANCEL</button><button class="btn">SEND SHOUT-OUT</button></div>
+</form></div>
+
+<!-- SUGGEST -->
+<div class="modal" id="m-suggest" role="dialog" aria-modal="true" aria-labelledby="t-suggest"><form class="sheet" data-type="suggest">
+  <h3 id="t-suggest">Suggest an award</h3>
+  <p class="sub">Got a superlative the crew needs to vote on? Leadership adds the best ones to the ballot.</p>
+  <label for="g-award">AWARD NAME *</label><input type="text" id="g-award" name="award" maxlength="80" required placeholder="Most Likely to Teleport Into the Wrong State">
+  <label for="g-emoji">EMOJI <small>(optional)</small></label><input type="text" id="g-emoji" name="emoji" maxlength="4" placeholder="🏆">
+  <label for="g-from">YOUR NAME <small>(optional)</small></label><input type="text" id="g-from" name="from" maxlength="40">
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="msg" role="status"></div>
+  <div class="row"><button type="button" class="btn ghost" data-close>CANCEL</button><button class="btn">SUGGEST IT</button></div>
+</form></div>
+
+<!-- VOTE -->
+<div class="modal" id="m-vote" role="dialog" aria-modal="true" aria-labelledby="t-vote"><div class="sheet">
+  <h3 id="t-vote">Vote</h3>
+  <p class="sub" id="v-sub"></p>
+  <input type="text" id="v-search" placeholder="Search names…" aria-label="Search names" style="width:100%;padding:11px 13px;border-radius:12px;border:1px solid rgba(95,224,255,.3);background:rgba(2,8,20,.8);color:#fff">
+  <div class="picks" id="v-picks"></div>
+  <div class="msg" role="status" id="v-msg"></div>
+  <div class="row"><button type="button" class="btn ghost" data-close>CLOSE</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// ===== SETTINGS =====
+// Paste the Google Apps Script web-app URL here (ends in /exec).
+const API = "https://script.google.com/macros/s/AKfycbwschwzfMdh1ThjvxBg_JF4Hywf6WJOr_VDsmCUtkrm5xneqPNbCrdVq1OINdFj_1pPFQ/exec";
+const LEADERS = [
+  {name:"JERMSKI", rank:"R5", title:"Founder • Leader of DTF", bio:"It ain't just a server… it's a family.", photos:["pfp/jermski-1.webp","pfp/jermski-2.webp","pfp/jermski-3.webp"]},
+  {name:"Hottie", rank:"R4", title:"Migration Administrator", bio:"", photos:["pfp/hottie-1.webp"]},
+  {name:"Dae", rank:"R4", title:"Same Dae. Same team. Same chaos.", bio:"", photos:["pfp/dae-1.webp"]},
+  {name:"Orly", rank:"R4", title:"261's #1 Killer", bio:"", photos:["pfp/orly-1.webp"]},
+  {name:"JesusSaves", rank:"R4", title:"Goalkeeper of Grace", bio:"", photos:["pfp/jesussaves-1.webp","pfp/jesussaves-2.webp","pfp/jesussaves-3.webp"]},
+  {name:"Joe", rank:"R4", title:"Family First • Mopar Always", bio:"", photos:["pfp/joe-1.webp"]},
+  {name:"Madmartagain", rank:"R4", title:"Magic Mad", bio:"", photos:["pfp/madmartagain-1.webp","pfp/madmartagain-2.webp"]},
+  {name:"ChairyB", rank:"R4", title:"High Command", bio:"", photos:["pfp/chairyb-1.webp","pfp/chairyb-2.webp","pfp/chairyb-3.webp"]}
+];
+// ====================
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let device=store.get("dtf-device");if(!device){device=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));store.set("dtf-device",device)}
+let myVotes={};try{myVotes=JSON.parse(store.get("dtf-votes")||"{}")}catch(e){}
+let data={members:[],leaderExtras:[],shoutouts:[],superlatives:[],ballot:LEADERS.map(l=>l.name),tally:{}};
+let online=false;
+const toast=t=>{const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2600)};
+const initials=n=>esc((n.match(/[A-Za-z0-9]/g)||["?"]).slice(0,2).join("").toUpperCase());
+function pfp(p,cls=""){const list=[].concat(p.photos||p.photo||[]).filter(Boolean);if(!list.length)return `<div class="pfp init ${cls}">${initials(p.name)}</div>`;
+  const img=`<img class="pfp ${cls}" src="${esc(list[0])}" alt="${esc(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;pfp init ${cls}&quot;>${initials(p.name)}</div>'">`;
+  if(list.length<2)return img;
+  return `<button type="button" class="gal" data-gal='${esc(JSON.stringify(list))}' data-i="0" aria-label="${esc(p.name)}: tap for next picture">${img}<span class="dots">${list.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</span></button>`}
+function pfpOrInit(p){return p.photo?pfp(p):`<div class="pfp init">${initials(p.name)}</div>`}
+function winsFor(name){const out=[];for(const s of data.superlatives){const t=data.tally[s.id]||{};const top=Object.entries(t).sort((a,b)=>b[1]-a[1])[0];if(top&&top[0]===name&&top[1]>0)out.push(`${s.emoji} ${s.title}`)}return out}
+function shoutsFor(name){return data.shoutouts.filter(s=>s.for.toLowerCase()===name.toLowerCase())}
+function personHtml(p){const w=winsFor(p.name),sh=shoutsFor(p.name).slice(-2);
+  return `<div class="awards">${w.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${sh.length?`<div class="shouts">${sh.map(s=>`<q>${esc(s.msg)}${s.from?`<b>— ${esc(s.from)}</b>`:""}</q>`).join("")}</div>`:""}
+  <button class="mini" data-shout="${esc(p.name)}">📣 SHOUT OUT</button>`}
+function leader(l){const x=data.leaderExtras.find(m=>m.name.toLowerCase()===l.name.toLowerCase())||{};return{...l,title:x.title||l.title,bio:x.bio||l.bio,photos:(l.photos&&l.photos.length)?l.photos:[x.photo].filter(Boolean)}}
+function render(){
+  const ls=LEADERS.map(leader),boss=ls[0];
+  $("#boss").innerHTML=`<div class="boss">${pfp(boss)}<div><span class="rank r5">R5</span><div class="nm">${esc(boss.name)}</div><div class="ttl">${esc(boss.title)}</div>${boss.bio?`<p class="bio">${esc(boss.bio)}</p>`:""}${personHtml(boss)}</div></div>`;
+  $("#r4").innerHTML=ls.slice(1).map(p=>`<div class="person">${pfp(p)}<span class="rank">${esc(p.rank)}</span><div class="nm">${esc(p.name)}</div><div class="ttl">${esc(p.title)}</div>${p.bio?`<p class="bio">${esc(p.bio)}</p>`:""}${personHtml(p)}</div>`).join("");
+  const ms=data.members;
+  $("#members").innerHTML=ms.length?ms.map(p=>`<div class="person">${pfpOrInit(p)}${p.rank?`<span class="rank">${esc(p.rank)}</span>`:""}<div class="nm">${esc(p.name)}</div>${p.title?`<div class="ttl">${esc(p.title)}</div>`:""}${p.bio?`<p class="bio">${esc(p.bio)}</p>`:""}${personHtml(p)}</div>`).join("")
+    :`<div class="empty"><b>Be the first</b>No one has claimed their spot yet. Tap <i>Claim your spot</i> to get your card on the site.</div>`;
+  $("#awardgrid").innerHTML=data.superlatives.length?data.superlatives.map(s=>{const t=Object.entries(data.tally[s.id]||{}).sort((a,b)=>b[1]-a[1]),tot=t.reduce((a,b)=>a+b[1],0),top=t.slice(0,3),max=top[0]?top[0][1]:1;
+    return `<div class="award"><div class="em">${esc(s.emoji)}</div><h3>${esc(s.title)}</h3>${top.length?top.map((r,i)=>`<div class="bar"><span class="medal">${["🥇","🥈","🥉"][i]}</span><span class="who">${esc(r[0])}</span><span class="track"><span class="fill" style="width:${Math.round(r[1]/max*100)}%"></span></span><span class="n">${r[1]}</span></div>`).join(""):`<p class="nov">No votes yet. Be the first!</p>`}
+      <div class="foot"><span class="mine">${myVotes[s.id]?`Your vote: <b>${esc(myVotes[s.id])}</b>`:`${tot} vote${tot===1?"":"s"}`}</span><button class="btn" data-vote="${esc(s.id)}" ${online?"":"disabled"}>${myVotes[s.id]?"CHANGE VOTE":"VOTE"}</button></div></div>`}).join("")
+    :`<div class="empty"><b>Coming soon</b>Superlative voting opens shortly.</div>`;
+  $("#shoutwall").innerHTML=data.shoutouts.length?data.shoutouts.slice().reverse().map(s=>`<div class="card"><div class="to">FOR ${esc(s.for.toUpperCase())}</div><p>${esc(s.msg)}</p>${s.from?`<div class="fr">— ${esc(s.from)}</div>`:""}</div>`).join("")
+    :`<div class="empty"><b>No shout-outs yet</b>Hype up a crewmate. Tap <i>Give a shout-out</i>.</div>`;
+  $("#s-for").innerHTML=`<option value="">Choose a name…</option>`+data.ballot.map(n=>`<option>${esc(n)}</option>`).join("");
+}
+async function load(){
+  if(!API){$("#status").textContent="Forms and voting are being set up. Check back soon!";render();return}
+  try{const r=await fetch(API,{cache:"no-store"});const j=await r.json();data={...data,...j};online=true;$("#status").textContent=""}
+  catch(e){$("#status").textContent="Couldn't reach the crew board right now. Try again in a minute."}
+  render();
+}
+async function send(body){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});return r.json()}
+// modals
+let lastFocus=null;
+function open(id){lastFocus=document.activeElement;const m=$("#m-"+id);m.classList.add("open");document.body.style.overflow="hidden";const f=m.querySelector("input:not(.hp),select,textarea");f&&f.focus()}
+function close(m){m.classList.remove("open");document.body.style.overflow="";lastFocus&&lastFocus.focus()}
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]");if(o){if(!online&&o.dataset.open!=="vote"){toast(API?"Board is offline, try again soon":"Forms open very soon!");return}open(o.dataset.open)}
+  const c=e.target.closest("[data-close]");if(c)close(c.closest(".modal"));
+  if(e.target.classList.contains("modal"))close(e.target);
+  const s=e.target.closest("[data-shout]");if(s){if(!online){toast(API?"Board is offline, try again soon":"Shout-outs open very soon!");return}open("shout");$("#s-for").value=s.dataset.shout}
+  const g=e.target.closest("[data-gal]");if(g){const L=JSON.parse(g.dataset.gal),i=(+g.dataset.i+1)%L.length;g.dataset.i=i;const im=g.querySelector("img");if(im)im.src=L[i];g.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k===i))}
+  const v=e.target.closest("[data-vote]");if(v)openVote(v.dataset.vote);
+  const p=e.target.closest("[data-pick]");if(p)castVote(p.dataset.pick);
+});
+addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal.open").forEach(close)});
+// photo: shrink to a small square JPEG so it fits in the sheet
+let photoData="";
+$("#c-photo").addEventListener("change",async e=>{const f=e.target.files[0];photoData="";if(!f)return;
+  try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(f)});
+    const S=240,cv=document.createElement("canvas");cv.width=cv.height=S;const s=Math.min(img.width,img.height);
+    cv.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,S,S);
+    for(let q=.85;q>.3;q-=.1){photoData=cv.toDataURL("image/jpeg",q);if(photoData.length<45000)break}
+    if(photoData.length>=45000)photoData="";
+    $("#c-prev").outerHTML=`<img id="c-prev" src="${photoData}" alt="Preview">`;
+  }catch(err){toast("Couldn't read that picture. Try a different one.")}
+});
+document.querySelectorAll("form.sheet").forEach(f=>f.addEventListener("submit",async e=>{e.preventDefault();
+  const msg=f.querySelector(".msg"),btn=f.querySelector("button:not([type])"),fd=new FormData(f),body={type:f.dataset.type};
+  for(const [k,v] of fd.entries())body[k]=v;
+  if(body.type==="claim"){body.consent=!!fd.get("consent");body.photo=photoData}
+  btn.disabled=true;msg.className="msg";msg.textContent="Sending…";
+  try{const r=await send(body);if(!r.ok)throw new Error(r.error||"Something went wrong");
+    msg.className="msg ok";msg.textContent=body.type==="claim"?"Got it! Leadership will review your card soon.":"Sent! It'll appear once leadership approves it.";
+    setTimeout(()=>{f.reset();photoData="";const pv=$("#c-prev");if(pv)pv.outerHTML='<div class="ph" id="c-prev">No photo</div>';msg.textContent="";close(f.closest(".modal"))},1800);
+  }catch(err){msg.className="msg err";msg.textContent=err.message}
+  btn.disabled=false;
+}));
+// voting
+let curAward=null;
+function openVote(id){curAward=data.superlatives.find(s=>s.id===id);if(!curAward)return;
+  $("#t-vote").textContent=curAward.emoji+" "+curAward.title;$("#v-sub").textContent="Tap a name to vote. One vote per award on this device. Vote again to change it.";
+  $("#v-search").value="";$("#v-msg").textContent="";drawPicks();open("vote")}
+function drawPicks(){const q=$("#v-search").value.toLowerCase();
+  $("#v-picks").innerHTML=data.ballot.filter(n=>n.toLowerCase().includes(q)).map(n=>`<button type="button" data-pick="${esc(n)}" class="${myVotes[curAward.id]===n?"on":""}">${esc(n)}</button>`).join("")||`<p class="nov">No matching names. Members appear here after they claim their spot.</p>`}
+$("#v-search").addEventListener("input",drawPicks);
+async function castVote(name){const m=$("#v-msg");m.className="msg";m.textContent="Voting…";
+  try{const r=await send({type:"vote",award:curAward.id,nominee:name,device});if(!r.ok)throw new Error(r.error||"Vote failed");
+    const prev=myVotes[curAward.id];const t=data.tally[curAward.id]=data.tally[curAward.id]||{};
+    if(prev&&t[prev])t[prev]--;t[name]=(t[name]||0)+1;myVotes[curAward.id]=name;store.set("dtf-votes",JSON.stringify(myVotes));
+    close($("#m-vote"));render();toast(`Voted ${name} for ${curAward.title}!`);
+  }catch(err){m.className="msg err";m.textContent=err.message}}
+load();setInterval(()=>{if(online&&!document.querySelector(".modal.open"))load()},60000);
+</script>
+</body>
+</html>
