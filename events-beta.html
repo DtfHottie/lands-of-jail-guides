@@ -16,7 +16,41 @@ main{padding:46px 0 58px}h2{font-size:clamp(24px,4vw,38px);letter-spacing:-.02em
 .overlay{position:fixed;inset:0;z-index:99;display:none;justify-content:center;align-items:center;background:#000d;padding:16px}.overlay.open{display:flex}.modal{background:#07172b;border:1px solid #4b99e0;border-radius:17px;max-width:800px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 26px 85px #000}.modal-head{position:sticky;top:0;z-index:1;background:#0e2a4b;border-bottom:1px solid #3674a9;padding:17px 21px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.modal-head h3{font-size:22px;margin:4px 0}.modal-body{padding:21px}.modal-body p{color:#b4cfe7;margin:0 0 15px}.close{background:#15395f;border:1px solid #538fbb;border-radius:7px;color:white;font-size:22px;padding:2px 12px}.scoretable{width:100%;border-collapse:collapse;margin:14px 0 19px;font-size:13px}.scoretable th{text-align:left;background:#17416b;color:#a2ddff;font-size:11px;letter-spacing:.06em}.scoretable th,.scoretable td{padding:8px 10px;border-bottom:1px solid #25496b}.scoretable td:last-child{text-align:right;font-weight:850;color:#dbedff;white-space:nowrap}.scoretable tbody tr:nth-child(even){background:#0d2746}.guide-image{width:100%;max-height:640px;object-fit:contain;background:#030d17;border:1px solid #2f5c8a;border-radius:10px;margin:12px 0}.tip{padding:10px 12px;border-left:3px solid #50a9f0;background:#103153;color:#cae4ff;border-radius:4px;margin-bottom:14px;font-size:12px}.guide-btn{display:inline-block;text-decoration:none;background:#12457a;border:1px solid #4488c7;padding:8px 12px;border-radius:7px;font-size:12px;font-weight:850}.guide-btn:hover{background:#1b6098}.text-note{font-size:12px;color:#8daccb!important}
 @media(max-width:1020px){.daygrid{grid-template-columns:repeat(4,minmax(0,1fr))}.day{min-height:175px}}@media(max-width:650px){.navlinks{gap:12px}.navlinks a{font-size:10px}.hero{padding:45px 0 35px}.ticker-label{padding:12px 10px;font-size:10px}.ticker-event{font-size:12px}.daygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:155px}.two{grid-template-columns:1fr}.panel-head{align-items:start;flex-direction:column}.headtools{width:100%}.daynumber{font-size:21px}.navweek{padding-top:10px}.modal-body{padding:14px}.modal-head{padding:13px}}
 .hunting-box{margin:0 0 20px;padding:17px;background:linear-gradient(135deg,#0c3556,#0b2541);border:1px solid #46addd;border-left:5px solid #2fd5ff;border-radius:12px;box-shadow:0 10px 26px #0002}.hunting-tag{font-size:10px;letter-spacing:.09em;color:#66dcff;font-weight:900;margin-bottom:6px}.hunting-box h4{font-size:18px;margin:0 0 8px;color:#f2faff}.hunting-box p{font-size:13px;line-height:1.55;margin:0 0 14px;color:#d2eaff}.hunting-guide-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.hunting-guide-links a{display:inline-block;text-decoration:none;border-radius:8px;font-weight:850;min-height:40px;padding:11px 13px}.hunting-guide-main{background:linear-gradient(120deg,#1dd0fc,#4c97eb);color:#051322!important;box-shadow:0 5px 18px #00abff2b}.hunting-guide-main:hover,.hunting-guide-main:focus-visible{filter:brightness(1.12)}.hunting-guide-alt{background:#153e63;color:#d9f4ff!important;border:1px solid #527da8;font-size:12px}.hunting-box .hunting-fineprint{font-size:11px;color:#9cbfd7;margin-bottom:0}
-.hunting-preview{margin:12px 0 10px;background:#061d35;border:1px solid #315879;border-radius:8px;overflow:hidden}.hunting-preview summary{cursor:pointer;padding:13px;font-weight:800;color:#bfe6ff}.hunting-preview iframe{display:block;width:100%;height:min(62vh,580px);border:0;background:#fff}</style>
+.hunting-preview{margin:12px 0 10px;background:#061d35;border:1px solid #315879;border-radius:8px;overflow:hidden}.hunting-preview summary{cursor:pointer;padding:13px;font-weight:800;color:#bfe6ff}.hunting-preview iframe{display:block;width:100%;height:min(62vh,580px);border:0;background:#fff}
+/* DTF COUNTDOWN */
+.cd{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin:22px 0 26px;padding:22px;border-radius:20px;position:relative;overflow:hidden;
+  border:1px solid #3a8fd4;background:linear-gradient(135deg,#0d2a52 0%,#0a1830 55%,#1a1240 100%);box-shadow:0 0 50px #258bff33,var(--shadow)}
+.cd::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,#5fe0ff18,transparent 30%);animation:cdspin 12s linear infinite;pointer-events:none}
+@keyframes cdspin{to{transform:rotate(1turn)}}
+.cd>*{position:relative}
+.cd-label{font-size:12px;font-weight:900;letter-spacing:.2em;color:#5fe0ff;text-shadow:0 0 12px #00f0ff88}
+.cd-label.sm{margin-top:14px;font-size:11px;color:var(--muted)}
+.cd-name{font-size:clamp(22px,3.4vw,34px);font-weight:1000;letter-spacing:.02em;line-height:1.1;margin:8px 0 4px;color:#fff}
+.cd-when{color:var(--soft);font-weight:700;font-size:14px}
+.cd-when b{color:#fff}
+.cd-clock{display:flex;gap:10px;margin:16px 0}
+.cd-clock div{flex:1;max-width:96px;text-align:center;padding:12px 6px;border-radius:14px;background:#05101fcc;border:1px solid #2f6aa3;box-shadow:inset 0 0 18px #258bff22}
+.cd-clock b{display:block;font-size:clamp(26px,4.4vw,42px);font-weight:1000;font-variant-numeric:tabular-nums;line-height:1;color:#fff;text-shadow:0 0 18px #258bffcc}
+.cd-clock span{font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--muted)}
+.cd-live{display:inline-block;background:#ff3b5c;color:#fff;font-size:11px;font-weight:900;letter-spacing:.14em;padding:4px 10px;border-radius:999px;animation:cdpulse 1.2s ease-in-out infinite}
+@keyframes cdpulse{50%{box-shadow:0 0 0 8px #ff3b5c00;opacity:.75}}
+.cd-now{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cd-now div{background:#05101fcc;border:1px solid #254769;border-radius:12px;padding:10px 12px}
+.cd-now span{display:block;font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--muted)}
+.cd-now b{font-size:20px;font-variant-numeric:tabular-nums}
+.cd-now small{display:block;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd-today{margin-top:12px;font-size:13px;color:var(--soft)}
+.cd-today b{color:var(--gold)}
+.cd-item{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;margin-top:7px;padding:9px 12px;border-radius:10px;
+  background:#0b1d36;border:1px solid #254769;color:var(--text);font-size:13px}
+.cd-item:hover{border-color:#5fe0ff;background:#10294b}
+.cd-item em{font-style:normal;color:var(--muted);font-size:12px;white-space:nowrap}
+.cd-item strong{display:block}
+.cd-item .t{color:#5fe0ff;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cd-note{grid-column:1/-1;font-size:11.5px;color:var(--muted);margin:0}
+@media(max-width:760px){.cd{grid-template-columns:1fr;padding:16px}.cd-clock div{padding:10px 4px}}
+@media(prefers-reduced-motion:reduce){.cd::before,.cd-live{animation:none}}
+</style>
 </head>
 <body>
 <div class="beta">DTF 261 • LEADERSHIP BETA PREVIEW • NOT THE LIVE SITE</div>
@@ -24,6 +58,23 @@ main{padding:46px 0 58px}h2{font-size:clamp(24px,4vw,38px);letter-spacing:-.02em
 <div class="ticker" aria-label="Scrolling upcoming events"><div class="ticker-label">⚡ EVENT WATCH</div><div class="marquee-viewport"><div id="ticker-track" class="marquee-track"></div></div></div>
 <section class="hero" id="top"><div class="wrap"><div class="eyebrow">Lands of Jail • Server 261</div><h1>DOWN<br><em>TO FIGHT.</em></h1><div class="motto">WE DON'T BACK DOWN.</div><p class="lead">Your event command center. Know what's happening in the yard, check the next event, and open the actual guides before you spend those hard-earned points.</p><div class="herotags"><span class="tag">8× SVS CHAMPIONS</span><span class="tag">SERVER 261</span><span class="tag">ONE CREW</span><span class="tag">BETA / LEADERSHIP REVIEW</span></div></div></section>
 <main id="timeline"><div class="wrap"><div class="eyebrow">Event intelligence</div><h2>WHAT'S HAPPENING IN THE YARD?</h2><p class="intro">Our moving event ticker and expandable calendar use the same schedule. Click any event for its details, scoring table, or guide. Browse backward and forward to test recurring dates.</p>
+<section class="cd" id="countdown" aria-label="Next event countdown">
+<div>
+<div class="cd-label">⏱ NEXT UP</div>
+<div class="cd-name" id="cd-name">Loading…</div>
+<div class="cd-when" id="cd-when"></div>
+<div class="cd-clock" id="cd-clock" role="timer"><div><b id="cd-d">0</b><span>DAYS</span></div><div><b id="cd-h">00</b><span>HRS</span></div><div><b id="cd-m">00</b><span>MIN</span></div><div><b id="cd-s">00</b><span>SEC</span></div></div>
+<button type="button" class="btn primary" id="cd-open">Event details ›</button>
+</div>
+<div>
+<div class="cd-now"><div><span>SERVER TIME (ST)</span><b id="cd-st">--:--</b><small>UTC−2</small></div><div><span>YOUR TIME</span><b id="cd-lt">--:--</b><small id="cd-tz"></small></div></div>
+<div class="cd-today" id="cd-today"></div>
+<div class="cd-label sm">COMING AFTER THAT</div>
+<div id="cd-next"></div>
+</div>
+<p class="cd-note">Times are converted from server time (UTC−2) to this device's time zone. Day-long events count down to the server reset at 00:00 ST. Always confirm final times in-game.</p>
+</section>
+
 <section class="panel" aria-label="DTF weekly event calendar"><div class="panel-head"><div><div class="eyebrow" id="week-range-top">WEEK OF NOVEMBER 9, 2026</div><h3>This Week in the Yard</h3></div><div class="headtools"><button type="button" class="btn" id="prev-week" aria-label="Previous week">← Previous</button><button type="button" class="btn" id="today-week">This week</button><button type="button" class="btn" id="next-week" aria-label="Next week">Next →</button><button type="button" class="btn primary" id="toggle-week" aria-controls="week-content" aria-expanded="true">Hide week ▴</button></div></div>
 <div id="week-content"><div class="navweek"><span class="range" id="week-range">November 9–15, 2026</span><label for="go-date">Jump to a date</label><input type="date" id="go-date" value="2026-11-09"></div><div class="daygrid" id="days"></div><div class="panel-footer"><span><strong>SVS:</strong> Prep Nov 9–13 • Battle Nov 14 (28-day cycle)</span><span><strong>TRIAL CAGE:</strong> Every 2 days • Cage 2 01:00 ST / Cage 1 16:00 ST • Nov 10 anchor</span></div></div></section>
 <div class="two"><section class="subpanel"><h3>⏭️ Coming up next</h3><div class="upcoming" id="upcoming"></div></section><section class="subpanel"><h3>📌 Recurrence rules / anchor status</h3><div class="pending"><div><strong>Every 14 days:</strong> Gorilla Legion (Nov 9), Gold Hunter (Nov 10), Crystal Clash (Nov 7–8)</div><div><strong>Every 28 days:</strong> SvS cycle (Nov 9), Sandsea Legion 1 (Nov 7)</div><div><strong>Every 2 days:</strong> Trial Cage (Nov 10; Cage 2 at 01:00 ST and Cage 1 at 16:00 ST)</div><div><strong>Migration:</strong> Nov 15 confirmed for this round; future 28-day dates are projections</div></div></section></div>
@@ -127,5 +178,53 @@ function closeDetails(){el('overlay').classList.remove('open');el('overlay').set
 document.addEventListener('click',e=>{const btn=e.target.closest('[data-event][data-date]');if(btn){const ev=getEventsForDay(btn.dataset.date).find(x=>x.id===btn.dataset.event);if(ev)openDetails(ev);}});
 el('prev-week').addEventListener('click',()=>{showingWeek=add(showingWeek,-7);renderWeek()});el('next-week').addEventListener('click',()=>{showingWeek=add(showingWeek,7);renderWeek()});el('today-week').addEventListener('click',()=>{showingWeek=weekStart(currentDate());renderWeek()});el('go-date').addEventListener('change',e=>{if(e.target.value){showingWeek=weekStart(e.target.value);renderWeek()}});el('toggle-week').addEventListener('click',()=>{const sec=el('week-content'),show=sec.hidden;sec.hidden=!show;el('toggle-week').textContent=show?'Hide week ▴':'Show week ▾';el('toggle-week').setAttribute('aria-expanded',show?'true':'false')});el('close-modal').addEventListener('click',closeDetails);el('overlay').addEventListener('click',e=>{if(e.target===el('overlay'))closeDetails()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('overlay').classList.contains('open'))closeDetails()});
 renderWeek();renderTicker();renderUpcoming();
+</script>
+<script id="dtf-countdown">
+// DTF COUNTDOWN + LOCAL TIMES. Server time (ST) is UTC-2; change ST_UTC_OFFSET if that ever changes.
+(()=>{
+const ST_UTC_OFFSET=-2, LIVE_MINUTES=60, HOUR=3600000;
+const pad=n=>String(n).padStart(2,'0');
+function stDate(date,h,m){const [y,mo,d]=date.split('-').map(Number);return new Date(Date.UTC(y,mo-1,d,h-ST_UTC_OFFSET,m))}
+const localShort=t=>t.toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'});
+const localLong=t=>t.toLocaleString(undefined,{weekday:'long',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const baseEvents=getEventsForDay;
+getEventsForDay=function(date){return baseEvents(date).map(e=>{
+  const m=/^(\d{1,2}):(\d{2}) ST$/.exec(e.subtitle);
+  if(m){e.start=stDate(e.date,+m[1],+m[2]);e.stTime=e.subtitle;e.subtitle=`${e.subtitle} · ${localShort(e.start)} your time`}
+  else{e.start=stDate(e.date,0,0);e.allDay=true}
+  return e})};
+function stToday(){const n=new Date(Date.now()+ST_UTC_OFFSET*HOUR);return `${n.getUTCFullYear()}-${pad(n.getUTCMonth()+1)}-${pad(n.getUTCDate())}`}
+function collect(){const now=Date.now(),from=add(stToday(),-1),list=[];
+  for(let i=0;i<45;i++)for(const e of getEventsForDay(add(from,i)))list.push(e);
+  list.sort((a,b)=>a.start-b.start);
+  const today=stToday();
+  return{upcoming:list.filter(e=>e.start>now),
+    live:list.filter(e=>!e.allDay&&e.start<=now&&now-e.start<LIVE_MINUTES*60000),
+    today:list.filter(e=>e.allDay&&e.date===today)}}
+const cdEl=id=>document.getElementById(id);
+let current=null;
+function dur(ms){const s=Math.max(0,Math.floor(ms/1000));return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}}
+function short(ms){const t=dur(ms);return t.d?`${t.d}d ${t.h}h`:t.h?`${t.h}h ${pad(t.m)}m`:`${t.m}m ${pad(t.s)}s`}
+function itemBtn(e,now){return `<button type="button" class="cd-item" data-event="${esc(e.id)}" data-date="${e.date}"><span><strong>${esc(e.title)}</strong><em>${e.allDay?esc(dateLabel(e.date))+' · starts at reset':esc(localLong(e.start))}</em></span><span class="t">${short(e.start-now)}</span></button>`}
+let lastList='';
+function tick(){const now=Date.now(),{upcoming,live,today}=collect();
+  const st=new Date(now+ST_UTC_OFFSET*HOUR);cdEl('cd-st').textContent=`${pad(st.getUTCHours())}:${pad(st.getUTCMinutes())}:${pad(st.getUTCSeconds())}`;
+  cdEl('cd-lt').textContent=new Date(now).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit',second:'2-digit'});
+  current=upcoming.find(e=>!e.allDay)||upcoming[0];
+  if(!current){cdEl('cd-name').textContent='No upcoming events entered';return}
+  cdEl('cd-name').innerHTML=(live.length?`<span class="cd-live">● LIVE NOW: ${esc(live.map(e=>e.title).join(' + '))}</span><br>`:'')+esc(current.title);
+  cdEl('cd-when').innerHTML=current.allDay?`<b>${esc(dateLabel(current.date,{weekday:'long',month:'long',day:'numeric'}))}</b> · starts at server reset (00:00 ST) = <b>${esc(localLong(current.start))}</b> your time`
+    :`<b>${esc(localLong(current.start))}</b> your time · ${esc(current.stTime)} on ${esc(dateLabel(current.date))} server date`;
+  const t=dur(current.start-now);cdEl('cd-d').textContent=t.d;cdEl('cd-h').textContent=pad(t.h);cdEl('cd-m').textContent=pad(t.m);cdEl('cd-s').textContent=pad(t.s);
+  cdEl('cd-today').innerHTML=today.length?`Today on the server: <b>${today.map(e=>esc(e.title)).join(' · ')}</b>`:'';
+  const nextHtml=upcoming.filter(e=>e!==current&&!(e.id===current.id&&e.date===current.date)).slice(0,4).map(e=>itemBtn(e,now)).join('');
+  cdEl('cd-next').innerHTML=nextHtml}
+cdEl('cd-tz').textContent=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+cdEl('cd-open').addEventListener('click',()=>{if(current){const ev=getEventsForDay(current.date).find(x=>x.id===current.id);if(ev)openDetails(ev)}});
+renderWeek();renderTicker();renderUpcoming();tick();setInterval(tick,1000);
+// Tell an embedding page (the homepage) how tall this tracker is, so it never gets cut off.
+if(window.parent!==window){let last=0;const send=()=>{const h=document.documentElement.scrollHeight;if(Math.abs(h-last)>4){last=h;window.parent.postMessage({dtfEventsHeight:h},'*')}};
+  new ResizeObserver(send).observe(document.body);send()}
+})();
 </script>
 </body></html>
