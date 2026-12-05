@@ -1,5 +1,5 @@
 // Bump VERSION whenever you upload a new index.html so players get the update.
-const VERSION = 'hotties-v6';
+const VERSION = 'hotties-v7';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './shot.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE))); self.skipWaiting(); });
 self.addEventListener('activate', e => {

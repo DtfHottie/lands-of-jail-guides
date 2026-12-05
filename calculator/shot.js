@@ -4,8 +4,8 @@
 (function(){
 /* Anonymous feedback goes to a Google Form. Paste the form's formResponse URL and the
    entry id of its one Paragraph question here. Leave empty to turn reporting off. */
-const FORM_URL='';   // e.g. https://docs.google.com/forms/d/e/XXXX/formResponse
-const FORM_ENTRY=''; // e.g. entry.123456789
+const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLScPdgJos8gyVAzd7yxS1LRinrdlPfwUhs1y7lH2hO8uhZqZxw/formResponse';
+const FORM_ENTRY='entry.818187204';
 const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
 let tessP=null,workerP=null;
 const loadTess=()=>tessP||(tessP=new Promise((ok,no)=>{if(window.Tesseract)return ok();const s=document.createElement('script');s.src=TESS;s.onload=ok;s.onerror=()=>{tessP=null;no(new Error('Could not load the reader. Check your connection and try again.'));};document.head.appendChild(s);}));
