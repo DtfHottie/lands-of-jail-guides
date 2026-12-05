@@ -44,6 +44,8 @@ main{padding-block:20px 40px;display:grid;gap:20px}
 section.box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
 section.box h3{font:600 15px var(--font-head);margin:0 0 10px}
 .note{color:var(--muted);font-size:13px;margin:8px 0 0}
+.shotbox .shotbtn{display:inline-block;background:var(--accent);color:var(--accent-fg);border-color:transparent;font-weight:600;padding:8px 14px}
+#yShotStatus div{margin-top:4px}#yShotStatus .warn{color:var(--warn)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th{font:500 11.5px var(--font-body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -434,6 +436,11 @@ P.push({id:'hyperalloy',name:'Hyperalloy',
    TECH.map((x,i)=>`<tr><td>${x[1]}</td><td>${ni(`y_${ti}_${i}_c`,{max:x[2],cls:'sm',label:t+' '+x[1]+' current'})}</td><td>${ni(`y_${ti}_${i}_t`,{max:x[2],cls:'sm',label:t+' '+x[1]+' target'})}</td>${RES.map((_,j)=>`<td data-o="y_${ti}_${i}_r${j}">0</td>`).join('')}</tr>`).join('')+
    `<tr class="sub"><td>${t} subtotal</td><td></td><td></td>${RES.map((_,j)=>`<td data-o="y_${ti}_s${j}">0</td>`).join('')}</tr></tbody></table></div></section>`).join('');
   return lead('Forticlad Lab','Enter current and target levels for each lab technology (0 means not started). Tier 4 is an unlock, so use 0 or 1.','y_')+
+  `<section class="box shotbox"><h3>📸 Fill in from screenshots</h3><p class="note" style="margin-top:0">Upload a screenshot of your Forticlad Lab tree (one per troop tab), and optionally Inventory → statistics (Resource and Acceleration Statistics). The levels and resources are read and filled in for you. Screenshots are read on your device and are not uploaded anywhere.</p>`+
+  `<div class="inline" style="margin-top:10px"><label class="btn shotbtn">Choose screenshots<input type="file" id="yShotFile" accept="image/*" multiple hidden></label>`+
+  `<label>Troop <select id="yShotTroop"><option value="-1">Detect from tab</option>${TROOPS.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}</select></label>`+
+  `<label>Goal <select id="yShotGoal"><option value="bastion">Unlock T11 Bastion (Tiers 1 to 4)</option><option value="full">Max the whole lab</option><option value="keep">Keep my targets</option></select></label></div>`+
+  `<div id="yShotStatus" class="note" aria-live="polite"></div></section>`+
   totalsBox([['Hyperalloy needed','y_n0',1],['Gold cards needed','y_n5',1],['Hyperalloy per day','y_daily'],['Days to goal','y_days',1]])+
   blocks+
   `<section class="box"><h3>Totals</h3><div class="scroll"><table><thead><tr><th></th>${RES.map(r=>`<th>${r}</th>`).join('')}</tr></thead><tbody>`+
@@ -1157,4 +1164,4 @@ function restoreCode(txt){
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1)||P[0].id);
 </script>
-<style>:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#030915;--surface:#0b172b;--fg:#f2f7ff;--muted:#9fb4cf;--line:#1f4470;--accent:#4ba3ff;--accent-fg:#03101f;--accent-soft:#10305a;--field:#071226;--warn:#ffcf7a;--warn-soft:#2a210c;color-scheme:dark;}body{background:radial-gradient(ellipse at 60% -20%,#173a73 0%,transparent 55%) fixed,var(--bg)}.bar a{color:#83beff;font-weight:700;letter-spacing:.08em}.bar a:hover{color:#fff}[hidden]{display:none!important}</style></body></html>
+<style>:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#030915;--surface:#0b172b;--fg:#f2f7ff;--muted:#9fb4cf;--line:#1f4470;--accent:#4ba3ff;--accent-fg:#03101f;--accent-soft:#10305a;--field:#071226;--warn:#ffcf7a;--warn-soft:#2a210c;color-scheme:dark;}body{background:radial-gradient(ellipse at 60% -20%,#173a73 0%,transparent 55%) fixed,var(--bg)}.bar a{color:#83beff;font-weight:700;letter-spacing:.08em}.bar a:hover{color:#fff}[hidden]{display:none!important}</style><script src="shot.js"></script></body></html>
