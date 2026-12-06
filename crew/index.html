@@ -377,9 +377,10 @@ function drawPics(){$("#c-pics").innerHTML=pics.length?pics.map((p,i)=>`<div cla
   $("#c-picnote").textContent=picMax>3?`${pics.length} picture${pics.length===1?"":"s"}. Add as many as you like. Tap ★ SET MAIN to pick your main picture.`:`${pics.length}/3 pictures. Tap ★ SET MAIN to pick your main picture; people tap it to see the rest.`;
   $("#c-photo").disabled=pics.length>=picMax}
 async function shrink(f){const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(f)});
-  const S=240,cv=document.createElement("canvas");cv.width=cv.height=S;const s=Math.min(img.width,img.height);
-  cv.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,S,S);let d="";
-  for(let q=.85;q>.3;q-=.1){d=cv.toDataURL("image/jpeg",q);if(d.length<45000)break}return d.length<45000?d:""}
+  // keep the whole picture (no crop), up to 720px on the long side, sharp enough for big screens
+  let W=img.naturalWidth||img.width,H=img.naturalHeight||img.height;const sc=Math.min(1,720/Math.max(W,H));W=Math.round(W*sc);H=Math.round(H*sc);
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const cx=cv.getContext("2d");cx.imageSmoothingQuality="high";cx.drawImage(img,0,0,W,H);
+  let d="";for(let q=.9;q>.35;q-=.08){d=cv.toDataURL("image/jpeg",q);if(d.length<210000)break}return d.length<210000?d:""}
 $("#c-photo").addEventListener("change",async e=>{const fs=[...e.target.files];e.target.value="";
   for(const f of fs){if(pics.length>=picMax){toast(`That's the max of ${picMax} pictures`);break}
     try{const d=await shrink(f);if(d)pics.push(d);else toast("That picture is too big. Try another one.")}catch(err){toast("Couldn't read that picture. Try a different one.")}}
