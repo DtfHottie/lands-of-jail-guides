@@ -158,6 +158,10 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:30px 20px;text-a
 .photo{display:flex;gap:14px;align-items:center}
 .photo img,.photo .ph{width:84px;height:84px;border-radius:14px;object-fit:cover;flex:none;border:1px dashed rgba(95,224,255,.45);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.75rem;text-align:center}
 .photo input{font-size:.85rem;color:var(--soft)}
+.photo{flex-wrap:wrap}.pics{display:flex;flex-wrap:wrap;gap:8px}
+.pics .pic{position:relative}.pics .pic img{width:72px;height:72px;border-radius:12px;object-fit:cover;border:1px solid rgba(95,224,255,.45);display:block}
+.pics .pic button{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:0;background:#ff3f6c;color:#fff;font-weight:700;cursor:pointer;line-height:22px;padding:0}
+.photonote{font-size:.78rem;color:var(--muted);width:100%}
 .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
 .msg{margin-top:12px;font-size:.9rem;min-height:1.2em}
 .msg.err{color:#ff9a96}.msg.ok{color:#80d9b3}
@@ -238,8 +242,8 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:30px 20px;text-a
   <label for="c-rank">RANK</label><select id="c-rank" name="rank"><option value="">Choose…</option><option>R3</option><option>R2</option><option>R1</option><option>R4</option><option>R5</option></select><input type="text" id="c-rank2" maxlength="12" hidden placeholder="Anything you like, e.g. R∞ or QUEEN">
   <label for="c-title">YOUR TITLE OR SUPERLATIVE <small>e.g. "Rally Queen", "Professional Shield Breaker"</small></label><input type="text" id="c-title" name="title" maxlength="80">
   <label for="c-bio">A LITTLE ABOUT YOU <small>(where you're from, your role, fun fact)</small></label><textarea id="c-bio" name="bio" maxlength="300"></textarea>
-  <label>PROFILE PICTURE <small>(optional)</small></label>
-  <div class="photo"><div class="ph" id="c-prev">No photo</div><input type="file" id="c-photo" accept="image/*"></div>
+  <label>PICTURES <small>(optional)</small></label>
+  <div class="photo"><div class="pics" id="c-pics"></div><input type="file" id="c-photo" accept="image/*" multiple><div class="photonote" id="c-picnote">Up to 3 pictures. The first one is your main picture; people tap it to see the rest.</div></div>
   <div class="claimonly"><label for="c-contact">HOW CAN LEADERSHIP CONFIRM IT'S YOU? <small>Discord name or in-game note. Private, never shown.</small></label><input type="text" id="c-contact" name="contact" maxlength="80"></div>
   <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label class="check claimonly"><input type="checkbox" name="consent" required><span>I give DTF permission to show my name, title, bio and picture on the DTF website. I can ask leadership to remove it any time.</span></label>
@@ -311,13 +315,13 @@ function pfp(p,cls=""){const list=[].concat(p.photos||p.photo||[]).filter(Boolea
   const img=`<img class="pfp ${cls}" src="${esc(list[0])}" alt="${esc(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;pfp init ${cls}&quot;>${initials(p.name)}</div>'">`;
   if(list.length<2)return img;
   return `<button type="button" class="gal" data-gal='${esc(JSON.stringify(list))}' data-i="0" aria-label="${esc(p.name)}: tap for next picture">${img}<span class="dots">${list.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</span></button>`}
-function pfpOrInit(p){return p.photo?pfp(p):`<div class="pfp init">${initials(p.name)}</div>`}
+function pfpOrInit(p){const L=(p.photos&&p.photos.length)?p.photos:(p.photo?[p.photo]:[]);return L.length?pfp({...p,photos:L}):`<div class="pfp init">${initials(p.name)}</div>`}
 function winsFor(name){const out=[];for(const s of data.superlatives){const t=data.tally[s.id]||{};const top=Object.entries(t).sort((a,b)=>b[1]-a[1])[0];if(top&&top[0]===name&&top[1]>0)out.push(`${s.emoji} ${s.title}`)}return out}
 function shoutsFor(name){return data.shoutouts.filter(s=>s.for.toLowerCase()===name.toLowerCase())}
 function personHtml(p){const w=winsFor(p.name),sh=shoutsFor(p.name).slice(-2);
   return `<div class="awards">${w.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${sh.length?`<div class="shouts">${sh.map(s=>`<q>${esc(s.msg)}${s.from?`<b>— ${esc(s.from)}</b>`:""}</q>`).join("")}</div>`:""}
   <button class="mini" data-shout="${esc(p.name)}">📣 SHOUT OUT</button>`}
-function leader(l){const x=data.leaderExtras.find(m=>m.name.toLowerCase()===l.name.toLowerCase())||{};return{...l,title:x.title||l.title,bio:x.bio||l.bio,photos:(l.photos&&l.photos.length)?l.photos:[x.photo].filter(Boolean)}}
+function leader(l){const x=data.leaderExtras.find(m=>m.name.toLowerCase()===l.name.toLowerCase())||{};return{...l,title:x.title||l.title,bio:x.bio||l.bio,photos:(l.photos&&l.photos.length)?l.photos:(x.photos&&x.photos.length?x.photos:[x.photo].filter(Boolean))}}
 function render(){
   const ls=LEADERS.map(leader),boss=ls[0];
   $("#boss").innerHTML=`<div class="boss">${pfp(boss)}<div><span class="rank r5">R5</span><div class="nm">${esc(boss.name)}</div><div class="ttl">${esc(boss.title)}</div>${boss.bio?`<p class="bio">${esc(boss.bio)}</p>`:""}${personHtml(boss)}</div></div>`;
@@ -366,25 +370,29 @@ document.addEventListener("click",e=>{
 });
 addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal.open").forEach(close)});
 // photo: shrink to a small square JPEG so it fits in the sheet
-let photoData="";
-$("#c-photo").addEventListener("change",async e=>{const f=e.target.files[0];photoData="";if(!f)return;
-  try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(f)});
-    const S=240,cv=document.createElement("canvas");cv.width=cv.height=S;const s=Math.min(img.width,img.height);
-    cv.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,S,S);
-    for(let q=.85;q>.3;q-=.1){photoData=cv.toDataURL("image/jpeg",q);if(photoData.length<45000)break}
-    if(photoData.length>=45000)photoData="";
-    $("#c-prev").outerHTML=`<img id="c-prev" src="${photoData}" alt="Preview">`;
-  }catch(err){toast("Couldn't read that picture. Try a different one.")}
-});
+let pics=[],picMax=3;
+function drawPics(){$("#c-pics").innerHTML=pics.length?pics.map((p,i)=>`<div class="pic"><img src="${p}" alt="Picture ${i+1}"><button type="button" data-rmpic="${i}" aria-label="Remove picture ${i+1}">×</button></div>`).join(""):`<div class="ph">No photo</div>`;
+  $("#c-picnote").textContent=picMax>3?`${pics.length} picture${pics.length===1?"":"s"}. Add as many as you like. The first one is your main picture.`:`${pics.length}/3 pictures. The first one is your main picture; people tap it to see the rest.`;
+  $("#c-photo").disabled=pics.length>=picMax}
+async function shrink(f){const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(f)});
+  const S=240,cv=document.createElement("canvas");cv.width=cv.height=S;const s=Math.min(img.width,img.height);
+  cv.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,S,S);let d="";
+  for(let q=.85;q>.3;q-=.1){d=cv.toDataURL("image/jpeg",q);if(d.length<45000)break}return d.length<45000?d:""}
+$("#c-photo").addEventListener("change",async e=>{const fs=[...e.target.files];e.target.value="";
+  for(const f of fs){if(pics.length>=picMax){toast(`That's the max of ${picMax} pictures`);break}
+    try{const d=await shrink(f);if(d)pics.push(d);else toast("That picture is too big. Try another one.")}catch(err){toast("Couldn't read that picture. Try a different one.")}}
+  drawPics()});
+document.addEventListener("click",e=>{const r=e.target.closest("[data-rmpic]");if(r){pics.splice(+r.dataset.rmpic,1);drawPics()}});
+drawPics();
 document.querySelectorAll("form.sheet").forEach(f=>f.addEventListener("submit",async e=>{e.preventDefault();
   const msg=f.querySelector(".msg"),btn=f.querySelector("button:not([type])"),fd=new FormData(f),body={type:f.dataset.type};
   for(const [k,v] of fd.entries())body[k]=v;
-  if(body.type==="claim"){body.consent=!!fd.get("consent");body.photo=photoData}
-  if(body.type==="edit"){body.key=editKey;body.photo=photoData;body.rank=$("#c-rank2").value}
+  if(body.type==="claim"){body.consent=!!fd.get("consent");body.photos=pics.slice(0,3)}
+  if(body.type==="edit"){body.key=editKey;body.photos=pics;body.rank=$("#c-rank2").value}
   btn.disabled=true;msg.className="msg";msg.textContent="Sending…";
   try{const r=await send(body);if(!r.ok)throw new Error(r.error||"Something went wrong");
     msg.className="msg ok";msg.textContent=body.type==="edit"?"Saved! Your card is updated.":body.type==="claim"?"Got it! Leadership will review your card soon.":"Sent! It'll appear once leadership approves it.";if(body.type==="edit")setTimeout(load,1500);
-    setTimeout(()=>{f.reset();photoData="";const pv=$("#c-prev");if(pv)pv.outerHTML='<div class="ph" id="c-prev">No photo</div>';msg.textContent="";close(f.closest(".modal"))},1800);
+    setTimeout(()=>{f.reset();pics=[];drawPics();msg.textContent="";close(f.closest(".modal"))},1800);
   }catch(err){msg.className="msg err";msg.textContent=err.message}
   btn.disabled=false;
 }));
@@ -404,15 +412,15 @@ async function castVote(name){const m=$("#v-msg");m.className="msg";m.textConten
   }catch(err){m.className="msg err";m.textContent=err.message}}
 // ===== SELF-EDIT (private link: crew/?edit=KEY) =====
 let editKey=new URLSearchParams(location.search).get("edit")||store.get("dtf-edit")||"";
-function setMode(m){const f=$("#m-claim form"),ed=m==="edit";f.dataset.type=ed?"edit":"claim";
+function setMode(m){const f=$("#m-claim form"),ed=m==="edit";picMax=ed?60:3;if(!ed){pics=pics.slice(0,3)}drawPics();f.dataset.type=ed?"edit":"claim";
   $("#t-claim").textContent=ed?"Edit your card":"Claim your spot";
-  f.querySelector(".sub").innerHTML=ed?"Changes go live right away. Leave the picture empty to keep your current one.":"Tell the crew who you are. Nothing goes on the website until you give permission below <b>and</b> leadership approves it.";
+  f.querySelector(".sub").innerHTML=ed?"Changes go live right away. Add or remove pictures below. The first one is your main picture.":"Tell the crew who you are. Nothing goes on the website until you give permission below <b>and</b> leadership approves it.";
   $("#c-name").readOnly=ed;$("#c-rank").hidden=ed;$("#c-rank").disabled=ed;$("#c-rank2").hidden=!ed;
   f.querySelectorAll(".claimonly").forEach(el=>el.hidden=ed);const cb=f.querySelector('[name="consent"]');cb.required=!ed;
   f.querySelector("button:not([type])").textContent=ed?"SAVE CHANGES":"SUBMIT FOR APPROVAL"}
 if(editKey){(async()=>{try{const r=await send({type:"whoami",key:editKey});if(!r.ok)throw 0;store.set("dtf-edit",editKey);
   const b=document.createElement("button");b.className="editfab";b.type="button";b.textContent="✏️ EDIT MY CARD";document.body.appendChild(b);
-  b.onclick=async()=>{const w=await send({type:"whoami",key:editKey});setMode("edit");$("#c-name").value=w.name;$("#c-rank2").value=w.rank||"";$("#c-title").value=w.title||"";$("#c-bio").value=w.bio||"";photoData="";open("claim")};
+  b.onclick=async()=>{const w=await send({type:"whoami",key:editKey});setMode("edit");$("#c-name").value=w.name;$("#c-rank2").value=w.rank||"";$("#c-title").value=w.title||"";$("#c-bio").value=w.bio||"";pics=(w.photos||[]).slice();drawPics();open("claim")};
   }catch(e){store.set("dtf-edit","");editKey=""}})()}
 load();setInterval(()=>{if(online&&!document.querySelector(".modal.open"))load()},60000);
 </script>
