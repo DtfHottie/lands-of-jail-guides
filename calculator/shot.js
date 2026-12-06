@@ -35,7 +35,8 @@ async function readLab(cv,gw){
  // taken from here; gold cards come from the statistics screen, which is easier to read.
  const tab=gw.find(w=>names.some(r=>r.test(w.text)));const topY=tab?tab.bbox.y0:H*.12;
  const bar=gw.filter(w=>w.bbox.y1<topY&&num(w.text)!=null&&/\d/.test(w.text)).sort((a,b)=>a.bbox.x0-b.bbox.x0);
- if(bar.length>=3)out.have[0]=num(bar[bar.length-2].text);
+ // Hyperalloy is the middle counter; pick it by position so a misread gold amount doesn't shift it.
+ const ha=bar.find(w=>{const c=(w.bbox.x0+w.bbox.x1)/2/W;return c>.45&&c<.72;});if(ha)out.have[0]=num(ha.text);
  // Level badges: white "6/10" or yellow "MAX".
  // Two brightness cut-offs find different badges, so use both.
  const masks=[whiteMask(cv,200),whiteMask(cv,230)],cand=[];
