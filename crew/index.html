@@ -161,6 +161,8 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:30px 20px;text-a
 .photo{flex-wrap:wrap}.pics{display:flex;flex-wrap:wrap;gap:8px}
 .pics .pic{position:relative}.pics .pic img{width:72px;height:72px;border-radius:12px;object-fit:cover;border:1px solid rgba(95,224,255,.45);display:block}
 .pics .pic button{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:0;background:#ff3f6c;color:#fff;font-weight:700;cursor:pointer;line-height:22px;padding:0}
+.pics .pic .star{position:absolute;left:0;right:0;bottom:0;width:auto;height:auto;border-radius:0 0 12px 12px;top:auto;background:rgba(0,0,0,.65);color:#ffd25e;font-size:.6rem;letter-spacing:.04em;line-height:1.6;white-space:nowrap;font-family:Rajdhani,sans-serif}
+.pics .pic .mainlbl{position:absolute;left:0;right:0;bottom:0;border-radius:0 0 12px 12px;background:#ffd25e;color:#111;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-align:center;line-height:1.6;font-family:Rajdhani,sans-serif}
 .photonote{font-size:.78rem;color:var(--muted);width:100%}
 .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
 .msg{margin-top:12px;font-size:.9rem;min-height:1.2em}
@@ -243,7 +245,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:30px 20px;text-a
   <label for="c-title">YOUR TITLE OR SUPERLATIVE <small>e.g. "Rally Queen", "Professional Shield Breaker"</small></label><input type="text" id="c-title" name="title" maxlength="80">
   <label for="c-bio">A LITTLE ABOUT YOU <small>(where you're from, your role, fun fact)</small></label><textarea id="c-bio" name="bio" maxlength="300"></textarea>
   <label>PICTURES <small>(optional)</small></label>
-  <div class="photo"><div class="pics" id="c-pics"></div><input type="file" id="c-photo" accept="image/*" multiple><div class="photonote" id="c-picnote">Up to 3 pictures. The first one is your main picture; people tap it to see the rest.</div></div>
+  <div class="photo"><div class="pics" id="c-pics"></div><input type="file" id="c-photo" accept="image/*" multiple><div class="photonote" id="c-picnote">Up to 3 pictures. Tap ★ SET MAIN to pick your main picture; people tap it to see the rest.</div></div>
   <div class="claimonly"><label for="c-contact">HOW CAN LEADERSHIP CONFIRM IT'S YOU? <small>Discord name or in-game note. Private, never shown.</small></label><input type="text" id="c-contact" name="contact" maxlength="80"></div>
   <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label class="check claimonly"><input type="checkbox" name="consent" required><span>I give DTF permission to show my name, title, bio and picture on the DTF website. I can ask leadership to remove it any time.</span></label>
@@ -371,8 +373,8 @@ document.addEventListener("click",e=>{
 addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal.open").forEach(close)});
 // photo: shrink to a small square JPEG so it fits in the sheet
 let pics=[],picMax=3;
-function drawPics(){$("#c-pics").innerHTML=pics.length?pics.map((p,i)=>`<div class="pic"><img src="${p}" alt="Picture ${i+1}"><button type="button" data-rmpic="${i}" aria-label="Remove picture ${i+1}">×</button></div>`).join(""):`<div class="ph">No photo</div>`;
-  $("#c-picnote").textContent=picMax>3?`${pics.length} picture${pics.length===1?"":"s"}. Add as many as you like. The first one is your main picture.`:`${pics.length}/3 pictures. The first one is your main picture; people tap it to see the rest.`;
+function drawPics(){$("#c-pics").innerHTML=pics.length?pics.map((p,i)=>`<div class="pic"><img src="${p}" alt="Picture ${i+1}"><button type="button" data-rmpic="${i}" aria-label="Remove picture ${i+1}">×</button>${i?`<button type="button" class="star" data-mainpic="${i}" aria-label="Make picture ${i+1} the main picture">★ SET MAIN</button>`:pics.length>1?`<span class="mainlbl">MAIN</span>`:""}</div>`).join(""):`<div class="ph">No photo</div>`;
+  $("#c-picnote").textContent=picMax>3?`${pics.length} picture${pics.length===1?"":"s"}. Add as many as you like. Tap ★ SET MAIN to pick your main picture.`:`${pics.length}/3 pictures. Tap ★ SET MAIN to pick your main picture; people tap it to see the rest.`;
   $("#c-photo").disabled=pics.length>=picMax}
 async function shrink(f){const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(f)});
   const S=240,cv=document.createElement("canvas");cv.width=cv.height=S;const s=Math.min(img.width,img.height);
@@ -382,7 +384,8 @@ $("#c-photo").addEventListener("change",async e=>{const fs=[...e.target.files];e
   for(const f of fs){if(pics.length>=picMax){toast(`That's the max of ${picMax} pictures`);break}
     try{const d=await shrink(f);if(d)pics.push(d);else toast("That picture is too big. Try another one.")}catch(err){toast("Couldn't read that picture. Try a different one.")}}
   drawPics()});
-document.addEventListener("click",e=>{const r=e.target.closest("[data-rmpic]");if(r){pics.splice(+r.dataset.rmpic,1);drawPics()}});
+document.addEventListener("click",e=>{const r=e.target.closest("[data-rmpic]");if(r){pics.splice(+r.dataset.rmpic,1);drawPics()}
+  const m=e.target.closest("[data-mainpic]");if(m){const p=pics.splice(+m.dataset.mainpic,1)[0];pics.unshift(p);drawPics()}});
 drawPics();
 document.querySelectorAll("form.sheet").forEach(f=>f.addEventListener("submit",async e=>{e.preventDefault();
   const msg=f.querySelector(".msg"),btn=f.querySelector("button:not([type])"),fd=new FormData(f),body={type:f.dataset.type};
@@ -414,7 +417,7 @@ async function castVote(name){const m=$("#v-msg");m.className="msg";m.textConten
 let editKey=new URLSearchParams(location.search).get("edit")||store.get("dtf-edit")||"";
 function setMode(m){const f=$("#m-claim form"),ed=m==="edit";picMax=ed?60:3;if(!ed){pics=pics.slice(0,3)}drawPics();f.dataset.type=ed?"edit":"claim";
   $("#t-claim").textContent=ed?"Edit your card":"Claim your spot";
-  f.querySelector(".sub").innerHTML=ed?"Changes go live right away. Add or remove pictures below. The first one is your main picture.":"Tell the crew who you are. Nothing goes on the website until you give permission below <b>and</b> leadership approves it.";
+  f.querySelector(".sub").innerHTML=ed?"Changes go live right away. Add or remove pictures below, and tap ★ SET MAIN to pick your main one.":"Tell the crew who you are. Nothing goes on the website until you give permission below <b>and</b> leadership approves it.";
   $("#c-name").readOnly=ed;$("#c-rank").hidden=ed;$("#c-rank").disabled=ed;$("#c-rank2").hidden=!ed;
   f.querySelectorAll(".claimonly").forEach(el=>el.hidden=ed);const cb=f.querySelector('[name="consent"]');cb.required=!ed;
   f.querySelector("button:not([type])").textContent=ed?"SAVE CHANGES":"SUBMIT FOR APPROVAL"}
