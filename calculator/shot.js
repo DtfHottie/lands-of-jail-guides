@@ -134,7 +134,7 @@ async function run(files){
 /* ---- Anonymous "did we read it right?" check ---- */
 let LAST=null;
 const fbOn=()=>!!(FORM_URL&&FORM_ENTRY);
-const fbHtml=()=>`<div class="shotfb"><b>Beta: does this match your game?</b> <button class="btn" type="button" id="yShotYes">✅ Yes, all correct</button> <button class="btn" type="button" id="yShotNo">❌ Something is wrong</button>
+const fbHtml=()=>`<div style="margin-top:8px"><button class="btn yPlanBtn" type="button">📥 Save my plan as an image</button></div><div class="shotfb"><b>Beta: does this match your game?</b> <button class="btn" type="button" id="yShotYes">✅ Yes, all correct</button> <button class="btn" type="button" id="yShotNo">❌ Something is wrong</button>
  <div id="yShotFix" hidden><p>Fix the wrong numbers in the rows below so they match your game, then send the report. You can add a short comment too.</p>
  <input type="text" id="yShotNote" maxlength="300" placeholder="Optional comment (please don't include your name)" style="width:100%;max-width:520px"> <button class="btn" type="button" id="yShotSend">Send report</button></div>
  <p class="note" id="yShotFbMsg">${fbOn()?'Reports are anonymous: they hold only the levels and resources that were read, your corrections, the screenshot size and the device type (for example Android). No name, account or screenshot is sent.':'Reporting is not switched on yet.'}</p></div>`;
