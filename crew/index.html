@@ -110,6 +110,11 @@ h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;margin:
 .person.pink:hover{border-color:#ff8ad1;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 40px rgba(255,63,164,.5)}
 .person.pink .pfp{border-color:#ff8ad1}.person.pink .pfp.init{background:linear-gradient(135deg,#ff3fa4,#ff9ad5)}
 .person.pink .ttl{color:#ffa6d9}.person.pink .rank{background:#ff8ad1}.person.pink .mini{color:#ffa6d9;border-color:rgba(255,138,209,.5)}
+[hidden]{display:none!important}
+#above{display:flex;justify-content:center;margin-bottom:22px}#above:empty{display:none}
+.person.above{width:100%;max-width:420px}
+.crownline{font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.18em;font-size:.75rem;color:#ffa6d9;margin-bottom:6px}
+.editfab{position:fixed;left:16px;bottom:16px;z-index:50;font-family:Anton,sans-serif;letter-spacing:.06em;font-size:1rem;padding:12px 18px;border-radius:999px;border:0;cursor:pointer;color:#111;background:linear-gradient(90deg,#ff8ad1,#ffd25e);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 /* superlatives */
 .awardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
 .award{border-radius:20px;padding:20px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
@@ -189,6 +194,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:30px 20px;text-a
 <main class="wrap">
   <section class="block" id="leaders">
     <div class="shead"><div><h2>High Command</h2><p>Our R5 and R4 leadership team.</p></div><span class="asof">ROSTER AS OF DEC 5, 2026</span></div>
+    <div id="above"></div>
     <div id="boss"></div>
     <div class="grid" id="r4"></div>
   </section>
@@ -226,14 +232,14 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:30px 20px;text-a
   <h3 id="t-claim">Claim your spot</h3>
   <p class="sub">Tell the crew who you are. Nothing goes on the website until you give permission below <b>and</b> leadership approves it.</p>
   <label for="c-name">IN-GAME NAME *</label><input type="text" id="c-name" name="name" maxlength="40" required autocomplete="off">
-  <label for="c-rank">RANK</label><select id="c-rank" name="rank"><option value="">Choose…</option><option>R3</option><option>R2</option><option>R1</option><option>R4</option><option>R5</option></select>
+  <label for="c-rank">RANK</label><select id="c-rank" name="rank"><option value="">Choose…</option><option>R3</option><option>R2</option><option>R1</option><option>R4</option><option>R5</option></select><input type="text" id="c-rank2" maxlength="12" hidden placeholder="Anything you like, e.g. R∞ or QUEEN">
   <label for="c-title">YOUR TITLE OR SUPERLATIVE <small>e.g. "Rally Queen", "Professional Shield Breaker"</small></label><input type="text" id="c-title" name="title" maxlength="80">
   <label for="c-bio">A LITTLE ABOUT YOU <small>(where you're from, your role, fun fact)</small></label><textarea id="c-bio" name="bio" maxlength="300"></textarea>
   <label>PROFILE PICTURE <small>(optional)</small></label>
   <div class="photo"><div class="ph" id="c-prev">No photo</div><input type="file" id="c-photo" accept="image/*"></div>
-  <label for="c-contact">HOW CAN LEADERSHIP CONFIRM IT'S YOU? <small>Discord name or in-game note. Private, never shown.</small></label><input type="text" id="c-contact" name="contact" maxlength="80">
+  <div class="claimonly"><label for="c-contact">HOW CAN LEADERSHIP CONFIRM IT'S YOU? <small>Discord name or in-game note. Private, never shown.</small></label><input type="text" id="c-contact" name="contact" maxlength="80"></div>
   <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <label class="check"><input type="checkbox" name="consent" required><span>I give DTF permission to show my name, title, bio and picture on the DTF website. I can ask leadership to remove it any time.</span></label>
+  <label class="check claimonly"><input type="checkbox" name="consent" required><span>I give DTF permission to show my name, title, bio and picture on the DTF website. I can ask leadership to remove it any time.</span></label>
   <div class="msg" role="status"></div>
   <div class="row"><button type="button" class="btn ghost" data-close>CANCEL</button><button class="btn gold">SUBMIT FOR APPROVAL</button></div>
 </form></div>
@@ -278,6 +284,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:30px 20px;text-a
 // Paste the Google Apps Script web-app URL here (ends in /exec).
 const API = "https://script.google.com/macros/s/AKfycbwschwzfMdh1ThjvxBg_JF4Hywf6WJOr_VDsmCUtkrm5xneqPNbCrdVq1OINdFj_1pPFQ/exec";
 const PINK = ["isla"]; // names whose cards show in pink
+const ABOVE = ["isla"]; // names whose cards sit at the very top, above the R5
 const LEADERS = [
   {name:"JERMSKI", rank:"R5", title:"Founder • Leader of DTF", bio:"It ain't just a server… it's a family.", photos:["pfp/jermski-1.webp","pfp/jermski-2.webp","pfp/jermski-3.webp"]},
   {name:"ChairyB", rank:"R4", title:"High Command", bio:"", photos:["pfp/chairyb-1.webp","pfp/chairyb-2.webp","pfp/chairyb-3.webp"]},
@@ -312,8 +319,10 @@ function render(){
   const ls=LEADERS.map(leader),boss=ls[0];
   $("#boss").innerHTML=`<div class="boss">${pfp(boss)}<div><span class="rank r5">R5</span><div class="nm">${esc(boss.name)}</div><div class="ttl">${esc(boss.title)}</div>${boss.bio?`<p class="bio">${esc(boss.bio)}</p>`:""}${personHtml(boss)}</div></div>`;
   $("#r4").innerHTML=ls.slice(1).map(p=>`<div class="person">${pfp(p)}<span class="rank">${esc(p.rank)}</span><div class="nm">${esc(p.name)}</div><div class="ttl">${esc(p.title)}</div>${p.bio?`<p class="bio">${esc(p.bio)}</p>`:""}${personHtml(p)}</div>`).join("");
-  const ms=data.members;
-  $("#members").innerHTML=ms.length?ms.map(p=>`<div class="person ${PINK.includes(p.name.toLowerCase())?"pink":""}">${pfpOrInit(p)}${p.rank?`<span class="rank">${esc(p.rank)}</span>`:""}<div class="nm">${esc(p.name)}</div>${p.title?`<div class="ttl">${esc(p.title)}</div>`:""}${p.bio?`<p class="bio">${esc(p.bio)}</p>`:""}${personHtml(p)}</div>`).join("")
+  const card=(p,x="")=>`<div class="person ${PINK.includes(p.name.toLowerCase())?"pink":""} ${x}">${x?`<div class="crownline">👑 OUTRANKS EVERYONE 👑</div>`:""}${pfpOrInit(p)}${p.rank?`<span class="rank">${esc(p.rank)}</span>`:""}<div class="nm">${esc(p.name)}</div>${p.title?`<div class="ttl">${esc(p.title)}</div>`:""}${p.bio?`<p class="bio">${esc(p.bio)}</p>`:""}${personHtml(p)}</div>`;
+  $("#above").innerHTML=data.members.filter(p=>ABOVE.includes(p.name.toLowerCase())).map(p=>card(p,"above")).join("");
+  const ms=data.members.filter(p=>!ABOVE.includes(p.name.toLowerCase()));
+  $("#members").innerHTML=ms.length?ms.map(p=>card(p)).join("")
     :`<div class="empty"><b>Be the first</b>No one has claimed their spot yet. Tap <i>Claim your spot</i> to get your card on the site.</div>`;
   $("#awardgrid").innerHTML=data.superlatives.length?data.superlatives.map(s=>{const t=Object.entries(data.tally[s.id]||{}).sort((a,b)=>b[1]-a[1]),tot=t.reduce((a,b)=>a+b[1],0),top=t.slice(0,3),max=top[0]?top[0][1]:1;
     return `<div class="award"><div class="em">${esc(s.emoji)}</div><h3>${esc(s.title)}</h3>${top.length?top.map((r,i)=>`<div class="bar"><span class="medal">${["🥇","🥈","🥉"][i]}</span><span class="who">${esc(r[0])}</span><span class="track"><span class="fill" style="width:${Math.round(r[1]/max*100)}%"></span></span><span class="n">${r[1]}</span></div>`).join(""):`<p class="nov">No votes yet. Be the first!</p>`}
@@ -343,7 +352,7 @@ let lastFocus=null;
 function open(id){lastFocus=document.activeElement;const m=$("#m-"+id);m.classList.add("open");document.body.style.overflow="hidden";const f=m.querySelector("input:not(.hp),select,textarea");f&&f.focus()}
 function close(m){m.classList.remove("open");document.body.style.overflow="";lastFocus&&lastFocus.focus()}
 document.addEventListener("click",e=>{
-  const o=e.target.closest("[data-open]");if(o){if(!online&&o.dataset.open!=="vote"){toast(API?"Board is offline, try again soon":"Forms open very soon!");return}open(o.dataset.open)}
+  const o=e.target.closest("[data-open]");if(o&&o.dataset.open==="claim")setMode("claim");if(o){if(!online&&o.dataset.open!=="vote"){toast(API?"Board is offline, try again soon":"Forms open very soon!");return}open(o.dataset.open)}
   const c=e.target.closest("[data-close]");if(c)close(c.closest(".modal"));
   if(e.target.classList.contains("modal"))close(e.target);
   const s=e.target.closest("[data-shout]");if(s){if(!online){toast(API?"Board is offline, try again soon":"Shout-outs open very soon!");return}open("shout");$("#s-for").value=s.dataset.shout}
@@ -367,9 +376,10 @@ document.querySelectorAll("form.sheet").forEach(f=>f.addEventListener("submit",a
   const msg=f.querySelector(".msg"),btn=f.querySelector("button:not([type])"),fd=new FormData(f),body={type:f.dataset.type};
   for(const [k,v] of fd.entries())body[k]=v;
   if(body.type==="claim"){body.consent=!!fd.get("consent");body.photo=photoData}
+  if(body.type==="edit"){body.key=editKey;body.photo=photoData;body.rank=$("#c-rank2").value}
   btn.disabled=true;msg.className="msg";msg.textContent="Sending…";
   try{const r=await send(body);if(!r.ok)throw new Error(r.error||"Something went wrong");
-    msg.className="msg ok";msg.textContent=body.type==="claim"?"Got it! Leadership will review your card soon.":"Sent! It'll appear once leadership approves it.";
+    msg.className="msg ok";msg.textContent=body.type==="edit"?"Saved! Your card is updated.":body.type==="claim"?"Got it! Leadership will review your card soon.":"Sent! It'll appear once leadership approves it.";if(body.type==="edit")setTimeout(load,1500);
     setTimeout(()=>{f.reset();photoData="";const pv=$("#c-prev");if(pv)pv.outerHTML='<div class="ph" id="c-prev">No photo</div>';msg.textContent="";close(f.closest(".modal"))},1800);
   }catch(err){msg.className="msg err";msg.textContent=err.message}
   btn.disabled=false;
@@ -388,6 +398,18 @@ async function castVote(name){const m=$("#v-msg");m.className="msg";m.textConten
     if(prev&&t[prev])t[prev]--;t[name]=(t[name]||0)+1;myVotes[curAward.id]=name;store.set("dtf-votes",JSON.stringify(myVotes));
     close($("#m-vote"));render();toast(`Voted ${name} for ${curAward.title}!`);
   }catch(err){m.className="msg err";m.textContent=err.message}}
+// ===== SELF-EDIT (private link: crew/?edit=KEY) =====
+let editKey=new URLSearchParams(location.search).get("edit")||store.get("dtf-edit")||"";
+function setMode(m){const f=$("#m-claim form"),ed=m==="edit";f.dataset.type=ed?"edit":"claim";
+  $("#t-claim").textContent=ed?"Edit your card":"Claim your spot";
+  f.querySelector(".sub").innerHTML=ed?"Changes go live right away. Leave the picture empty to keep your current one.":"Tell the crew who you are. Nothing goes on the website until you give permission below <b>and</b> leadership approves it.";
+  $("#c-name").readOnly=ed;$("#c-rank").hidden=ed;$("#c-rank").disabled=ed;$("#c-rank2").hidden=!ed;
+  f.querySelectorAll(".claimonly").forEach(el=>el.hidden=ed);const cb=f.querySelector('[name="consent"]');cb.required=!ed;
+  f.querySelector("button:not([type])").textContent=ed?"SAVE CHANGES":"SUBMIT FOR APPROVAL"}
+if(editKey){(async()=>{try{const r=await send({type:"whoami",key:editKey});if(!r.ok)throw 0;store.set("dtf-edit",editKey);
+  const b=document.createElement("button");b.className="editfab";b.type="button";b.textContent="✏️ EDIT MY CARD";document.body.appendChild(b);
+  b.onclick=async()=>{const w=await send({type:"whoami",key:editKey});setMode("edit");$("#c-name").value=w.name;$("#c-rank2").value=w.rank||"";$("#c-title").value=w.title||"";$("#c-bio").value=w.bio||"";photoData="";open("claim")};
+  }catch(e){store.set("dtf-edit","");editKey=""}})()}
 load();setInterval(()=>{if(online&&!document.querySelector(".modal.open"))load()},60000);
 </script>
 </body>
