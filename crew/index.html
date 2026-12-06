@@ -112,7 +112,10 @@ h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;margin:
 .person.pink .ttl{color:#ffa6d9}.person.pink .rank{background:#ff8ad1}.person.pink .mini{color:#ffa6d9;border-color:rgba(255,138,209,.5)}
 [hidden]{display:none!important}
 #above{display:flex;justify-content:center;margin-bottom:22px}#above:empty{display:none}
-.person.above{width:100%;max-width:420px}
+.person.above{width:100%;max-width:420px;background-image:none!important;animation:islaflash 1.4s ease-in-out infinite;border-color:#ff8ad1}
+.person.above .ttl,.person.above .crownline{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+@keyframes islaflash{0%,100%{background-color:rgba(120,15,80,.85);box-shadow:0 0 25px rgba(255,63,164,.35)}50%{background-color:rgba(255,70,170,.92);box-shadow:0 0 70px rgba(255,63,164,.95),0 0 130px rgba(255,138,209,.6)}}
+@media (prefers-reduced-motion:reduce){.person.above{animation:none;background-color:rgba(220,50,150,.85)}}
 .crownline{font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.18em;font-size:.75rem;color:#ffa6d9;margin-bottom:6px}
 .editfab{position:fixed;left:16px;bottom:16px;z-index:50;font-family:Anton,sans-serif;letter-spacing:.06em;font-size:1rem;padding:12px 18px;border-radius:999px;border:0;cursor:pointer;color:#111;background:linear-gradient(90deg,#ff8ad1,#ffd25e);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 /* superlatives */
@@ -320,7 +323,8 @@ function render(){
   $("#boss").innerHTML=`<div class="boss">${pfp(boss)}<div><span class="rank r5">R5</span><div class="nm">${esc(boss.name)}</div><div class="ttl">${esc(boss.title)}</div>${boss.bio?`<p class="bio">${esc(boss.bio)}</p>`:""}${personHtml(boss)}</div></div>`;
   $("#r4").innerHTML=ls.slice(1).map(p=>`<div class="person">${pfp(p)}<span class="rank">${esc(p.rank)}</span><div class="nm">${esc(p.name)}</div><div class="ttl">${esc(p.title)}</div>${p.bio?`<p class="bio">${esc(p.bio)}</p>`:""}${personHtml(p)}</div>`).join("");
   const card=(p,x="")=>`<div class="person ${PINK.includes(p.name.toLowerCase())?"pink":""} ${x}">${x?`<div class="crownline">👑 OUTRANKS EVERYONE 👑</div>`:""}${pfpOrInit(p)}${p.rank?`<span class="rank">${esc(p.rank)}</span>`:""}<div class="nm">${esc(p.name)}</div>${p.title?`<div class="ttl">${esc(p.title)}</div>`:""}${p.bio?`<p class="bio">${esc(p.bio)}</p>`:""}${personHtml(p)}</div>`;
-  $("#above").innerHTML=data.members.filter(p=>ABOVE.includes(p.name.toLowerCase())).map(p=>card(p,"above")).join("");
+  const tops=ABOVE.map(n=>data.members.find(p=>p.name.toLowerCase()===n)||(n==="isla"?{name:"Isla",rank:"R1",title:"👑 Queen of the R1s",bio:"",photo:""}:null)).filter(Boolean);
+  $("#above").innerHTML=tops.map(p=>card(p,"above")).join("");
   const ms=data.members.filter(p=>!ABOVE.includes(p.name.toLowerCase()));
   $("#members").innerHTML=ms.length?ms.map(p=>card(p)).join("")
     :`<div class="empty"><b>Be the first</b>No one has claimed their spot yet. Tap <i>Claim your spot</i> to get your card on the site.</div>`;
