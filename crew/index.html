@@ -323,7 +323,7 @@ function shoutsFor(name){return data.shoutouts.filter(s=>s.for.toLowerCase()===n
 function personHtml(p){const w=winsFor(p.name),sh=shoutsFor(p.name).slice(-2);
   return `<div class="awards">${w.map(x=>`<span>${esc(x)}</span>`).join("")}</div>${sh.length?`<div class="shouts">${sh.map(s=>`<q>${esc(s.msg)}${s.from?`<b>— ${esc(s.from)}</b>`:""}</q>`).join("")}</div>`:""}
   <button class="mini" data-shout="${esc(p.name)}">📣 SHOUT OUT</button>`}
-function leader(l){const x=data.leaderExtras.find(m=>m.name.toLowerCase()===l.name.toLowerCase())||{};return{...l,title:x.title||l.title,bio:x.bio||l.bio,photos:(l.photos&&l.photos.length)?l.photos:(x.photos&&x.photos.length?x.photos:[x.photo].filter(Boolean))}}
+function leader(l){const x=data.leaderExtras.find(m=>m.name.toLowerCase()===l.name.toLowerCase())||{};return{...l,title:x.title||l.title,bio:x.bio||l.bio,photos:[...(x.photos&&x.photos.length?x.photos:[x.photo].filter(Boolean)),...(l.photos||[])]}}
 function render(){
   const ls=LEADERS.map(leader),boss=ls[0];
   $("#boss").innerHTML=`<div class="boss">${pfp(boss)}<div><span class="rank r5">R5</span><div class="nm">${esc(boss.name)}</div><div class="ttl">${esc(boss.title)}</div>${boss.bio?`<p class="bio">${esc(boss.bio)}</p>`:""}${personHtml(boss)}</div></div>`;
