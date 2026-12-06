@@ -510,20 +510,6 @@ const satPanel={id:'satellite',name:'Satellites',
   o.sa_d=rd+yd+sd;o.sa_c=rp+yp+sp;o.sa_nd=Math.max(0,o.sa_d-g('sa_hd'));o.sa_nc=Math.max(0,o.sa_c-g('sa_hc'));return o;
  }};
 
-const hsPanel={id:'herostars',name:'Hero stars',
- html(){
-  const rows=Array.from({length:10},(_,i)=>`<tr><td><input type="text" id="hs_${i}_n" data-k="hs_${i}_n" maxlength="24" placeholder="Hero ${i+1}" value="${(S['hs_'+i+'_n']||'').replace(/"/g,'&quot;')}" aria-label="Hero ${i+1} name"></td><td>${ni(`hs_${i}_c`,{max:5,cls:'sm',label:'Hero '+(i+1)+' stars now'})}</td><td>${ni(`hs_${i}_t`,{max:5,cls:'sm',label:'Hero '+(i+1)+' target stars'})}</td><td data-o="hs_${i}_s">0</td></tr>`).join('');
-  return lead('Hero stars','List the heroes you want to star up. Stars run from 0 (not recruited) to 5. Costs are in hero shards.','hs_')+
-  totalsBox([['Hero shards needed','hs_total',1],['Heroes to upgrade','hs_count'],['Shards you have','hs_have_o'],['Still to collect','hs_need',1]])+
-  `<section class="box"><div class="scroll"><table><thead><tr><th>Hero</th><th>Stars now</th><th>Target</th><th>Shards</th></tr></thead><tbody>${rows}`+
-  `<tr><td>Shards I have</td><td></td><td></td><td>${ni('hs_have',{cls:'lg',label:'Hero shards owned'})}</td></tr></tbody></table></div></section>`;
- },
- calc(){
-  const o={},cum=DATA.hstar;let tot=0,n=0;
-  for(let i=0;i<10;i++){const c=g(`hs_${i}_c`,0,5),t=g(`hs_${i}_t`,0,5),v=t>c?cum[t]-cum[c]:0;o[`hs_${i}_s`]=v;tot+=v;if(v)n++;}
-  o.hs_total=tot;o.hs_count=n;o.hs_have_o=g('hs_have');o.hs_need=Math.max(0,tot-g('hs_have'));return o;
- }};
-
 const vipPanel={id:'vip',name:'VIP',
  html(){
   return lead('VIP levels','VIP 1 to 12. One VIP point costs 2 diamonds, so the diamond cost is double the EXP.','v_')+
@@ -588,7 +574,7 @@ const svsPanel={id:'svs',name:'SvS planner',
   o.s_best=tot[bd]?`Day ${bd} · ${SVS_DAYS[bd-1]}`:'Add amounts on other tabs';o.s_bestpts=tot[bd];o.s_split=split;return o;
  }};
 P.splice(1,0,officePanel);
-P.push(satPanel,hsPanel,vipPanel,svsPanel);
+P.push(satPanel,vipPanel,svsPanel);
 
 /* ---------- Tips and Start here ---------- */
 const tips=(items,src,extra='')=>`<details class="tips"><summary><span aria-hidden="true">💡</span> Tips and more info</summary><div class="body"><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>${extra}${src?`<p class="src">Sources: ${src}</p>`:''}</div></details>`;
